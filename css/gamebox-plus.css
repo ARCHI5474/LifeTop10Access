@@ -1,0 +1,161 @@
+body #game-modal.gamebox-plus {
+    --gamebox-gap: var(--ui-space-4);
+    inset: 0;
+    position: fixed;
+    margin: auto;
+    padding: 0;
+    width: min(1080px, calc(100% - 2 * var(--gamebox-gap)));
+    max-width: none;
+    height: min(820px, calc(var(--visual-height, 100dvh) - 2 * var(--gamebox-gap)));
+    max-height: none;
+    border: 1px solid var(--ui-border);
+    border-radius: var(--pasidea-radius-dialog);
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    overflow: hidden;
+}
+
+body #game-modal.gamebox-plus:not([open]) { display: none; }
+body #game-modal.gamebox-plus[open] { display: block; }
+#game-modal.gamebox-plus::backdrop { background: rgb(0 0 0 / 68%); }
+
+body #game-modal.gamebox-plus .gamebox-shell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gamebox-gap);
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    min-height: 0;
+    border: 0;
+    padding: clamp(12px, 3vw, 32px);
+    border-radius: inherit !important;
+    background: var(--ui-bg) !important;
+    box-shadow: none !important;
+}
+
+.gamebox-bar, .gamebox-intro, .gamebox-play-bar {
+    display: flex;
+    gap: var(--ui-space-3);
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.gamebox-bar {
+    flex-wrap: nowrap;
+    padding-bottom: var(--ui-space-3);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.gamebox-bar h2 { margin-right: auto; font-size: clamp(1.25rem, 4vw, 2rem); line-height: 1.2; }
+.gamebox-bar h2 span { color: var(--ui-primary); }
+.gamebox-bar button { flex: none; }
+.gamebox-intro { justify-content: space-between; margin-bottom: var(--gamebox-gap); }
+.gamebox-intro h3 { font-size: clamp(1.25rem, 4vw, 1.75rem); }
+.gamebox-intro label { display: flex; align-items: center; gap: var(--ui-space-2); }
+.gamebox-catalog { min-height: 0; overflow: auto; padding: 4px; }
+.gamebox-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ui-space-3); }
+
+.gamebox-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--ui-space-3);
+    min-height: 96px;
+    padding: var(--ui-space-4);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--pasidea-radius-card);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--ui-duration-fast), border-color var(--ui-duration-fast);
+}
+
+.gamebox-card strong, .gamebox-card strong + span { display: block; }
+.gamebox-card strong + span { margin-top: 4px; color: var(--ui-text-muted); font-size: .8125rem; }
+.gamebox-card > .material-symbols-outlined { font-size: 1.5rem; color: var(--ui-primary); }
+.gamebox-feature { grid-column: 1 / -1; background: var(--ui-primary-soft); color: var(--ui-on-primary-soft); }
+.gamebox-feature strong { font-size: var(--pasidea-type-title); }
+.gamebox-feature strong + span, .gamebox-feature > .material-symbols-outlined { color: inherit; }
+.gamebox-play { display: flex; flex-direction: column; flex: 1 1 0; gap: var(--ui-space-2); min-height: 0; }
+.gamebox-play-bar { justify-content: space-between; }
+.gamebox-play-bar h3 { font-size: var(--pasidea-type-title); }
+body #game-modal.gamebox-plus .game-modal-body { overflow: auto; }
+
+@media (max-height: 540px) {
+    body #game-modal.gamebox-plus .game-pane.active { min-height: 420px; }
+}
+
+.gamebox-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ui-space-2);
+    padding-inline: var(--ui-space-4);
+    min-height: var(--pasidea-control-height);
+    border-radius: var(--pasidea-radius-full);
+    border: 1px solid var(--ui-border);
+    background: var(--ui-primary-soft);
+    color: var(--ui-on-primary-soft);
+    font: 600 .875rem/1.3 var(--ui-font);
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#orbit-board {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    width: min(100cqw, 100cqh, 440px);
+    aspect-ratio: 1;
+    padding: 4px;
+}
+
+#orbit-board button {
+    min-width: 0;
+    border: 1px solid var(--ui-control-border);
+    border-radius: var(--ui-radius-sm);
+    background: var(--ui-surface);
+    color: var(--ui-text);
+    font: 600 clamp(.65rem, 2vw, .875rem)/1.1 var(--ui-font);
+    cursor: pointer;
+}
+
+#orbit-board button[data-station="true"] { background: var(--ui-primary-soft); color: var(--ui-on-primary-soft); }
+#orbit-board button[data-blocked="true"] { background: var(--ui-bg); color: var(--ui-text-muted); border-style: dashed; }
+#orbit-board button[data-visited="true"] { background: var(--ui-surface-muted); }
+#orbit-board button[data-current="true"] { background: var(--ui-primary); color: var(--ui-on-primary); }
+#orbit-status { overflow-wrap: anywhere; }
+
+body.ui-system .dashboard-header .icon-btn,
+body.ui-system .weather-summary-card { transition: background-color var(--ui-duration-fast), border-color var(--ui-duration-fast); }
+
+@media (hover: hover) {
+    .gamebox-card:hover { border-color: var(--ui-primary); background: var(--ui-surface-muted); }
+    .gamebox-feature:hover { background: var(--ui-primary-soft); }
+    .gamebox-launch:hover, #orbit-board button:hover { border-color: var(--ui-primary); }
+    body.ui-system .dashboard-header .icon-btn:hover { transform: none; }
+    body.ui-system .weather-summary-card:hover { border-color: var(--ui-primary); }
+}
+
+@media (max-width: 740px) {
+    .gamebox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 460px) {
+    body #game-modal.gamebox-plus { --gamebox-gap: var(--ui-space-2); border-radius: var(--pasidea-radius-card); }
+    .gamebox-grid { grid-template-columns: minmax(0, 1fr); }
+    .gamebox-card { min-height: 76px; }
+    .gamebox-launch { padding-inline: var(--ui-space-2); }
+    .gamebox-launch > .material-symbols-outlined { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gamebox-card, body.ui-system .dashboard-header .icon-btn, body.ui-system .weather-summary-card { transition: none; }
+}
+
+:root.reduce-motion .gamebox-card,
+:root.reduce-motion body.ui-system .dashboard-header .icon-btn,
+:root.reduce-motion body.ui-system .weather-summary-card { transition: none; }

@@ -1,0 +1,105 @@
+/* ===================================================
+    LifeTop motion vocabulary
+    PC (hover/fine pointer) & Smartphone (touch/coarse pointer)
+    =================================================== */
+
+/* 1. ページ読み込み時の段階的バウンスイン */
+.animate-fade-in,
+.animate-clock {
+    animation: bounceIn 0.48s var(--ease-out-soft) both;
+}
+
+#clock-container.animate-clock {
+    animation-name: bounceIn !important;
+    animation-duration: 0.48s !important;
+    animation-timing-function: var(--ease-out-soft) !important;
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.985);
+    }
+    62% {
+        opacity: 1;
+        transform: translate3d(0, -1.5px, 0) scale(1.003);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* 2. モーダル・ダイアログ */
+.animate-pop-in {
+    animation: modalBounceIn 0.34s var(--ease-out-soft) both;
+}
+
+@keyframes modalBounceIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.96);
+    }
+    65% {
+        opacity: 1;
+        transform: translate3d(0, -1.5px, 0) scale(1.006);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* 3. 出現ディレイ */
+.delay-100 { animation-delay: 0.08s; }
+.delay-200 { animation-delay: 0.16s; }
+.delay-300 { animation-delay: 0.24s; }
+.delay-400 { animation-delay: 0.32s; }
+
+/* 4. タッチ端末（スマホ・タブレット）でのホバー残り防止と自然なタップ感 */
+@media (hover: none), (pointer: coarse) {
+    .glass-card:hover {
+        transform: none;
+    }
+
+    .weather-widget:hover:not(:active),
+    .user-badge:hover:not(:active),
+    .icon-btn:hover:not(:active),
+    .icon-btn-small:hover:not(:active),
+    .bookmark-item:hover:not(:active),
+    .news-item:hover:not(:active),
+    .trend-item:hover:not(:active),
+    .yt-card-item:hover:not(:active),
+    .tab-scroll-btn:hover:not(:active),
+    .add-bookmark-btn:hover:not(:active),
+    .search-button:hover:not(:active),
+    .todo-input-wrapper > button:hover:not(:active),
+    .timer-preset-btn:hover:not(:active),
+    .ctrl-btn:hover:not(:active),
+    .primary-btn:hover:not(:active),
+    .font-btn:hover:not(:active),
+    .color-combo:hover:not(:active),
+    .bg-preset-card:hover:not(:active) {
+        transform: none;
+    }
+
+    .bookmark-item:hover:not(:active) .icon-wrapper,
+    .brand-mark:hover:not(:active) .brand-symbol,
+    .yt-card-item:hover:not(:active) .yt-thumb,
+    .yt-card-item:hover:not(:active) .yt-play-badge {
+        transform: none;
+    }
+
+    .search-suggestion:hover:not(.active) {
+        transform: none;
+    }
+}
+
+/* 5. 動きを減らす設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

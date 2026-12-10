@@ -1,0 +1,30 @@
+/* Shared glass surface settings. */
+.glass-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: var(--surface-raised);
+    backdrop-filter: blur(24px) saturate(135%);
+    -webkit-backdrop-filter: blur(24px) saturate(135%);
+    border: 1px solid var(--line-soft);
+    color: var(--text-color);
+    box-shadow: var(--glass-shadow), var(--inner-highlight);
+    border-radius: var(--radius-card);
+    padding: clamp(20px, 2.5vw, 30px);
+    transition:
+        background-color var(--duration-normal) ease,
+        border-color var(--duration-normal) ease,
+        box-shadow var(--duration-normal) ease,
+        transform var(--duration-normal) var(--ease-smooth);
+}
+
+.glass-card:hover {
+    background: var(--surface-card-hover);
+    border-color: rgba(var(--p-rgb), 0.28);
+    box-shadow: 0 26px 64px rgba(3, 10, 22, 0.32), var(--inner-highlight);
+    transform: translateY(-2px);
+}

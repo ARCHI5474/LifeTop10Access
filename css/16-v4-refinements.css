@@ -1,0 +1,46 @@
+/* Focus visibility, keyboard usability, and reduced motion. */
+:where(
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [tabindex],
+    .bookmark-tab-item,
+    .add-bookmark-btn,
+    .tool-tab-btn,
+    .timer-preset-btn,
+    .ctrl-btn,
+    .todo-filters button
+):focus-visible {
+    outline: 2px solid var(--p-strong);
+    outline-offset: 3px;
+}
+
+.search-bar:focus-visible {
+    outline: none;
+}
+
+.user-badge:focus-visible,
+.weather-widget:focus-visible {
+    outline: 2px solid var(--p-strong);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .glass-card:hover,
+    .bookmark-item:hover,
+    .weather-widget:hover,
+    .user-badge:hover,
+    .icon-btn:hover {
+        transform: none !important;
+    }
+}

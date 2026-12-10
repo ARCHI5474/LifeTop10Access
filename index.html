@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark" data-color-mode="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeTop10 Access</title>
+    <meta name="description" content="Google検索、よく使うサイト、タスク、メモ、時計をひとつに。毎日に役立つスタートページ、LifeTop。">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@500;700&family=Comfortaa:wght@400;700&family=Courier+Prime&family=DotGothic16&family=M+PLUS+1+Code&family=Oswald:wght@300;400;700&family=Outfit:wght@300;400;500;700;900&family=Righteous&family=Roboto+Mono:wght@200;400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preload" href="icons/material/material-symbols-outlined.ttf" as="font" type="font/ttf" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+JP:wght@400..800&display=swap"><link rel="stylesheet" href="css/style.css?v=10-access-plus"> <!-- バージョン番号は毎回更新すること -->
+<link rel="stylesheet" href="css/35-unified-ui.css?v=10-access-details"><link rel="stylesheet" href="css/gamebox-plus.css?v=1"></head>
+<body id="top" class="ui-system ui-scope">
+
+<!-- 起動時のブランドシーケンス -->
+<div class="loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="LifeTopを準備しています">
+    <div class="loading-content">
+        <p class="loading-eyebrow">YOUR EVERYDAY START</p>
+        <div class="loading-art" aria-hidden="true">
+            <span class="loading-pebble pebble-one"></span>
+            <span class="loading-pebble pebble-two"></span>
+            <span class="loading-pebble pebble-three"></span>
+            <div class="loading-emblem"><img class="loading-icon" src="icons/icon-192.png" alt="" width="64" height="64" decoding="async"></div>
+        </div>
+        <span class="loading-logo">LifeTop<span class="loading-logo-dot" aria-hidden="true">.</span></span>
+        <p class="loading-tagline">全部ここで。</p>
+        <div class="loading-status"><span class="loading-status-dot" aria-hidden="true"></span><span class="loading-label">あなたのスタートページを準備しています</span></div>
+        <p class="loading-release">LifeTop10 Access</p>
+    </div>
+</div>
+
+<!-- 背景のオーバーレイ -->
+<div class="bg-overlay" id="bg-overlay"></div>
+
+<!-- ヘッダーエリア：天気とコントロール -->
+<header class="dashboard-header">
+    <div class="header-left">
+    
+        
+        <button type="button" class="user-badge animate-fade-in" id="user-badge" onclick="openUsernameSettings()" title="ユーザープロフィールを開く" aria-label="ユーザープロフィールを開く">
+            <span class="user-avatar" aria-hidden="true">
+                <span class="material-symbols-outlined">person</span>
+            </span>
+            <span class="header-user-name" id="header-user-name">ゲスト</span>
+        </button>
+    </div>
+    <div class="header-right">
+        <button type="button" class="gamebox-launch" id="gamebox-launch" aria-haspopup="dialog" aria-controls="game-modal"><span class="material-symbols-outlined" aria-hidden="true">sports_esports</span> GameBox +</button>
+        <!-- 設定トリガー -->
+        <button type="button" class="icon-btn animate-fade-in" onclick="toggleSettings()" title="Quickパネル" aria-label="Quickパネル" aria-controls="settings-panel" aria-expanded="false"><span class="material-symbols-outlined" aria-hidden="true">settings</span></button>
+    </div>
+</header>
+
+<div class="modal-overlay" id="settings-overlay" onclick="toggleSettings()"></div>
+
+
+<dialog class="game-modal gamebox-plus" id="game-modal" aria-labelledby="game-modal-title">
+    <div class="game-modal-card gamebox-shell">
+        <header class="gamebox-bar">
+            <h2 id="game-modal-title">GameBox <span>+</span></h2>
+            <button type="button" class="text-btn" id="gamebox-back" hidden>ゲーム一覧</button>
+            <button type="button" class="icon-btn" id="gamebox-close" aria-label="閉じる"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+        </header>
+        <section id="gamebox-catalog" class="gamebox-catalog" aria-label="ゲーム一覧">
+            <div class="gamebox-intro">
+                <h3>今日は何で遊ぶ？</h3>
+                <label for="gamebox-category">ジャンル <select id="gamebox-category"><option value="">すべて</option><option>パズル</option><option>アクション</option><option>ボード</option></select></label>
+            </div>
+            <div id="gamebox-grid" class="gamebox-grid"></div>
+        </section>
+        <section id="gamebox-play" class="gamebox-play" aria-labelledby="gamebox-game-name" hidden>
+            <header class="gamebox-play-bar">
+                <h3 id="gamebox-game-name" tabindex="-1"></h3>
+                <button type="button" class="text-btn" popovertarget="game-rules">遊び方</button>
+            </header>
+            <div id="game-rules" popover class="game-rules"><h3>遊び方</h3><p id="game-rules-text"></p><button type="button" class="tonal-btn" popovertarget="game-rules" popovertargetaction="hide">閉じる</button></div>
+        <div class="game-modal-body">
+            <!-- 1. ヘビゲーム (Snake) -->
+            <div data-extra-games></div>
+            <section class="game-pane" data-game-pane="orbit" hidden>
+                <div class="game-layout">
+                    <div class="game-stage-wrap"><div id="orbit-board" role="group" aria-label="軌道リレーの盤面"></div></div>
+                    <div class="game-sidebar">
+                        <p id="orbit-status" role="status"></p>
+                        <div class="game-action-row"><button type="button" class="tonal-btn" id="orbit-undo">1手戻す</button><button type="button" class="tonal-btn" id="orbit-reset">最初から</button></div>
+                    </div>
+                </div>
+            </section>
+            <div class="game-pane active" data-game-pane="snake" role="tabpanel">
+                <div class="game-layout">
+                    <div class="game-stage-wrap snake-stage-wrap">
+                        <canvas id="snake-canvas" tabindex="0" aria-describedby="snake-status-msg" width="520" height="520" aria-label="ヘビゲーム画面"></canvas>
+                    </div>
+                    <div class="game-sidebar">
+                        <div class="game-stats-grid">
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">SCORE</span>
+                                <strong class="game-stat-val" id="snake-score">0</strong>
+                            </div>
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">BEST</span>
+                                <strong class="game-stat-val" id="snake-best">0</strong>
+                            </div>
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">LENGTH</span>
+                                <strong class="game-stat-val" id="snake-length">3</strong>
+                            </div>
+                        </div>
+
+                        <div class="game-option-group">
+                            <span class="game-option-label">モード選択</span>
+                            <div class="game-segmented">
+                                <button type="button" class="game-seg-btn active" data-snake-mode="normal" aria-pressed="true" onclick="setSnakeMode('normal')">ノーマル</button>
+                                <button type="button" class="game-seg-btn" data-snake-mode="fast" aria-pressed="false" onclick="setSnakeMode('fast')">高速</button>
+                                <button type="button" class="game-seg-btn" data-snake-mode="portal" aria-pressed="false" onclick="setSnakeMode('portal')">壁ワープ</button>
+                            </div>
+                        </div>
+
+                        <div class="game-action-row">
+                            <button type="button" class="primary-btn game-main-btn" id="snake-start-btn" onclick="startOrToggleSnake()">
+                                <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート
+                            </button>
+                            <button type="button" class="secondary-btn game-sub-btn" onclick="restartSnakeGame()" title="最初からやり直す">
+                                <span class="material-symbols-outlined" aria-hidden="true">refresh</span> リセット
+                            </button>
+                        </div>
+
+                        <!-- タッチ＆マウス用十字コントローラー -->
+                        <div class="snake-dpad" aria-label="方向コントローラー">
+                            <button type="button" class="dpad-btn up" onclick="setSnakeDirection('up')" aria-label="上へ"><span class="material-symbols-outlined">keyboard_arrow_up</span></button>
+                            <button type="button" class="dpad-btn left" onclick="setSnakeDirection('left')" aria-label="左へ"><span class="material-symbols-outlined">keyboard_arrow_left</span></button>
+                            <button type="button" class="dpad-btn right" onclick="setSnakeDirection('right')" aria-label="右へ"><span class="material-symbols-outlined">keyboard_arrow_right</span></button>
+                            <button type="button" class="dpad-btn down" onclick="setSnakeDirection('down')" aria-label="下へ"><span class="material-symbols-outlined">keyboard_arrow_down</span></button>
+                        </div>
+
+                        <p class="game-status-banner" id="snake-status-msg" role="status">スタートまたは方向キーを押して開始</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. スライドパズル (Sliding Puzzle) -->
+            <div class="game-pane" data-game-pane="puzzle" role="tabpanel" hidden>
+                <div class="game-layout">
+                    <div class="game-stage-wrap puzzle-stage-wrap">
+                        <div class="puzzle-board" id="puzzle-board" tabindex="0" role="group" aria-label="スライドパズル盤面"></div>
+                    </div>
+                    <div class="game-sidebar">
+                        <div class="game-stats-grid">
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">MOVES</span>
+                                <strong class="game-stat-val" id="puzzle-moves">0手</strong>
+                            </div>
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">TIME</span>
+                                <strong class="game-stat-val" id="puzzle-time">00:00</strong>
+                            </div>
+                            <div class="game-stat-box">
+                                <span class="game-stat-label">BEST</span>
+                                <strong class="game-stat-val" id="puzzle-best">未記録</strong>
+                            </div>
+                        </div>
+
+                        <div class="game-option-group">
+                            <span class="game-option-label">難易度（盤面サイズ）</span>
+                            <div class="game-segmented">
+                                <button type="button" class="game-seg-btn" data-puzzle-size="3" aria-pressed="false" onclick="setPuzzleSize(3)">3×3 (8)</button>
+                                <button type="button" class="game-seg-btn active" data-puzzle-size="4" aria-pressed="true" onclick="setPuzzleSize(4)">4×4 (15)</button>
+                                <button type="button" class="game-seg-btn" data-puzzle-size="5" aria-pressed="false" onclick="setPuzzleSize(5)">5×5 (24)</button>
+                            </div>
+                        </div>
+
+                        <div class="game-action-row">
+                            <button type="button" class="primary-btn game-main-btn" onclick="initPuzzleBoard()">
+                                <span class="material-symbols-outlined" aria-hidden="true">shuffle</span> シャッフル
+                            </button>
+                            <button type="button" class="secondary-btn game-sub-btn" onclick="showPuzzleHint()">
+                                <span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> ヒント
+                            </button>
+                        </div>
+
+                        <div class="game-guide-card">
+                            <h4>遊び方</h4>
+                            <p>数字を左上から「1, 2, 3…」の順に並べて右下が空欄になればクリア！空白と同じ行・列のタイルをタップすると複数枚まとめてスライドできます。</p>
+                        </div>
+
+                        <p class="game-status-banner" id="puzzle-status-msg" role="status">タイルをクリックまたは矢印キーでスライド</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. オセロ (Othello / Reversi) -->
+            <div class="game-pane" data-game-pane="othello" role="tabpanel" hidden>
+                <div class="game-layout">
+                    <div class="game-stage-wrap othello-stage-wrap">
+                        <div class="othello-board" id="othello-board" tabindex="0" role="group" aria-label="オセロ盤面"></div>
+                    </div>
+                    <div class="game-sidebar">
+                        <div class="othello-score-card">
+                            <div class="othello-score-side">
+                                <span class="othello-disc-icon disc-black"></span>
+                                <div>
+                                    <span class="game-stat-label">黒（先手）</span>
+                                    <strong class="game-stat-val" id="othello-black-count">2</strong>
+                                </div>
+                            </div>
+                            <div class="othello-score-side">
+                                <span class="othello-disc-icon disc-white"></span>
+                                <div>
+                                    <span class="game-stat-label">白（後手）</span>
+                                    <strong class="game-stat-val" id="othello-white-count">2</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="othello-ratio-bar" aria-hidden="true">
+                            <div class="othello-ratio-fill" id="othello-ratio-fill" style="width: 50%;"></div>
+                        </div>
+
+                        <div class="game-option-group">
+                            <span class="game-option-label">対戦モード・AI強さ</span>
+                            <div class="game-segmented">
+                                <button type="button" class="game-seg-btn" data-othello-mode="easy" aria-pressed="false" onclick="setOthelloMode('easy')">よわい</button>
+                                <button type="button" class="game-seg-btn active" data-othello-mode="normal" aria-pressed="true" onclick="setOthelloMode('normal')">ふつう</button>
+                                <button type="button" class="game-seg-btn" data-othello-mode="hard" aria-pressed="false" onclick="setOthelloMode('hard')">つよい</button>
+                                <button type="button" class="game-seg-btn" data-othello-mode="2p" aria-pressed="false" onclick="setOthelloMode('2p')">2人対戦</button>
+                            </div>
+                        </div>
+
+                        <div class="game-option-group">
+                            <span class="game-option-label">あなたの手番（AI対戦時）</span>
+                            <div class="game-segmented">
+                                <button type="button" class="game-seg-btn active" data-othello-color="1" aria-pressed="true" onclick="setOthelloPlayerColor(1)">黒（先手）</button>
+                                <button type="button" class="game-seg-btn" data-othello-color="-1" aria-pressed="false" onclick="setOthelloPlayerColor(-1)">白（後手）</button>
+                            </div>
+                        </div>
+
+                        <div class="game-action-row">
+                            <button type="button" class="primary-btn game-main-btn" onclick="initOthelloGame()">
+                                <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> 新規対局
+                            </button>
+                            <button type="button" class="secondary-btn game-sub-btn" id="othello-undo-btn" onclick="undoOthelloMove()" disabled>
+                                <span class="material-symbols-outlined" aria-hidden="true">undo</span> 待った
+                            </button>
+                        </div>
+
+                        <div class="game-record-line">
+                            <span>AI通算戦績:</span>
+                            <strong id="othello-record">0勝 0敗 0分</strong>
+                        </div>
+
+                        <p class="game-status-banner" id="othello-status-msg" role="status">黒の番 — 置ける場所に裏返せる枚数が表示されます</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+    </div>
+</dialog>
+
+<!-- メインダッシュボード -->
+<div class="dashboard-content">
+    <!-- ヒーローエリア（時計と検索） -->
+    <section class="weather-summary-row" aria-label="現在の天気">
+        <button type="button" id="weather-widget" class="weather-summary-card glass-card" onclick="showWeatherDetail()" title="天気の詳細を表示" aria-label="天気の詳細を表示">
+            <span class="material-symbols-outlined weather-summary-icon" id="weather-icon" aria-hidden="true">filter_drama</span>
+            <span class="weather-summary-copy"><span class="weather-summary-label">現在の天気</span><span class="weather-summary-values"><strong id="weather-temp">--°C</strong><span id="weather-desc">読込中...</span></span></span>
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+    </section>
+    <section class="hero-section">
+        <div class="hero-copy">
+            <div id="date-display" class="animate-fade-in" style="animation-delay: 0.1s;">2026年7月10日 (金)</div>
+            <div id="greeting" class="animate-fade-in" style="animation-delay: 0.2s;">ようこそ</div>
+            <div id="clock-container" class="animate-clock">
+                <div id="clock">00:00</div>
+                <div id="clock-sec">00</div>
+            </div>
+        </div>
+
+        <div class="search-container animate-fade-in" style="animation-delay: 0.3s;">
+            <form action="https://www.google.com/search" method="get" class="search-form" id="search-form">
+                <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                <input id="search-input" type="search" name="q" class="search-bar" placeholder="Googleで検索" aria-label="検索キーワード" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-suggestions">
+                <button type="button" id="search-clear-btn" class="search-clear-btn close-action" aria-label="検索キーワードをクリア" title="クリア" hidden><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+                <button type="submit" class="search-button" aria-label="Googleで検索"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></button>
+            </form>
+            <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="検索候補"></div>
+        </div>
+    </section>
+
+    <!-- コンテンツグリッド -->
+    <div class="container">
+        <div class="dashboard-grid animate-fade-in" style="animation-delay: 0.4s;">
+
+            <!-- ブックマーク -->
+            <div class="card glass-card bookmark-card">
+                <div class="card-header bookmark-card-header">
+                    <h3><span class="material-symbols-outlined" aria-hidden="true">bookmarks</span> Quickアクセス</h3>
+                    <div class="bookmark-header-controls">
+                        <button type="button" class="icon-btn-small" id="edit-bookmarks-btn" aria-pressed="false" onclick="toggleBookmarkEditMode()" title="ブックマークを編集" aria-label="ブックマークを編集">
+                            <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- 左右スクロール矢印ボタン付きのタブコンテナ -->
+                <div class="bookmark-tabs-container">
+                    <button type="button" class="tab-scroll-btn prev" onclick="scrollTabs(-180)" aria-label="カテゴリを左にスクロール">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+                    </button>
+
+                    <div class="bookmark-tabs" id="bookmark-tabs" role="toolbar" aria-label="ブックマークのカテゴリ"></div>
+
+                    <button type="button" class="tab-scroll-btn next" onclick="scrollTabs(180)" aria-label="カテゴリを右にスクロール">
+                        <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+                    </button>
+                </div>
+                <div class="bookmark-folder-bar" id="bookmark-folder-bar" hidden></div>
+                <div class="bookmark-grid" id="bookmark-grid"></div>
+                <div id="bookmark-undo" class="bookmark-undo" hidden>
+                    <span id="bookmark-undo-text" role="status">ブックマークを削除しました</span>
+                    <button type="button" onclick="undoDeleteBookmark()">
+                        <span class="material-symbols-outlined" aria-hidden="true">undo</span> 元に戻す
+                    </button>
+                </div>
+                <div class="bookmark-actions-row" id="bookmark-actions-row">
+                    <button type="button" class="add-bookmark-btn" onclick="openBookmarkDialog('link')"><span class="material-symbols-outlined" aria-hidden="true">add</span> サイトを追加</button>
+                    <button type="button" class="add-folder-btn" id="add-folder-btn" onclick="openFolderDialog()"><span class="material-symbols-outlined" aria-hidden="true">create_new_folder</span> フォルダを作成</button>
+                </div>
+            </div>
+
+            <!-- Quickライフ (タスクとメモのタブ切り替え) -->
+            <div class="card glass-card utility-card">
+                <div class="card-header utility-card-header">
+                    <h3><span class="material-symbols-outlined" aria-hidden="true">dashboard_customize</span> Quickライフ</h3>
+                </div>
+                <div class="utility-tabs" role="tablist" aria-label="Quickライフ">
+                    <button class="tab-btn active" data-tab="todo" type="button" role="tab" aria-selected="true" onclick="switchUtilityTab('todo')">
+                        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                        <span>タスク</span>
+                    </button>
+                    <button class="tab-btn" data-tab="memo" type="button" role="tab" aria-selected="false" onclick="switchUtilityTab('memo')">
+                        <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+                        <span>メモ</span>
+                    </button>
+                    <button class="tab-btn" data-tab="clock" type="button" role="tab" aria-selected="false" onclick="switchUtilityTab('clock')">
+                        <span class="material-symbols-outlined" aria-hidden="true">timer</span>
+                        <span>クロック</span>
+                    </button>
+                </div>
+
+                <!-- 全ユーティリティタブ共通の終了通知 -->
+                <div class="timer-alarm-banner" id="timer-alarm-banner" role="status" aria-live="polite">
+                    <div class="alarm-banner-content">
+                        <span class="material-symbols-outlined alarm-icon">notifications_active</span>
+                        <span>時間になりました！</span>
+                        <button type="button" class="alarm-stop-btn" onclick="stopAlarmSound()">アラーム停止</button>
+                    </div>
+                </div>
+
+                <!-- ToDoタブ -->
+                <div id="todo-tab-content" class="tab-content active">
+                    <div class="todo-input-wrapper">
+                        <input type="text" id="todo-input" placeholder="次にやることを追加" aria-label="新しいタスク" maxlength="500" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode!==229) addTodo()">
+                        <button type="button" onclick="addTodo()" aria-label="タスクを追加"><span class="material-symbols-outlined">add</span></button>
+                    </div>
+                    <ul id="todo-list" class="todo-list">
+                        <!-- 動的に挿入 -->
+                    </ul>
+                    <div id="todo-undo" class="todo-undo" hidden><span role="status">タスクを削除しました</span><button type="button" onclick="undoDeleteTodo()">元に戻す</button></div>
+                </div>
+
+                <!-- メモタブ（文字装飾ツールバー付きリッチメモ） -->
+                <div id="memo-tab-content" class="tab-content">
+                    <div class="memo-toolbar" id="memo-toolbar" role="toolbar" aria-label="メモの文字装飾">
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="bold" onclick="formatMemo('bold')" title="太字 (Ctrl+B)" aria-label="太字" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_bold</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="italic" onclick="formatMemo('italic')" title="斜体 (Ctrl+I)" aria-label="斜体" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_italic</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="underline" onclick="formatMemo('underline')" title="アンダーライン (Ctrl+U)" aria-label="アンダーライン" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_underlined</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="strikeThrough" onclick="formatMemo('strikeThrough')" title="取り消し線" aria-label="取り消し線" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">strikethrough_s</span>
+                        </button>
+                        <span class="memo-tool-divider" aria-hidden="true"></span>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="heading" onclick="formatMemo('heading')" title="見出し切り替え" aria-label="見出し" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">title</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="highlight" onclick="formatMemo('highlight')" title="蛍光マーカー（タップで色切替）" aria-label="蛍光マーカー">
+                            <span class="material-symbols-outlined" aria-hidden="true">ink_highlighter</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="foreColor" onclick="formatMemo('foreColor')" title="テーマカラー文字" aria-label="文字色変更">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_color_text</span>
+                        </button>
+                        <span class="memo-tool-divider" aria-hidden="true"></span>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="insertUnorderedList" onclick="formatMemo('insertUnorderedList')" title="箇条書きリスト" aria-label="箇条書きリスト" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="insertOrderedList" onclick="formatMemo('insertOrderedList')" title="番号付きリスト" aria-label="番号付きリスト" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="checklist" onclick="formatMemo('checklist')" title="チェック項目を挿入" aria-label="チェック項目">
+                            <span class="material-symbols-outlined" aria-hidden="true">check_box</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="quote" onclick="formatMemo('quote')" title="引用ブロック" aria-label="引用ブロック" aria-pressed="false">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_quote</span>
+                        </button>
+                        <button type="button" class="memo-tool-btn" data-memo-cmd="removeFormat" onclick="formatMemo('removeFormat')" title="装飾をクリア" aria-label="装飾をクリア">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_clear</span>
+                        </button>
+                    </div>
+                    <div id="memo-editor" class="memo-editor is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Quickメモ" data-placeholder="思いついたことを、ここに。太字やマーカーなどの装飾も自動保存されます。"></div>
+                    <textarea id="memo-area" aria-label="Quickメモ（プレーンテキスト）" hidden></textarea>
+                    <div class="memo-footer">
+                        <span id="memo-save-status" role="status">このブラウザに自動保存</span>
+                        <div class="memo-footer-right">
+                            <span id="memo-count">0文字</span>
+                            <button type="button" class="memo-copy-btn" onclick="copyMemoContent()" title="メモをコピー" aria-label="メモをコピー">
+                                <span class="material-symbols-outlined" aria-hidden="true">content_copy</span> コピー
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- クロックタブ (タイマー & ストップウォッチ) -->
+                <div id="clock-tab-content" class="tab-content">
+                    <div class="clock-tool-switch" role="tablist" aria-label="クロック機能">
+                        <button type="button" class="tool-tab-btn active" id="tool-tab-timer" role="tab" aria-selected="true" aria-controls="clock-timer-pane" onclick="switchClockToolTab('timer')">
+                            <span class="material-symbols-outlined">timer</span> タイマー
+                        </button>
+                        <button type="button" class="tool-tab-btn" id="tool-tab-sw" role="tab" aria-selected="false" aria-controls="clock-stopwatch-pane" tabindex="-1" onclick="switchClockToolTab('stopwatch')">
+                            <span class="material-symbols-outlined">pace</span> ストップウォッチ
+                        </button>
+                    </div>
+
+                    <!-- タイマーパネル -->
+                    <div class="clock-tool-pane active" id="clock-timer-pane" role="tabpanel" aria-labelledby="tool-tab-timer">
+                        <div class="clock-time-display" id="timer-display" role="timer" aria-label="タイマーの残り時間" aria-live="off">05:00</div>
+
+                        <div class="timer-presets">
+                            <button type="button" class="timer-preset-btn" data-duration="60" aria-pressed="false" onclick="setTimerPreset(1)">1分</button>
+                            <button type="button" class="timer-preset-btn" data-duration="180" aria-pressed="false" onclick="setTimerPreset(3)">3分</button>
+                            <button type="button" class="timer-preset-btn" data-duration="300" aria-pressed="true" onclick="setTimerPreset(5)">5分</button>
+                            <button type="button" class="timer-preset-btn" data-duration="600" aria-pressed="false" onclick="setTimerPreset(10)">10分</button>
+                            <button type="button" class="timer-preset-btn pomodoro" data-duration="1500" aria-pressed="false" onclick="setTimerPreset(25)">25分</button>
+                        </div>
+
+                        <div class="clock-ctrl-row">
+                            <button type="button" class="ctrl-btn secondary-ctrl" onclick="adjustTimer(-60)" aria-label="タイマーを1分減らす">-1分</button>
+                            <button type="button" class="ctrl-btn secondary-ctrl" onclick="adjustTimer(-10)" aria-label="タイマーを10秒減らす">-10秒</button>
+                            <button type="button" class="ctrl-btn primary-ctrl" id="timer-start-btn" aria-pressed="false" onclick="toggleTimer()">
+                                <span class="material-symbols-outlined">play_arrow</span> スタート
+                            </button>
+                            <button type="button" class="ctrl-btn secondary-ctrl" onclick="adjustTimer(10)" aria-label="タイマーを10秒増やす">+10秒</button>
+                            <button type="button" class="ctrl-btn secondary-ctrl" onclick="adjustTimer(60)" aria-label="タイマーを1分増やす">+1分</button>
+                            <button type="button" class="ctrl-btn text-ctrl" onclick="resetTimer()" aria-label="タイマーをリセット">
+                                <span class="material-symbols-outlined">replay</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ストップウォッチパネル -->
+                    <div class="clock-tool-pane" id="clock-stopwatch-pane" role="tabpanel" aria-labelledby="tool-tab-sw">
+                        <div class="clock-time-display" id="stopwatch-display" role="timer" aria-label="ストップウォッチの経過時間" aria-live="off">00:00.00</div>
+
+                        <div class="clock-ctrl-row">
+                            <button type="button" class="ctrl-btn secondary-ctrl" onclick="recordLap()" aria-label="ラップを記録">
+                                <span class="material-symbols-outlined">flag</span> ラップ
+                            </button>
+                            <button type="button" class="ctrl-btn primary-ctrl" id="sw-start-btn" aria-pressed="false" onclick="toggleStopwatch()">
+                                <span class="material-symbols-outlined">play_arrow</span> スタート
+                            </button>
+                            <button type="button" class="ctrl-btn text-ctrl" onclick="resetStopwatch()" aria-label="ストップウォッチをリセット">
+                                <span class="material-symbols-outlined">replay</span>
+                            </button>
+                        </div>
+
+                        <div class="stopwatch-laps-wrapper" id="stopwatch-laps"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quickニュース (外部API + 多重キャッシュ・レート制限対策) -->
+            <div class="card glass-card news-card">
+                <div class="card-header news-card-header">
+                    <h3><span class="material-symbols-outlined" aria-hidden="true">newspaper</span> Quickニュース</h3>
+                    <div class="news-header-meta">
+                        <span id="news-status-text" class="news-status-text" role="status" aria-live="polite">準備中...</span>
+                        <button type="button" class="icon-btn-small" id="news-refresh-btn" onclick="refreshNews(true)" title="ニュースを更新" aria-label="ニュースを更新">
+                            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="news-tabs" id="news-tabs" role="tablist" aria-label="ニュースカテゴリ">
+                    <button type="button" class="news-tab-btn active" data-news-cat="top" role="tab" aria-selected="true" onclick="switchNewsCategory('top')">主要</button>
+                    <button type="button" class="news-tab-btn" data-news-cat="it" role="tab" aria-selected="false" tabindex="-1" onclick="switchNewsCategory('it')">IT・科学</button>
+                    <button type="button" class="news-tab-btn" data-news-cat="business" role="tab" aria-selected="false" tabindex="-1" onclick="switchNewsCategory('business')">経済</button>
+                    <button type="button" class="news-tab-btn" data-news-cat="world" role="tab" aria-selected="false" tabindex="-1" onclick="switchNewsCategory('world')">国際・社会</button>
+                </div>
+                <div class="news-grid" id="news-grid" role="tabpanel" aria-live="polite"></div>
+            </div>
+
+            <!-- トレンドワード (リアルタイム検索トレンド + 多重キャッシュ・レート制限対策) -->
+            <div class="card glass-card trends-card">
+                <div class="card-header news-card-header">
+                    <h3><span class="material-symbols-outlined" aria-hidden="true">trending_up</span> 話題のワード</h3>
+                    <div class="news-header-meta">
+                        <span id="trends-status-text" class="news-status-text" role="status" aria-live="polite">準備中...</span>
+                        <button type="button" class="icon-btn-small" id="trends-refresh-btn" onclick="refreshTrends(true)" title="話題のワードを更新" aria-label="話題のワードを更新">
+                            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+                        </button>
+                    </div>
+                </div>
+                <p class="trends-subtitle">いまリアルタイムで検索されている急上昇キーワード（タップで検索）</p>
+                <div class="trends-list" id="trends-list" aria-live="polite"></div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<!-- 設定サイドパネル -->
+<div class="settings-panel" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" inert>
+    <div class="settings-header popup-modal-header">
+        <div>
+            <p class="help-kicker">CUSTOMIZE</p>
+            <h2 id="settings-title">Quickパネル</h2>
+        </div>
+        <button type="button" class="icon-btn close-action" aria-label="設定を閉じる" title="閉じる" onclick="toggleSettings()"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+    </div>
+
+    <div class="settings-body">
+        <!-- お知らせ -->
+        <div class="notice-board" id="notice-area">
+            <span class="notice-tag">INFO</span>
+            <span id="notice-text">お知らせはありません。</span>
+        </div>
+
+        <nav class="settings-release-notes" aria-label="リリースノート">
+            <a href="https://pasidea-s.blogspot.com/2026/11/lifetop-pasideaspace.html" target="_blank" rel="noopener noreferrer">
+                <span><strong>リリースノート一覧</strong><small>LifeTopの更新履歴を見る · 新しいタブで開きます</small></span>
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+            </a>
+        </nav>
+
+        <section class="settings-section cloud-sync-section" data-setting-category="advanced" aria-labelledby="cloud-sync-title">
+            <span class="cloud-save-badge" id="cloud-save-mode">この端末に保存中</span>
+            <h3 class="settings-label" id="cloud-sync-title">Googleで、いつものLifeTopを</h3>
+            <p class="settings-help">ログインすると、この端末の設定・ブックマーク・タスク・メモを自動で引き継ぎ、ほかの端末でも使えます。</p>
+            <p id="cloud-sync-account" class="settings-help">未ログイン</p>
+            <p id="cloud-sync-status" class="settings-help" role="status" aria-live="polite">Googleアカウント同期は準備中です。現在はこの端末に保存されます。</p>
+            <button type="button" class="primary-btn" id="cloud-sync-login" hidden>Googleでログイン</button>
+            <button type="button" class="text-btn" id="cloud-sync-guide" hidden>同期のはじめ方を見る</button>
+            <button type="button" class="text-btn" id="sync-explanation-open" aria-haspopup="dialog" aria-controls="sync-explanation">同期のしくみ・保存について</button>
+            <label for="advanced-syncTiming">同期タイミング</label>
+            <select class="settings-input" id="advanced-syncTiming" aria-describedby="cloud-sync-timing-status" onchange="setAdvancedSetting('syncTiming',this.value)">
+                <option value="every3">アクセス3回に1回（標準）</option>
+                <option value="everyVisit">アクセスするたび</option>
+                <option value="live">リアルタイム</option>
+                <option value="manual">手動のみ</option>
+            </select>
+            <p class="settings-help" id="cloud-sync-timing-status">初回移行はすぐに実行し、その後はアクセス3回に1回、自動同期します。</p>
+            <button type="button" class="tonal-btn" id="cloud-sync-retry" hidden>今すぐ同期</button>
+            <button type="button" class="tonal-btn" id="cloud-sync-local" hidden>この端末のデータを残す</button>
+            <button type="button" class="tonal-btn" id="cloud-sync-cloud" hidden>クラウドのデータを使う</button>
+            <button type="button" class="tonal-btn" id="cloud-sync-recovery" hidden>同期前の端末データをバックアップ保存</button>
+            <button type="button" class="tonal-btn" id="cloud-sync-logout" hidden>ログアウト</button>
+            <p class="settings-help">変更が競合した場合は自動同期を止めて確認します。大きな画像などを含む900KB超のデータは同期できません。JSONバックアップをご利用ください。</p>
+        </section>
+        <!-- ユーザー名設定 -->
+        <div class="settings-section" id="profile-section" data-setting-category="profile">
+            <h3 class="settings-label">ユーザープロフィール</h3>
+            <div class="profile-preview"><span class="user-avatar profile-avatar" id="profile-avatar-preview" aria-hidden="true"></span><div class="profile-preview-copy"><span class="settings-help">現在のプロフィール</span><strong id="profile-name-preview">ゲスト</strong></div></div>
+            <fieldset class="profile-field"><legend>名前を変更</legend>
+                <label for="username-input">表示するユーザー名</label>
+                <input type="text" id="username-input" class="settings-input" placeholder="例：たろう" maxlength="20" aria-describedby="profile-name-help" oninput="saveUsername(this.value)">
+                <p id="profile-name-help" class="settings-help">ヘッダーに表示する名前です。20文字まで入力でき、自動保存されます。</p>
+            </fieldset>
+            <fieldset class="profile-field"><legend>アイコンを変更</legend>
+                <p class="settings-help">下から選ぶか、お好きな画像を使えます。</p>
+                <div id="profile-icon-picker" class="profile-icon-picker" role="group" aria-label="プロフィールアイコン"></div>
+                <button type="button" class="tonal-btn" id="profile-icon-choose">写真・画像を選ぶ</button>
+                <input type="file" id="profile-icon-upload" accept="image/png,image/jpeg,image/webp" hidden>
+                <p class="settings-help">PNG・JPEG・WebP／2MBまで。中央を正方形に切り抜きます。</p>
+                <button type="button" class="text-btn" id="profile-icon-reset">標準アイコンに戻す</button>
+                <p id="profile-icon-status" class="settings-help" role="status">選んだアイコンは自動保存されます。</p>
+            </fieldset>
+        </div>
+
+        <!-- カラーコンビ -->
+        <div class="settings-section" data-setting-category="appearance">
+            <label class="settings-label">カラーコンビ</label>
+            <div class="color-combo-grid" id="color-combos"></div>
+        </div>
+
+        <!-- 高画質壁紙（プリセット＆カスタム画像） -->
+        <div class="settings-section" data-setting-category="appearance">
+            <label class="settings-label">高画質な壁紙</label>
+            <div class="bg-preset-grid" id="bg-presets"></div>
+            <div class="background-image-controls">
+                <label class="background-upload-btn" for="background-image-upload">
+                    <span class="material-symbols-outlined" aria-hidden="true">upload</span> 画像をアップロード
+                </label>
+                <input id="background-image-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                <div class="background-url-row">
+                    <input id="background-image-url" class="settings-input" type="url" placeholder="画像URL（https://）">
+                    <button id="background-image-url-apply" type="button">設定</button>
+                </div>
+                <button id="background-image-clear" class="background-clear-btn" type="button">画像の壁紙を解除</button>
+            </div>
+            <p class="settings-help">用意された高画質プリセットのほか、画像ファイル（2MBまで）やHTTPSの画像URLも設定できます。画像を設定するとカードやパネルを半透明にして壁紙を透かします。</p>
+            <p id="background-image-status" class="settings-help" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- 時計表示設定 -->
+        <div class="settings-section" data-setting-category="clock">
+            <label class="settings-label">時計の設定</label>
+            <div class="toggle-wrapper">
+                <label for="clock-12h-toggle">12時間表記</label>
+                <label class="switch"><input type="checkbox" id="clock-12h-toggle" onchange="toggleClock12h(this.checked)"><span class="slider" aria-hidden="true"></span></label>
+            </div>
+            <div class="toggle-wrapper"><label for="clock-show-sec-toggle">時計の秒数表示</label><label class="switch"><input type="checkbox" role="switch" id="clock-show-sec-toggle" onchange="toggleClockSec(this.checked)"><span class="slider" aria-hidden="true"></span></label></div>
+
+        </div>
+
+
+        <!-- フォントスタイル -->
+        <div class="settings-section" data-setting-category="clock">
+            <label class="settings-label">時計フォント</label>
+            <div class="picker font-picker" id="font-styles"></div>
+        </div>
+        <section class="settings-section detail-search" data-setting-category="advanced" aria-labelledby="detail-search-title">
+            <h3 class="settings-label" id="detail-search-title">検索と動き</h3>
+            <div class="detail-stack">
+                <div class="setting-choice"><h4 class="setting-choice-label" id="label-searchEngine">検索エンジン</h4><div id="advanced-searchEngine" class="choice-group engine-choices" role="radiogroup" aria-labelledby="label-searchEngine"><label class="choice-option"><input type="radio" name="searchEngine" value="google" onchange="setAdvancedSetting('searchEngine',this.value)"><span class="choice-content"><span>Google</span><span class="choice-check" aria-hidden="true"></span></span></label><label class="choice-option"><input type="radio" name="searchEngine" value="bing" onchange="setAdvancedSetting('searchEngine',this.value)"><span class="choice-content"><span>Bing</span><span class="choice-check" aria-hidden="true"></span></span></label><label class="choice-option"><input type="radio" name="searchEngine" value="duckduckgo" onchange="setAdvancedSetting('searchEngine',this.value)"><span class="choice-content"><span>DuckDuckGo</span><span class="choice-check" aria-hidden="true"></span></span></label><label class="choice-option"><input type="radio" name="searchEngine" value="yahoo" onchange="setAdvancedSetting('searchEngine',this.value)"><span class="choice-content"><span>Yahoo! JAPAN</span><span class="choice-check" aria-hidden="true"></span></span></label></div></div>
+                <div class="setting-choice"><h4 class="setting-choice-label" id="label-searchShape">検索枠の形状</h4><div id="advanced-searchShape" class="choice-group shape-choices" role="radiogroup" aria-labelledby="label-searchShape"><label class="choice-option"><input type="radio" name="searchShape" value="pill" onchange="setAdvancedSetting('searchShape',this.value)"><span class="choice-content"><span class="shape-preview shape-pill" aria-hidden="true"></span><span>カプセル</span><span class="choice-check" aria-hidden="true"></span></span></label><label class="choice-option"><input type="radio" name="searchShape" value="rounded" onchange="setAdvancedSetting('searchShape',this.value)"><span class="choice-content"><span class="shape-preview shape-rounded" aria-hidden="true"></span><span>角丸</span><span class="choice-check" aria-hidden="true"></span></span></label><label class="choice-option"><input type="radio" name="searchShape" value="square" onchange="setAdvancedSetting('searchShape',this.value)"><span class="choice-content"><span class="shape-preview shape-square" aria-hidden="true"></span><span>四角</span><span class="choice-check" aria-hidden="true"></span></span></label></div></div>
+                <div class="toggle-wrapper"><label for="advanced-reduceMotion">アニメーションを減らす</label><label class="switch"><input type="checkbox" role="switch" id="advanced-reduceMotion" onchange="setAdvancedSetting('reduceMotion',this.checked)"><span class="slider" aria-hidden="true"></span></label></div>
+            </div>
+        </section>
+        <details class="settings-section detail-disclosure" data-setting-category="advanced">
+            <summary>端末データのバックアップ</summary>
+            <div class="detail-stack">
+                <p class="settings-help">設定、プロフィール、壁紙、ブックマーク、タスク、メモをJSONで保存し、別のブラウザでも復元できます。</p>
+                <button type="button" class="tonal-btn" id="backup-download">バックアップを保存</button>
+                <label for="backup-upload">バックアップファイルを選ぶ（JSON・10MBまで）</label>
+                <input id="backup-upload" type="file" accept=".json,application/json" aria-describedby="data-management-status">
+                <button type="button" class="primary-btn" id="backup-restore" hidden>この内容で復元して再読み込み</button>
+                <button type="button" class="tonal-btn" id="backup-cancel" hidden>復元をキャンセル</button>
+                <p class="settings-help" role="status" id="data-management-status">ファイルを選ぶと、復元する内容を確認できます。</p>
+            </div>
+        </details>
+        <details class="settings-section detail-disclosure" id="cc-settings-storage-section" data-setting-category="advanced">
+            <summary id="cc-settings-storage-title">カレンダーなどの保存・同期</summary>
+            <div class="detail-stack" id="cc-settings-storage">保存と同期の設定を読み込んでいます。</div>
+        </details>
+        <section class="settings-section" data-setting-category="advanced" aria-labelledby="stability-settings-title">
+            <h3 class="settings-label" id="stability-settings-title">安定性チェック</h3>
+            <p class="settings-help">約3秒で、このブラウザでのLifeTopの描画・応答・端末内保存を確認します。</p>
+            <button type="button" class="tonal-btn stability-check-trigger" id="stability-check-open" aria-haspopup="dialog" aria-controls="stability-check"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span>安定性チェックを開く</button>
+        </section>
+        <details class="settings-section detail-disclosure" data-setting-category="advanced">
+            <summary>設定の初期化</summary>
+            <div class="detail-stack">
+                <p class="settings-help">初期化の範囲を選べます。ブックマーク、タスク、メモは保持されます。</p>
+                <button type="button" class="tonal-btn" id="advanced-reset" onclick="resetAdvancedSettings()"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span>検索・表示・秒表示を初期化</button>
+                <button type="button" class="tonal-btn" id="settings-reset-all">すべての設定を初期化</button>
+                <p class="settings-help" id="advanced-reset-status" role="status"></p>
+                <p class="settings-help" id="settings-reset-status" role="status"></p>
+            </div>
+        </details>
+        <section class="settings-about" aria-labelledby="settings-about-title" data-setting-category="advanced">
+            <h3 id="settings-about-title">情報</h3>
+            <p class="settings-about-version">LifeTop10 Access</p>
+            <details class="environment-info">
+                <summary>推奨環境・対応環境</summary>
+                <p>推奨：Windows・macOSの最新版Chrome／Edge。PCでは幅1280px以上、スマートフォンでは幅390px以上が見やすい構成です。</p>
+                <dl>
+                    <dt>PCブラウザ</dt><dd>Chrome・Edge・Firefox・Safariの現行安定版を対応対象としています。SafariはmacOS版が対象です。</dd>
+                    <dt>スマートフォン・タブレット</dt><dd>AndroidのChrome、iPhone・iPadのSafariの現行版。タッチ操作に対応し、幅320pxからレイアウトを調整します。横向きの狭い画面ではスクロールをご利用ください。</dd>
+                    <dt>Googleログイン・同期</dt><dd>HTTPS接続、Googleアカウント、インターネット接続が必要です。JavaScriptとサイトのデータ保存を許可し、ログイン時はポップアップを許可してください。同期タイミングは標準でアクセス3回に1回です。</dd>
+                    <dt>端末内保存・オフライン</dt><dd>読み込み済みの画面では、タスク・メモ・設定を端末内に保存できます。ブラウザのデータ削除で端末の保存内容も消えます。オフラインでの初回起動や、画面の再読み込みは保証されません。天気・ニュースの更新には通信が必要です。</dd>
+                    <dt>容量とバックアップ</dt><dd>クラウド同期は合計900KBまで、JSONバックアップの保存・復元は10MBまで。アップロード画像も容量に含まれます。ブラウザ側の保存容量が不足すると端末保存も失敗するため、保存エラーの表示をご確認ください。</dd>
+                    <dt>制限がある環境</dt><dd>プライベートブラウズではログインや保存内容が終了時に失われることがあります。SNSなどのアプリ内ブラウザでは通常のChromeやSafariで開き直してください。古いブラウザ、Internet Explorer、JavaScript無効、サイトデータ保存禁止、file://での直接起動は対象外です。</dd>
+                    <dt>操作と見やすさ</dt><dd>キーボード・マウス・タッチ操作に対応。Quickパネルで文字サイズ・コントラスト・動きを減らす設定を変更できます。音声読み上げの動作はブラウザと支援技術によって異なります。</dd>
+                </dl>
+                <p class="settings-help">上記は設計上の対応対象です。すべてのOS・端末の組み合わせで実機検証済みという意味ではありません。</p>
+                <a href="https://firebase.google.com/docs/web/environments-js-sdk" target="_blank" rel="noopener noreferrer">Google同期で使用するFirebaseの対応環境</a>
+            </details>
+        </section>
+    </div>
+</div>
+
+<footer class="app-footer"><span class="footer-brand"><img class="footer-brand-icon" src="icons/icon-192.png" alt="" width="20" height="20" decoding="async">LifeTop</span><span>全部ここで。</span></footer>
+<div id="storage-status" class="storage-status" role="status" hidden></div>
+
+<dialog id="stability-check" class="sync-guide stability-check" aria-labelledby="stability-check-title" aria-describedby="stability-check-description">
+    <p class="help-kicker">LifeTop CHECK</p>
+    <h2 id="stability-check-title">安定性チェック</h2>
+    <p id="stability-check-description">約3秒で、このブラウザでのLifeTopの動作目安を確認します。描画の滑らかさ・短い処理の応答・端末内保存・表示機能を検証します。</p>
+    <p class="settings-help">端末全体の故障・安全性・将来の安定性を判定するものではありません。ほかのアプリや省電力設定で結果は変わります。通信速度やGoogle同期の接続は検証しません。</p>
+    <p id="stability-check-status" role="status" aria-live="polite">「チェックを開始」を押してください。結果の送信や自動設定変更は行いません。</p>
+    <progress id="stability-check-progress" max="1" value="0" aria-label="安定性チェックの進行状況" hidden></progress>
+    <div id="stability-check-results"></div>
+    <div class="sync-guide-actions"><button type="button" class="primary-btn" id="stability-check-start">チェックを開始</button><button type="button" class="text-btn" id="stability-check-close">閉じる</button></div>
+</dialog>
+
+<dialog id="sync-guide" class="sync-guide" aria-labelledby="sync-guide-title" aria-describedby="sync-guide-copy">
+    <div class="sync-guide-art" aria-hidden="true">☁</div>
+    <p class="help-kicker" id="sync-guide-progress">同期のはじめ方</p>
+    <h2 id="sync-guide-title">Googleで、いつものLifeTopを</h2>
+    <p id="sync-guide-copy"></p>
+    <p id="sync-guide-error" role="status" aria-live="polite"></p>
+    <div class="sync-guide-actions">
+        <button type="button" class="text-btn" id="sync-guide-back" hidden>戻る</button>
+        <button type="button" class="primary-btn" id="sync-guide-primary">次へ</button>
+    </div>
+    <p class="settings-help">ログイン前はこの端末に保存されます。大きな画像などを含む900KB超のデータは、移行前に調整が必要です。</p>
+    <div class="sync-guide-dismiss">
+        <button type="button" class="text-btn" id="sync-guide-later">閉じる</button>
+    </div>
+</dialog>
+
+<dialog id="sync-explanation" class="sync-guide sync-explanation" aria-labelledby="sync-explanation-title">
+    <p class="help-kicker">SAVE &amp; SYNC</p>
+    <h2 id="sync-explanation-title">同期と保存のしくみ</h2>
+    <p id="sync-explanation-mode" class="cloud-save-badge"></p>
+    <dl>
+        <dt>まず端末に保存</dt><dd>タスク・メモ・設定の変更は、その都度このブラウザに保存します。同期を待つ間やオフライン中も編集できます。</dd>
+        <dt>標準はアクセス3回に1回</dt><dd>ログインした状態でページを開く・再読み込みするたびに1アクセスです。同じページでタブやQuickパネルを切り替えても回数は増えません。3回目ごとのアクセスと、その訪問中の変更を自動同期します。回数とタイミング設定は端末・ブラウザごとに管理します。</dd>
+        <dt>自分に合うタイミング</dt><dd>「アクセスするたび」は毎回と訪問中の変更を同期。「リアルタイム」はさらに別端末の更新も継続受信。「手動のみ」は「今すぐ同期」を押したときに実行します。どの設定でも初回ログイン時の自動移行はすぐに行います。</dd>
+        <dt>自動移行と競合</dt><dd>初回はローカルデータを自動移行し、既存のタスク・ブックマーク・メモを残して統合します。同期を始めた後、双方で異なる編集がある場合は自動同期を止めて確認します。意図しない別アカウントへの移行も確認します。</dd>
+        <dt>通信が戻ったら</dt><dd>同期対象の訪問中は、接続回復後に自動で再試行します。同期を見送る訪問では、次の同期対象アクセスまで端末保存を続けます。「今すぐ同期」なら回数を待たずに反映できます。</dd>
+        <dt>何を同期する？</dt><dd>設定・プロフィール・ブックマーク・タスク・メモが対象です。天気などのキャッシュ、位置情報、ゲームの記録、同期タイミングとアクセス回数は同期しません。同期は900KBまでです。</dd>
+        <dt>バックアップも残せます</dt><dd>「詳細」からJSONバックアップを保存できます。クラウド内容の取り込み前には、直前の端末内容を復旧用に1世代保存します。ログアウトしても端末データは残ります。</dd>
+    </dl>
+    <button type="button" class="primary-btn" id="sync-explanation-close">わかりました</button>
+</dialog>
+
+<!-- 天気拡張表示 -->
+<div class="weather-modal" id="weather-detail-modal" role="dialog" aria-modal="true" aria-labelledby="weather-modal-title" inert>
+    <div class="weather-modal-content">
+        <div class="popup-modal-header weather-modal-header">
+            <div>
+                <p class="help-kicker">TODAY'S WEATHER</p>
+                <h2 id="weather-modal-title">天気の詳細</h2>
+            </div>
+            <button type="button" class="icon-btn weather-modal-close close-action" onclick="closeWeatherDetail()" title="閉じる" aria-label="天気の詳細を閉じる">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <div id="weather-detail-content">
+            <!-- 天気詳細が動的に出力される -->
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="bookmark-dialog-overlay" onclick="closeBookmarkDialog()"></div>
+<div class="popup-modal" id="bookmark-dialog" role="dialog" aria-modal="true" aria-labelledby="bookmark-dialog-title" inert>
+    <div class="popup-modal-card">
+        <div class="popup-modal-header">
+            <div>
+                <p class="help-kicker">QUICK ACCESS</p>
+                <h3 id="bookmark-dialog-title">Quickアクセスを追加</h3>
+            </div>
+            <button type="button" class="icon-btn close-action" onclick="closeBookmarkDialog()" title="閉じる" aria-label="閉じる">
+                <span class="material-symbols-outlined" aria-hidden="true">close</span>
+            </button>
+        </div>
+        <form id="bookmark-dialog-form" class="bookmark-dialog-form">
+            <div class="bm-dialog-mode-tabs" role="tablist" aria-label="追加する種類">
+                <button type="button" class="bm-dialog-mode-btn active" data-bm-dialog-mode="link" role="tab" aria-selected="true" onclick="switchBookmarkDialogMode('link')">
+                    <span class="material-symbols-outlined" aria-hidden="true">add_link</span> サイトを追加
+                </button>
+                <button type="button" class="bm-dialog-mode-btn" data-bm-dialog-mode="folder" role="tab" aria-selected="false" onclick="switchBookmarkDialogMode('folder')">
+                    <span class="material-symbols-outlined" aria-hidden="true">create_new_folder</span> フォルダを作成
+                </button>
+            </div>
+            <label>
+                <span id="bookmark-title-label">サイト名</span>
+                <input id="bookmark-title-input" type="text" maxlength="20" placeholder="例: Notion" required>
+            </label>
+            <label id="bookmark-url-field-wrap">
+                <span>URL</span>
+                <input id="bookmark-url-input" type="text" inputmode="url" autocomplete="url" placeholder="例：example.com" aria-describedby="bookmark-dialog-error" required>
+            </label>
+            <label id="bookmark-folder-select-wrap" hidden>
+                <span>保存先フォルダ</span>
+                <select id="bookmark-folder-select" class="bookmark-folder-select">
+                    <option value="">なし（メイン一覧）</option>
+                </select>
+            </label>
+            <p id="bookmark-dialog-error" class="form-error" role="alert"></p>
+            <div class="popup-modal-actions">
+                <button type="button" class="secondary-btn" onclick="closeBookmarkDialog()">キャンセル</button>
+                <button type="submit" class="primary-btn">保存する</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script type="module" src="./js/main.js?v=10-access-details"></script>
+
+
+</body>
+</html>
