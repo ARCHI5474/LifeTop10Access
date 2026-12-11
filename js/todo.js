@@ -1,8 +1,10 @@
 /* LifeTop - todo list */
 import { userConfig } from "./config.js?v=9.0";
 import { save } from "./storage.js?v=9.0";
+import { animateSlideSwitch, triggerLuminaSweep } from "./ui-system.js?v=10-access-plus";
 
 let deletedTodo = null;
+let currentUtilityIdx = 0;
 
 export function clearTodoUndo() {
     deletedTodo = null;
@@ -30,7 +32,13 @@ export function initUtilityTabs() {
 }
 
 export function switchUtilityTab(tabName) {
-    if (!['todo', 'memo', 'clock'].includes(tabName)) return;
+    const order = ['todo', 'memo', 'clock'];
+    const nextIdx = order.indexOf(tabName);
+    if (nextIdx < 0) return;
+    const direction = nextIdx >= currentUtilityIdx ? 1 : -1;
+    const changed = nextIdx !== currentUtilityIdx;
+    currentUtilityIdx = nextIdx;
+
     document.querySelectorAll('.utility-tabs .tab-btn').forEach(btn => {
         btn.classList.remove('active');
         btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
@@ -38,7 +46,7 @@ export function switchUtilityTab(tabName) {
     });
 
     document.querySelectorAll('.utility-card .tab-content').forEach(content => {
-        content.classList.remove('active');
+        content.classList.remove('active', 'pds4-slide-enter');
     });
 
     const targetBtn = document.querySelector(`.utility-tabs button[data-tab="${tabName}"]`) ||
@@ -49,14 +57,32 @@ export function switchUtilityTab(tabName) {
     targetBtn?.classList.add('active');
     const content = document.getElementById(`${tabName}-tab-content`);
     content?.classList.add('active');
+    if (changed && content) animateSlideSwitch(content, direction);
 }
 
 // ToDo操作
 export function renderTodoList() {
     const list = document.getElementById('todo-list');
+    const summaryBar = document.getElementById('todo-summary-bar');
+    const summaryCount = document.getElementById('todo-summary-count');
+    const clearBtn = document.getElementById('todo-clear-completed-btn');
     const todos = userConfig.todoList || [];
+    const doneCount = todos.filter(t => t.completed).length;
+    const activeCount = todos.length - doneCount;
+
+    if (summaryBar) {
+        summaryBar.hidden = todos.length === 0;
+        if (summaryCount) {
+            summaryCount.textContent = activeCount === 0
+                ? `すべて完了（${doneCount}件）`
+                : `未完了 ${activeCount}件${doneCount > 0 ? ` · 完了 ${doneCount}件` : ''}`;
+        }
+        if (clearBtn) clearBtn.hidden = doneCount === 0;
+    }
+
     if (todos.length === 0) {
-        list.innerHTML = '<li class="todo-empty">タスクはありません。上から追加できます。</li>';
+        list.innerHTML = '<li class="todo-empty"><span class="material-symbols-outlined" aria-hidden="true">task_alt</span><span>タスクはありません</span></li>';
+        document.dispatchEvent?.(new Event('lifetop:tasks-rendered'));
         return;
     }
 
@@ -69,8 +95,8 @@ export function renderTodoList() {
                     <span class="todo-text">${escapeHtml(t.text)}</span>
                 </label>
                 <div class="todo-item-actions">
-                    <button type="button" class="todo-delete" aria-label="${escapeHtml(t.text)}を削除" onclick="deleteTodo(${t.id})">
-                        <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                    <button type="button" class="pasidea-icon-button todo-delete" aria-label="${escapeHtml(t.text)}を削除" onclick="deleteTodo(${t.id})">
+                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">delete</span></span>
                     </button>
                 </div>
             </li>
@@ -115,7 +141,9 @@ export function toggleTodo(id) {
         todo.completedAt = todo.completed ? Date.now() : null;
         save();
         renderTodoList();
-        (document.querySelector(`#todo-item-${id} input`) || document.getElementById('todo-input')).focus();
+        const rowEl = globalThis.document?.getElementById?.(`todo-item-${id}`);
+        if (todo.completed && rowEl) triggerLuminaSweep(rowEl);
+        (globalThis.document?.querySelector?.(`#todo-item-${id} input`) || globalThis.document?.getElementById?.('todo-input'))?.focus?.();
     }
 }
 
@@ -124,6 +152,21 @@ export function deleteTodo(id) {
     if (index < 0) return;
     deletedTodo = { todo: userConfig.todoList[index], index };
     userConfig.todoList = userConfig.todoList.filter(t => t.id !== id);
+    save();
+    renderTodoList();
+    document.getElementById('todo-undo').hidden = false;
+    document.querySelector('#todo-undo button')?.focus();
+}
+
+export function clearCompletedTodos() {
+    const todos = userConfig.todoList || [];
+    const batch = [];
+    todos.forEach((todo, index) => {
+        if (todo.completed) batch.push({ todo, index });
+    });
+    if (batch.length === 0) return;
+    deletedTodo = { batch };
+    userConfig.todoList = todos.filter(t => !t.completed);
     save();
     renderTodoList();
     document.getElementById('todo-undo').hidden = false;

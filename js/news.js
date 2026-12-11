@@ -799,8 +799,8 @@ function renderNewsItems(items) {
                 <div class="news-item-body">
                     <h4 class="news-item-title">${title}</h4>
                     <div class="news-item-meta">
-                        <span class="news-source-badge">${source}</span>
-                        ${timeStr ? `<span class="news-time">${timeStr}</span>` : ''}
+                        <span class="pasidea-badge news-source-badge">${source}</span>
+                        ${timeStr ? `<span class="pasidea-caption news-time">${timeStr}</span>` : ''}
                     </div>
                 </div>
                 <span class="material-symbols-outlined news-arrow" aria-hidden="true">open_in_new</span>
@@ -814,9 +814,9 @@ function renderNewsSkeleton() {
     if (!grid) return;
     grid.innerHTML = Array.from({ length: MAX_NEWS_ITEMS }, () => `
         <div class="news-item news-skeleton" aria-hidden="true">
-            <div class="news-item-body">
-                <div class="skeleton-line skeleton-title"></div>
-                <div class="skeleton-line skeleton-meta"></div>
+            <div class="news-item-body pasidea-stack">
+                <div class="pasidea-skeleton pasidea-lumina-shimmer skeleton-line skeleton-title"></div>
+                <div class="pasidea-skeleton pasidea-lumina-shimmer skeleton-line skeleton-meta"></div>
             </div>
         </div>
     `).join('');
@@ -849,7 +849,7 @@ function renderTrendItems(items) {
                 <div class="trend-body">
                     <div class="trend-keyword-row">
                         <span class="trend-keyword">${keyword}</span>
-                        <span class="trend-badge">${badge}</span>
+                        <span class="pasidea-badge pasidea-badge-primary trend-badge">${badge}</span>
                     </div>
                     ${context ? `<p class="trend-context">${context}</p>` : ''}
                 </div>
@@ -864,9 +864,9 @@ function renderTrendsSkeleton() {
     if (!list) return;
     list.innerHTML = Array.from({ length: MAX_TREND_ITEMS }, () => `
         <div class="trend-item news-skeleton" aria-hidden="true">
-            <div class="news-item-body">
-                <div class="skeleton-line skeleton-title"></div>
-                <div class="skeleton-line skeleton-meta"></div>
+            <div class="news-item-body pasidea-stack">
+                <div class="pasidea-skeleton pasidea-lumina-shimmer skeleton-line skeleton-title"></div>
+                <div class="pasidea-skeleton pasidea-lumina-shimmer skeleton-line skeleton-meta"></div>
             </div>
         </div>
     `).join('');
@@ -1156,6 +1156,10 @@ export async function loadYoutube(ytCategory = currentYtCategory, forceManual = 
 
 export function switchNewsCategory(category) {
     if (!Object.hasOwn(NEWS_CATEGORIES, category)) return;
+    const catOrder = Object.keys(NEWS_CATEGORIES);
+    const prevIdx = catOrder.indexOf(currentCategory);
+    const nextIdx = catOrder.indexOf(category);
+    const changed = currentCategory !== category;
     currentCategory = category;
 
     document.querySelectorAll?.('#news-tabs .news-tab-btn').forEach(btn => {
@@ -1166,6 +1170,15 @@ export function switchNewsCategory(category) {
     });
 
     loadNews(category, false);
+    if (changed) {
+        const grid = document.getElementById('news-grid');
+        if (grid?.classList) {
+            grid.style?.setProperty?.('--pds4-slide-dir', nextIdx >= prevIdx ? '1' : '-1');
+            grid.classList.remove('pds4-slide-enter');
+            void grid.offsetWidth;
+            grid.classList.add('pds4-slide-enter');
+        }
+    }
 }
 
 export function refreshNews(isManual = true) {

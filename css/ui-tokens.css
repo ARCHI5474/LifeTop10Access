@@ -1,62 +1,123 @@
-/* Pasidea DesignSystem 3.0 — Blue Breeze. */
-:root {
-  --pasidea-radius-input: 16px;
-  --pasidea-radius-card: 24px;
-  --pasidea-radius-dialog: 32px;
-  --pasidea-radius-full: 9999px;
-  --pasidea-control-height: 48px;
-  --pasidea-type-body: .9375rem;
-  --pasidea-type-heading: 1.0625rem;
-  --pasidea-type-title: 1.375rem;
+/* Pasidea DesignSystem 4.0 (PDS4) — Unified Semantic Token Bridge */
+
+:root,
+.ui-scope {
+  --pasidea-swatch-blue-breeze-bg: #d8e7ff;
+  --pasidea-swatch-blue-breeze-fg: #2457b8;
+  --pasidea-swatch-forest-calm-bg: #d2efe0;
+  --pasidea-swatch-forest-calm-fg: #286a4b;
+  --pasidea-swatch-sand-milk-bg: #f5e3cd;
+  --pasidea-swatch-sand-milk-fg: #845b32;
+  --pasidea-swatch-lavender-mist-bg: #e8e0ff;
+  --pasidea-swatch-lavender-mist-fg: #634ea0;
+  --pasidea-swatch-slate-modern-bg: #d8e4f3;
+  --pasidea-swatch-slate-modern-fg: #3d5673;
+
+  /* GameBox+ Authentic Board & Stone Tokens */
+  --pasidea-board-wood: #e7c896;
+  --pasidea-board-wood-surface: #f2dab0;
+  --pasidea-board-wood-border: #b58d52;
+  --pasidea-board-wood-line: #5b4324;
+  --pasidea-board-koma: #fbf0d9;
+  --pasidea-board-koma-border: #a67c46;
+  --pasidea-board-koma-ink: #1f160d;
+  --pasidea-board-koma-promoted: #b8291f;
+  --pasidea-board-felt-frame: #0f3b2b;
+  --pasidea-board-felt-cell: #176146;
+  --pasidea-board-felt-playable: #1f7b59;
+  --pasidea-board-felt-line: rgba(255, 255, 255, 0.14);
+  --pasidea-stone-black-bg: radial-gradient(circle at 32% 28%, #525965, #14171d 68%, #07090c);
+  --pasidea-stone-white-bg: radial-gradient(circle at 32% 28%, #ffffff, #e9eef5 70%, #c8d1de);
+  --pasidea-stone-shadow: 0 3px 7px rgba(10, 14, 20, 0.36);
+
+  --pasidea-radius-input: var(--pasidea-radius-md);
+  --pasidea-radius-card: var(--pasidea-radius-lg);
+  --pasidea-radius-dialog: var(--pasidea-radius-xl);
+  --pasidea-type-body: var(--pasidea-text-body);
+  --pasidea-type-heading: var(--pasidea-text-heading);
+  --pasidea-type-title: var(--pasidea-text-title);
+
+  --ui-font: var(--pasidea-font-sans);
+  --ui-font-mono: var(--pasidea-font-mono);
+  --ui-font-expressive: var(--pasidea-font-expressive);
+  --ui-bg: var(--pasidea-surface);
+  --ui-surface: var(--pasidea-surface-container-low);
+  --ui-surface-lowest: var(--pasidea-surface-container-lowest);
+  --ui-surface-muted: var(--pasidea-surface-container);
+  --ui-surface-high: var(--pasidea-surface-container-high);
+  --ui-surface-highest: var(--pasidea-surface-container-highest);
+  --ui-text: var(--pasidea-on-surface);
+  --ui-text-muted: var(--pasidea-on-surface-variant);
+  --ui-border: var(--pasidea-outline-variant);
+  --ui-control-border: var(--pasidea-outline);
+  --ui-primary: var(--pasidea-primary);
+  --ui-on-primary: var(--pasidea-on-primary);
+  --ui-primary-soft: var(--pasidea-primary-container);
+  --ui-on-primary-soft: var(--pasidea-on-primary-container);
+  --ui-primary-hover: color-mix(in srgb, var(--pasidea-primary), var(--pasidea-on-primary) var(--pasidea-hover-mix));
+  --ui-primary-pressed: color-mix(in srgb, var(--pasidea-primary), var(--pasidea-on-primary) 16%);
+  --ui-icon-fill: var(--pasidea-primary-container);
+  --ui-icon-color: var(--pasidea-on-primary-container);
+  --ui-danger: var(--pasidea-error);
+  --ui-on-danger: var(--pasidea-on-error);
+  --ui-danger-soft: var(--pasidea-error-container);
+  --ui-warning: var(--pasidea-warning);
+  --ui-success: var(--pasidea-success);
+  --ui-focus: var(--pasidea-focus-color);
+  --ui-sheen: var(--pasidea-sheen);
+  --ui-shadow-sm: var(--pasidea-elevation-soft);
+  --ui-shadow-md: var(--pasidea-elevation-floating);
+  --ui-shadow-lg: var(--pasidea-elevation-overlay);
+  --ui-radius-xs: var(--pasidea-radius-xs);
+  --ui-radius-sm: var(--pasidea-radius-sm);
+  --ui-radius-md: var(--pasidea-radius-md);
+  --ui-radius-lg: var(--pasidea-radius-lg);
+  --ui-radius-xl: var(--pasidea-radius-xl);
+  --ui-radius-pill: var(--pasidea-radius-full);
+  --ui-space-1: var(--pasidea-space-4);
+  --ui-space-2: var(--pasidea-space-8);
+  --ui-space-3: var(--pasidea-space-12);
+  --ui-space-4: var(--pasidea-space-16);
+  --ui-space-5: calc(var(--pasidea-space-16) + var(--pasidea-space-4));
+  --ui-space-6: var(--pasidea-space-24);
+  --ui-space-8: var(--pasidea-space-32);
+  --ui-space-10: calc(var(--pasidea-space-32) + var(--pasidea-space-8));
+  --ui-space-12: var(--pasidea-space-48);
+  --ui-content-max: var(--pasidea-wide-max);
+  --ui-control-height: var(--pasidea-control-height);
+  --ui-control-height-sm: var(--pasidea-control-height);
+  --ui-control-height-lg: var(--pasidea-control-height-large);
+  --ui-ease-standard: var(--pasidea-ease-standard);
+  --ui-ease-enter: var(--pasidea-ease-enter);
+  --ui-ease-exit: var(--pasidea-ease-exit);
+  --ui-duration-instant: var(--pasidea-duration-press);
+  --ui-duration-fast: var(--pasidea-duration-hover);
+  --ui-duration-normal: var(--pasidea-duration-release);
+  --ui-duration-slow: var(--pasidea-duration-page);
 }
 
-.ui-scope {
-  color-scheme: dark;
-  --ui-font: Inter, "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --ui-bg: #111318;
-  --ui-surface: #191C22;
-  --ui-surface-muted: #232730;
-  --ui-text: #E2E6EE;
-  --ui-text-muted: #C4C6D0;
-  --ui-border: #44474F;
-  --ui-control-border: #9296A0;
-  --ui-primary: var(--ui-accent-override, #A8C7FA);
-  --ui-on-primary: var(--ui-accent-foreground-override, #062E6F);
-  --ui-on-primary-soft: var(--ui-accent-container-foreground-override, #D3E3FD);
-  --ui-primary-hover: var(--ui-accent-hover-override, #a2cdf0);
-  --ui-primary-pressed: var(--ui-accent-pressed-override, #c4e0f7);
-  --ui-primary-soft: var(--ui-accent-soft-override, #0842A0);
-  --ui-danger: #F2B8B5;
-  --ui-success: #81C995;
-  --ui-focus: #A8C7FA;
-  --ui-sheen: inset 0 1px 0 rgb(255 255 255 / 12%);
-  --ui-shadow-sm: 0 1px 3px rgb(17 34 51 / 8%);
-  --ui-shadow-md: 0 8px 24px rgb(17 34 51 / 10%);
-  --ui-shadow-lg: 0 20px 48px rgb(17 34 51 / 16%);
-  --ui-radius-xs: 4px;
-  --ui-radius-sm: 8px;
-  --ui-radius-md: 12px;
-  --ui-radius-lg: 16px;
-  --ui-radius-xl: 24px;
-  --ui-radius-pill: var(--pasidea-radius-full);
-  --ui-space-1: 4px;
-  --ui-space-2: 8px;
-  --ui-space-3: 12px;
-  --ui-space-4: 16px;
-  --ui-space-5: 20px;
-  --ui-space-6: 24px;
-  --ui-space-8: 32px;
-  --ui-space-10: 40px;
-  --ui-space-12: 48px;
-  --ui-content-max: 1200px;
-  --ui-control-height: var(--pasidea-control-height);
-  --ui-control-height-sm: 32px;
-  --ui-control-height-lg: 48px;
-  --ui-ease-standard: cubic-bezier(.2, 0, 0, 1);
-  --ui-ease-enter: cubic-bezier(0, 0, .2, 1);
-  --ui-ease-exit: cubic-bezier(.4, 0, 1, 1);
-  --ui-duration-instant: 80ms;
-  --ui-duration-fast: 150ms;
-  --ui-duration-normal: 220ms;
-  --ui-duration-slow: 320ms;
+:root[data-theme="dark"],
+:root[data-theme="dark"] .ui-scope {
+  --pasidea-swatch-blue-breeze-bg: #0d4199;
+  --pasidea-swatch-blue-breeze-fg: #9ec5ff;
+  --pasidea-swatch-forest-calm-bg: #154930;
+  --pasidea-swatch-forest-calm-fg: #8ad6ad;
+  --pasidea-swatch-sand-milk-bg: #563a1c;
+  --pasidea-swatch-sand-milk-fg: #ebc296;
+  --pasidea-swatch-lavender-mist-bg: #413073;
+  --pasidea-swatch-lavender-mist-fg: #cbbaff;
+  --pasidea-swatch-slate-modern-bg: #273c54;
+  --pasidea-swatch-slate-modern-fg: #a8c3e3;
+
+  --pasidea-board-wood: #c8a26a;
+  --pasidea-board-wood-surface: #d7b47e;
+  --pasidea-board-wood-border: #8c6836;
+  --pasidea-board-wood-line: #3b2913;
+  --pasidea-board-koma: #f3e2bf;
+  --pasidea-board-koma-border: #8f6735;
+  --pasidea-board-koma-ink: #1c130a;
+  --pasidea-board-koma-promoted: #b3261e;
+  --pasidea-board-felt-frame: #0b2c20;
+  --pasidea-board-felt-cell: #13523b;
+  --pasidea-board-felt-playable: #1b6d4f;
 }

@@ -22,6 +22,9 @@ for(const file of fs.readdirSync(projectRoot).filter(file=>file.endsWith('.html'
 for(const file of fs.readdirSync(new URL('js/',projectRoot)).filter(file=>file.endsWith('.js')))sources.push([`js/${file}`,fs.readFileSync(new URL(`js/${file}`,projectRoot),'utf8')]);
 for(const [file,source]of sources){
  const names=[...source.matchAll(/icon\(['"]([a-z][a-z0-9_]*)['"]\)/g),...source.matchAll(/material-symbols-outlined[^>]*>\s*([a-z][a-z0-9_]*)\s*</g)].map(match=>match[1]);
+ for(const [,expr]of source.matchAll(/material-symbols-outlined[^>]*>\$\{([^}]+)\}</g)){
+  for(const [,lit]of expr.matchAll(/['"]([a-z][a-z0-9_]*)['"]/g))names.push(lit);
+ }
  for(const name of names)assert.ok(glyphs[iconAliases[name]||name],`${file} uses a missing Material Symbols glyph: ${name}`);
 }
 console.log('PASS: official Material Symbols font contains all '+Object.keys(glyphs).length+' application glyphs');

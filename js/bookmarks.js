@@ -1,6 +1,8 @@
 /* LifeTop - bookmarks (with folder management, drag-and-drop & touch reordering) */
 import { FIXED_BOOKMARKS, userConfig } from "./config.js?v=9.0";
 import { save } from "./storage.js?v=9.0";
+import { promptDialog } from "./ui-dialog.js";
+import { showToast, triggerLuminaSweep } from "./ui-system.js?v=10-access-plus";
 
 let bookmarkEditMode = false;
 let currentBookmarkTab = "ブックマーク";
@@ -73,8 +75,8 @@ function syncEditButtonState(btn, isEditing) {
     btn.title = isEditing ? '編集を完了' : 'ブックマークを編集・並べ替え';
     btn.setAttribute?.('aria-label', isEditing ? 'ブックマークの編集を完了' : 'ブックマークを編集・並べ替え');
     btn.innerHTML = isEditing
-        ? '<span class="material-symbols-outlined" aria-hidden="true">check</span>'
-        : '<span class="material-symbols-outlined" aria-hidden="true">edit</span>';
+        ? '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check</span></span>'
+        : '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span>';
 }
 
 // ブックマーク編集モード切り替え
@@ -261,15 +263,15 @@ export function renderBookmarks() {
             folderBar.innerHTML = '';
         }
     } else {
-        if (addBtn?.style) addBtn.style.display = 'flex';
-        if (actionsRow?.style) actionsRow.style.display = 'flex';
-        if (editBtn?.style) editBtn.style.display = 'grid';
+        if (addBtn?.style) addBtn.style.display = '';
+        if (actionsRow?.style) actionsRow.style.display = '';
+        if (editBtn?.style) editBtn.style.display = '';
         syncEditButtonState(editBtn, bookmarkEditMode);
     }
 
     const activeFolder = currentBookmarkTab === "ブックマーク" ? getActiveFolder() : null;
     if (addFolderBtn?.style) {
-        addFolderBtn.style.display = (currentBookmarkTab === "ブックマーク" && !activeFolder) ? 'flex' : 'none';
+        addFolderBtn.style.display = (currentBookmarkTab === "ブックマーク" && !activeFolder) ? '' : 'none';
     }
 
     if (folderBar) {
@@ -310,8 +312,8 @@ export function renderBookmarks() {
 
     if (indexedEntries.length === 0) {
         const emptyText = activeFolder
-                ? `「${escapeHtml(activeFolder.title)}」フォルダはまだ空です。「サイトを追加」から登録できます。`
-                : `「サイトを追加」や「フォルダを作成」から、よく使うサイトを整理できます。`;
+                ? `「${escapeHtml(activeFolder.title)}」は空です`
+                : `よく使うサイトを追加できます`;
         grid.innerHTML = `<div class="bookmark-empty"><span class="material-symbols-outlined" aria-hidden="true">${activeFolder ? 'folder_open' : 'bookmark_add'}</span><span>${emptyText}</span></div>`;
         return;
     }
@@ -434,17 +436,25 @@ export function closeBookmarkFolder() {
     renderBookmarks();
 }
 
-export function renameBookmarkFolder(folderId) {
+export async function renameBookmarkFolder(folderId) {
     const folders = getUserFolders();
     const target = folders.find(f => f.id === folderId) || getActiveFolder();
     if (!target) return;
-    const nextTitle = prompt('新しいフォルダ名を入力してください:', target.title);
+    const nextTitle = await promptDialog({
+        title: 'フォルダ名を変更',
+        label: '新しいフォルダ名',
+        initialValue: target.title,
+        placeholder: '例: 仕事・よく使うツール',
+        maxLength: 20,
+        confirmLabel: '保存する'
+    });
     if (nextTitle === null) return;
     const trimmed = nextTitle.trim().slice(0, 20);
     if (!trimmed) return;
     target.title = trimmed;
     save();
     renderBookmarks();
+    showToast(`フォルダ名を「${trimmed}」に変更しました`);
 }
 
 // 並べ替え（ボタン操作およびドラッグ＆ドロップ）
@@ -468,7 +478,7 @@ export function moveBookmark(index, delta, event) {
     reorderBookmark(index, targetIndex);
 }
 
-export function promptMoveToFolder(index, event) {
+export async function promptMoveToFolder(index, event) {
     event?.preventDefault?.();
     event?.stopPropagation?.();
     const folders = getUserFolders();
@@ -484,20 +494,27 @@ export function promptMoveToFolder(index, event) {
         targetFolder.children.push(item);
         save();
         renderBookmarks();
+        showToast(`「${item.title}」を「${targetFolder.title}」へ移動しました`);
         return;
     }
 
-    const optionsText = folders.map((f, i) => `${i + 1}: ${f.title}`).join('\n');
-    const input = prompt(`「${item.title}」を移動するフォルダ番号を入力してください:\n${optionsText}`, '1');
-    if (input === null) return;
-    const chosenIdx = parseInt(input.trim(), 10) - 1;
-    const targetFolder = folders[chosenIdx];
+    const chosenId = await promptDialog({
+        title: 'フォルダへ移動',
+        message: `「${item.title}」の移動先フォルダを選択してください。`,
+        label: '移動先フォルダ',
+        initialValue: folders[0].id,
+        options: folders.map(f => ({ value: f.id, label: f.title })),
+        confirmLabel: '移動する'
+    });
+    if (chosenId === null) return;
+    const targetFolder = folders.find(f => f.id === chosenId);
     if (!targetFolder) return;
     if (!Array.isArray(targetFolder.children)) targetFolder.children = [];
     list.splice(index, 1);
     targetFolder.children.push(item);
     save();
     renderBookmarks();
+    showToast(`「${item.title}」を「${targetFolder.title}」へ移動しました`);
 }
 
 export function removeBookmarkFromFolder(index, event) {
@@ -529,9 +546,9 @@ export function switchBookmarkTab(cat) {
         items.forEach((item, index) => {
             if (!item.animate) return;
             const animation = item.animate([
-                { opacity: 0, transform: `translate(${direction * 6}px, 4px)` },
-                { opacity: 1, transform: 'translate(0, 0)' }
-            ], { duration: 220, delay: Math.min(index, 5) * 12, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'backwards' });
+                { opacity: 0, transform: `translate3d(${direction * 14}px, 0, 0)` },
+                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
+            ], { duration: 250, delay: Math.min(index, 6) * 14, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
             bookmarkSwitchAnimations.push(animation);
         });
     }
@@ -668,6 +685,8 @@ export function createBookmarkFolder(folderNameInput) {
     save();
     renderBookmarks();
     closeBookmarkDialog();
+    showToast(`「${title}」を追加しました`);
+    triggerLuminaSweep(globalThis.document?.querySelector?.('.add-bookmark-btn'));
 }
 
 export function addBookmark(titleInput, urlInput, targetFolderIdInput) {
@@ -710,6 +729,8 @@ export function addBookmark(titleInput, urlInput, targetFolderIdInput) {
     save();
     renderBookmarks();
     closeBookmarkDialog();
+    showToast(`「${title}」を追加しました`);
+    triggerLuminaSweep(globalThis.document?.querySelector?.('.add-bookmark-btn'));
 }
 
 function updateBookmarkUndoUI() {

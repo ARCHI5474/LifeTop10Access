@@ -22,6 +22,7 @@ try {
 function saveGameStats() {
     try {
         localStorage.setItem(GAME_STATS_KEY, JSON.stringify(gameStats));
+        document.dispatchEvent?.(new Event('lifetop:gamestats'));
     } catch {}
 }
 
@@ -85,36 +86,69 @@ let snakeState = {
     paused: false,
     gameOver: false,
     score: 0,
+    combo: 0,
+    comboTicks: 0,
     snake: [],
+    prevSnake: [],
+    lastStepAt: 0,
+    rafId: null,
     dir: { x: 1, y: 0 },
     nextDir: { x: 1, y: 0 },
     food: { x: 14, y: 10 },
     bonusFood: null, // { x, y, ticksLeft }
     particles: [],
+    popups: [],
     timerId: null
 };
 
 function getSnakeTickMs() {
-    const base = snakeState.mode === 'fast' ? 88 : 122;
-    const speedUp = Math.min(48, Math.floor(snakeState.score / 40) * 6);
+    const base = snakeState.mode === 'fast' ? 86 : 118;
+    const speedUp = Math.min(46, Math.floor(snakeState.score / 45) * 5);
     return Math.max(54, base - speedUp);
 }
 
-function resetSnakeState() {
+function stopSnakeLoop() {
     clearInterval(snakeState.timerId);
+    snakeState.timerId = null;
+    if (snakeState.rafId) {
+        cancelAnimationFrame(snakeState.rafId);
+        snakeState.rafId = null;
+    }
+}
+
+function startSnakeRenderLoop() {
+    if (snakeState.rafId) cancelAnimationFrame(snakeState.rafId);
+    const loop = () => {
+        renderSnakeCanvas();
+        if ((snakeState.running && !snakeState.paused && !snakeState.gameOver) || snakeState.particles.length > 0 || snakeState.popups.length > 0) {
+            snakeState.rafId = requestAnimationFrame(loop);
+        } else {
+            snakeState.rafId = null;
+        }
+    };
+    snakeState.rafId = requestAnimationFrame(loop);
+}
+
+function resetSnakeState() {
+    stopSnakeLoop();
     snakeState.running = false;
     snakeState.paused = false;
     snakeState.gameOver = false;
     snakeState.score = 0;
+    snakeState.combo = 0;
+    snakeState.comboTicks = 0;
     snakeState.snake = [
         { x: 6, y: 10 },
         { x: 5, y: 10 },
         { x: 4, y: 10 }
     ];
+    snakeState.prevSnake = snakeState.snake.map(s => ({ ...s }));
+    snakeState.lastStepAt = performance.now();
     snakeState.dir = { x: 1, y: 0 };
     snakeState.nextDir = { x: 1, y: 0 };
     snakeState.bonusFood = null;
     snakeState.particles = [];
+    snakeState.popups = [];
     spawnSnakeFood();
     updateSnakeUI();
     renderSnakeCanvas();
@@ -171,15 +205,17 @@ export function startOrToggleSnake() {
     }
     snakeState.running = true;
     snakeState.paused = false;
+    snakeState.prevSnake = snakeState.snake.map(s => ({ ...s }));
+    snakeState.lastStepAt = performance.now();
     scheduleSnakeTick();
     updateSnakeUI();
-    renderSnakeCanvas();
+    startSnakeRenderLoop();
 }
 
 export function pauseSnakeGame() {
     if (!snakeState.running || snakeState.paused) return;
     snakeState.paused = true;
-    clearInterval(snakeState.timerId);
+    stopSnakeLoop();
     updateSnakeUI();
     renderSnakeCanvas();
 }
@@ -212,9 +248,31 @@ export function setSnakeDirection(dirName) {
 }
 
 
+function spawnSnakeBurst(gx, gy, color, text) {
+    const cx = (gx + 0.5) * SNAKE_CELL;
+    const cy = (gy + 0.5) * SNAKE_CELL;
+    for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * 2 * i) / 10;
+        const speed = 1.6 + Math.random() * 1.8;
+        snakeState.particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            color
+        });
+    }
+    if (text) {
+        snakeState.popups.push({ x: cx, y: cy - 6, text, alpha: 1 });
+    }
+}
+
 function stepSnake() {
     if (!snakeState.running || snakeState.paused || snakeState.gameOver) return;
 
+    snakeState.prevSnake = snakeState.snake.map(s => ({ ...s }));
+    snakeState.lastStepAt = performance.now();
     snakeState.dir = { ...snakeState.nextDir };
     const head = snakeState.snake[0];
     let nx = head.x + snakeState.dir.x;
@@ -228,7 +286,6 @@ function stepSnake() {
         return;
     }
 
-    // Check self collision (excluding tail tip unless growing)
     const willEat = (nx === snakeState.food.x && ny === snakeState.food.y) ||
         (snakeState.bonusFood && nx === snakeState.bonusFood.x && ny === snakeState.bonusFood.y);
     const bodyToCheck = willEat ? snakeState.snake : snakeState.snake.slice(0, -1);
@@ -238,20 +295,32 @@ function stepSnake() {
     }
 
     snakeState.snake.unshift({ x: nx, y: ny });
+    if (snakeState.comboTicks > 0) {
+        snakeState.comboTicks--;
+        if (snakeState.comboTicks === 0) snakeState.combo = 0;
+    }
 
     if (nx === snakeState.food.x && ny === snakeState.food.y) {
-        snakeState.score += 10;
+        snakeState.combo = Math.min(5, snakeState.combo + 1);
+        snakeState.comboTicks = 18;
+        const pts = 10 + (snakeState.combo - 1) * 5;
+        snakeState.score += pts;
+        spawnSnakeBurst(nx, ny, '#f43f5e', snakeState.combo > 1 ? `+${pts} ×${snakeState.combo}` : `+${pts}`);
         if (snakeState.score > (gameStats.snakeBest[snakeState.mode] || 0)) {
             gameStats.snakeBest[snakeState.mode] = snakeState.score;
             saveGameStats();
         }
         spawnSnakeFood();
-        if (snakeState.score % 50 === 0) {
+        if (snakeState.snake.length % 5 === 0) {
             spawnBonusFood();
         }
         scheduleSnakeTick();
     } else if (snakeState.bonusFood && nx === snakeState.bonusFood.x && ny === snakeState.bonusFood.y) {
-        snakeState.score += 30;
+        snakeState.combo = Math.min(5, snakeState.combo + 1);
+        snakeState.comboTicks = 22;
+        const pts = 30 + (snakeState.combo - 1) * 10;
+        snakeState.score += pts;
+        spawnSnakeBurst(nx, ny, '#facc15', `★ +${pts}`);
         snakeState.bonusFood = null;
         if (snakeState.score > (gameStats.snakeBest[snakeState.mode] || 0)) {
             gameStats.snakeBest[snakeState.mode] = snakeState.score;
@@ -270,13 +339,12 @@ function stepSnake() {
     }
 
     updateSnakeUI();
-    renderSnakeCanvas();
 }
 
 function onSnakeGameOver() {
     snakeState.gameOver = true;
     snakeState.running = false;
-    clearInterval(snakeState.timerId);
+    stopSnakeLoop();
     if (snakeState.score > (gameStats.snakeBest[snakeState.mode] || 0)) {
         gameStats.snakeBest[snakeState.mode] = snakeState.score;
         saveGameStats();
@@ -298,27 +366,29 @@ function updateSnakeUI() {
 
     if (startBtn) {
         if (snakeState.gameOver) {
-            startBtn.innerHTML = '<span class="material-symbols-outlined">replay</span> もう一度遊ぶ';
+            startBtn.innerHTML = '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">replay</span> もう一度遊ぶ</span>';
         } else if (snakeState.running && !snakeState.paused) {
-            startBtn.innerHTML = '<span class="material-symbols-outlined">pause</span> 一時停止';
+            startBtn.innerHTML = '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">pause</span> 一時停止</span>';
         } else if (snakeState.paused) {
-            startBtn.innerHTML = '<span class="material-symbols-outlined">play_arrow</span> 再開';
+            startBtn.innerHTML = '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> 再開</span>';
         } else {
-            startBtn.innerHTML = '<span class="material-symbols-outlined">play_arrow</span> スタート';
+            startBtn.innerHTML = '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>';
         }
     }
 
     if (statusEl) {
         if (snakeState.gameOver) {
-            statusEl.textContent = `ゲームオーバー！ スコア: ${snakeState.score}点`;
+            statusEl.textContent = `GAME OVER · ${snakeState.score}点`;
         } else if (snakeState.paused) {
-            statusEl.textContent = '一時停止中（スペースキーまたはボタンで再開）';
+            statusEl.textContent = '一時停止中';
         } else if (snakeState.running) {
             statusEl.textContent = snakeState.bonusFood
-                ? `ボーナスターゲット出現中！（残り${snakeState.bonusFood.ticksLeft}）`
-                : '矢印キー / WASD / スワイプで操作';
+                ? `★ ボーナス出現中（残り${snakeState.bonusFood.ticksLeft}）`
+                : snakeState.combo > 1
+                    ? `COMBO ×${snakeState.combo}！ 連続ゲットでボーナス`
+                    : '矢印キー / WASD / スワイプで操作';
         } else {
-            statusEl.textContent = 'スタートまたは方向キーを押して開始';
+            statusEl.textContent = 'スタートまたは方向キーで開始';
         }
     }
 }
@@ -327,13 +397,19 @@ function renderSnakeCanvas() {
     const canvas = document.getElementById('snake-canvas');
     if (!canvas || !canvas.getContext) return;
     const ctx = canvas.getContext('2d');
+    const cs = getComputedStyle(document.documentElement);
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const boardBg = cs.getPropertyValue('--pasidea-surface-container').trim() || (isDark ? '#1d232d' : '#e6edf8');
+    const checkerBg = cs.getPropertyValue('--pasidea-surface-container-low').trim() || (isDark ? '#151a22' : '#eef3fb');
+    const primary = cs.getPropertyValue('--pasidea-primary').trim() || '#2457b8';
+    const primaryCont = cs.getPropertyValue('--pasidea-primary-container').trim() || '#d8e7ff';
+    const onPrimary = cs.getPropertyValue('--pasidea-on-primary').trim() || '#ffffff';
+    const onSurface = cs.getPropertyValue('--pasidea-on-surface').trim() || '#161b24';
 
-    // Background
-    ctx.fillStyle = '#091222';
+    ctx.fillStyle = boardBg;
     ctx.fillRect(0, 0, SNAKE_CANVAS_SIZE, SNAKE_CANVAS_SIZE);
 
-    // Subtle checker grid
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.025)';
+    ctx.fillStyle = checkerBg;
     for (let y = 0; y < SNAKE_GRID; y++) {
         for (let x = 0; x < SNAKE_GRID; x++) {
             if ((x + y) % 2 === 0) {
@@ -342,105 +418,106 @@ function renderSnakeCanvas() {
         }
     }
 
-    // Portal border indicator
     if (snakeState.mode === 'portal') {
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+        ctx.strokeStyle = primary;
         ctx.lineWidth = 3;
-        ctx.setLineDash([6, 6]);
-        ctx.strokeRect(1.5, 1.5, SNAKE_CANVAS_SIZE - 3, SNAKE_CANVAS_SIZE - 3);
+        ctx.setLineDash([7, 6]);
+        ctx.strokeRect(2, 2, SNAKE_CANVAS_SIZE - 4, SNAKE_CANVAS_SIZE - 4);
         ctx.setLineDash([]);
     }
 
-    // Draw Normal Apple
+    const pulse = 1 + Math.sin(performance.now() / 220) * 0.06;
     const fx = (snakeState.food.x + 0.5) * SNAKE_CELL;
     const fy = (snakeState.food.y + 0.5) * SNAKE_CELL;
     ctx.save();
-    ctx.shadowColor = 'rgba(244, 63, 94, 0.55)';
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = '#f43f5e';
+    ctx.shadowColor = 'rgba(244, 63, 94, 0.42)';
+    ctx.shadowBlur = 10;
+    ctx.fillStyle = '#e11d48';
     ctx.beginPath();
-    ctx.arc(fx, fy + 1, SNAKE_CELL * 0.38, 0, Math.PI * 2);
+    ctx.arc(fx, fy + 1, SNAKE_CELL * 0.37 * pulse, 0, Math.PI * 2);
     ctx.fill();
-    // Apple leaf
-    ctx.fillStyle = '#34d399';
+    ctx.fillStyle = '#10b981';
     ctx.beginPath();
-    ctx.ellipse(fx + 2, fy - SNAKE_CELL * 0.34, 4, 2.2, -0.5, 0, Math.PI * 2);
+    ctx.ellipse(fx + 2, fy - SNAKE_CELL * 0.34, 4.2, 2.3, -0.5, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
 
-    // Draw Bonus Star Food
     if (snakeState.bonusFood) {
         const bx = (snakeState.bonusFood.x + 0.5) * SNAKE_CELL;
         const by = (snakeState.bonusFood.y + 0.5) * SNAKE_CELL;
         ctx.save();
-        ctx.shadowColor = 'rgba(250, 204, 21, 0.75)';
-        ctx.shadowBlur = 16;
-        ctx.fillStyle = '#facc15';
+        ctx.shadowColor = 'rgba(245, 158, 11, 0.65)';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
-        ctx.arc(bx, by, SNAKE_CELL * 0.42, 0, Math.PI * 2);
+        ctx.arc(bx, by, SNAKE_CELL * 0.42 * pulse, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = '#713f12';
-        ctx.font = 'bold 12px Outfit, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 13px Outfit, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('★', bx, by + 1);
         ctx.restore();
     }
 
-    // Draw Snake Segments
-    const accent = getComputedStyle(document.documentElement).getPropertyValue('--p-strong').trim() || '#38bdf8';
-    const primary = getComputedStyle(document.documentElement).getPropertyValue('--p').trim() || '#2F75A8';
+    const tickMs = getSnakeTickMs();
+    const t = (snakeState.running && !snakeState.paused && !snakeState.gameOver)
+        ? Math.min(1, Math.max(0, (performance.now() - snakeState.lastStepAt) / tickMs))
+        : 1;
 
-    snakeState.snake.forEach((seg, index) => {
-        const x = seg.x * SNAKE_CELL + 2;
-        const y = seg.y * SNAKE_CELL + 2;
-        const size = SNAKE_CELL - 4;
-        const radius = index === 0 ? 8 : 6;
+    // Draw interpolated snake segments from tail to head so head sits cleanly on top
+    for (let index = snakeState.snake.length - 1; index >= 0; index--) {
+        const seg = snakeState.snake[index];
+        const prev = snakeState.prevSnake[index] || snakeState.prevSnake[snakeState.prevSnake.length - 1] || seg;
+        const wrapped = Math.abs(seg.x - prev.x) > 1 || Math.abs(seg.y - prev.y) > 1;
+        const ix = wrapped ? seg.x : prev.x + (seg.x - prev.x) * t;
+        const iy = wrapped ? seg.y : prev.y + (seg.y - prev.y) * t;
+
+        const pad = index === 0 ? 1.5 : 2.5;
+        const x = ix * SNAKE_CELL + pad;
+        const y = iy * SNAKE_CELL + pad;
+        const size = SNAKE_CELL - pad * 2;
+        const radius = index === 0 ? 9 : 7;
 
         ctx.save();
         if (index === 0) {
-            ctx.fillStyle = accent;
-            ctx.shadowColor = accent;
-            ctx.shadowBlur = 10;
+            ctx.fillStyle = primary;
+            ctx.shadowColor = primary;
+            ctx.shadowBlur = 8;
         } else {
-            ctx.fillStyle = index % 2 === 0 ? primary : accent;
-            ctx.globalAlpha = Math.max(0.52, 1 - index * 0.012);
+            ctx.fillStyle = primary;
+            ctx.globalAlpha = Math.max(0.45, 0.92 - index * 0.015);
         }
 
         ctx.beginPath();
-        if (ctx.roundRect) {
-            ctx.roundRect(x, y, size, size, radius);
-        } else {
-            ctx.rect(x, y, size, size);
-        }
+        if (ctx.roundRect) ctx.roundRect(x, y, size, size, radius);
+        else ctx.rect(x, y, size, size);
         ctx.fill();
 
-        // Draw eyes on head
         if (index === 0) {
             ctx.shadowBlur = 0;
-            ctx.fillStyle = '#091222';
-            const cx = seg.x * SNAKE_CELL + SNAKE_CELL / 2;
-            const cy = seg.y * SNAKE_CELL + SNAKE_CELL / 2;
-            const offset = 4.5;
-            const forward = 3.5;
-            let e1x = cx + snakeState.dir.x * forward - snakeState.dir.y * offset;
-            let e1y = cy + snakeState.dir.y * forward + snakeState.dir.x * offset;
-            let e2x = cx + snakeState.dir.x * forward + snakeState.dir.y * offset;
-            let e2y = cy + snakeState.dir.y * forward - snakeState.dir.x * offset;
+            ctx.fillStyle = onPrimary;
+            const cx = ix * SNAKE_CELL + SNAKE_CELL / 2;
+            const cy = iy * SNAKE_CELL + SNAKE_CELL / 2;
+            const offset = 4.6;
+            const forward = 3.6;
+            const e1x = cx + snakeState.dir.x * forward - snakeState.dir.y * offset;
+            const e1y = cy + snakeState.dir.y * forward + snakeState.dir.x * offset;
+            const e2x = cx + snakeState.dir.x * forward + snakeState.dir.y * offset;
+            const e2y = cy + snakeState.dir.y * forward - snakeState.dir.x * offset;
             ctx.beginPath();
-            ctx.arc(e1x, e1y, 2.3, 0, Math.PI * 2);
-            ctx.arc(e2x, e2y, 2.3, 0, Math.PI * 2);
+            ctx.arc(e1x, e1y, 2.5, 0, Math.PI * 2);
+            ctx.arc(e2x, e2y, 2.5, 0, Math.PI * 2);
             ctx.fill();
         }
         ctx.restore();
-    });
+    }
 
-    // Update & draw particles
     for (let i = snakeState.particles.length - 1; i >= 0; i--) {
         const p = snakeState.particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.alpha -= 0.14;
+        p.alpha -= 0.04;
         if (p.alpha <= 0) {
             snakeState.particles.splice(i, 1);
             continue;
@@ -454,29 +531,50 @@ function renderSnakeCanvas() {
         ctx.restore();
     }
 
-    // Overlay when gameOver or not started
+    for (let i = snakeState.popups.length - 1; i >= 0; i--) {
+        const pop = snakeState.popups[i];
+        pop.y -= 0.7;
+        pop.alpha -= 0.028;
+        if (pop.alpha <= 0) {
+            snakeState.popups.splice(i, 1);
+            continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pop.alpha);
+        ctx.fillStyle = onSurface;
+        ctx.font = '800 14px Outfit, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.restore();
+    }
+
     if (snakeState.gameOver || (!snakeState.running && snakeState.score === 0)) {
         ctx.save();
-        ctx.fillStyle = 'rgba(6, 12, 24, 0.72)';
+        ctx.fillStyle = isDark ? 'rgba(10, 13, 18, 0.74)' : 'rgba(245, 248, 254, 0.82)';
         ctx.fillRect(0, 0, SNAKE_CANVAS_SIZE, SNAKE_CANVAS_SIZE);
 
+        ctx.fillStyle = primaryCont;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(SNAKE_CANVAS_SIZE / 2 - 170, SNAKE_CANVAS_SIZE / 2 - 54, 340, 108, 24);
+        else ctx.rect(SNAKE_CANVAS_SIZE / 2 - 170, SNAKE_CANVAS_SIZE / 2 - 54, 340, 108);
+        ctx.fill();
+
         ctx.textAlign = 'center';
-        ctx.fillStyle = '#f0f6ff';
-        ctx.font = '800 28px Outfit, sans-serif';
+        ctx.fillStyle = onSurface;
+        ctx.font = '800 26px Outfit, sans-serif';
         ctx.fillText(
             snakeState.gameOver ? 'GAME OVER' : 'SNAKE ARCADE',
             SNAKE_CANVAS_SIZE / 2,
-            SNAKE_CANVAS_SIZE / 2 - 14
+            SNAKE_CANVAS_SIZE / 2 - 10
         );
 
-        ctx.fillStyle = 'rgba(226, 238, 255, 0.78)';
-        ctx.font = '600 15px Outfit, sans-serif';
+        ctx.font = '600 14px "Noto Sans JP", sans-serif';
         ctx.fillText(
             snakeState.gameOver
-                ? `獲得スコア: ${snakeState.score}点 — クリックまたはSpaceで再挑戦`
-                : '画面タップ / スタートボタン / 矢印キーで開始',
+                ? `スコア ${snakeState.score}点 · タップまたはSpaceで再挑戦`
+                : 'タップ / スタート / 方向キーで開始',
             SNAKE_CANVAS_SIZE / 2,
-            SNAKE_CANVAS_SIZE / 2 + 20
+            SNAKE_CANVAS_SIZE / 2 + 24
         );
         ctx.restore();
     }
@@ -689,13 +787,19 @@ function updatePuzzleStatsUI() {
         bestEl.textContent = best ? `${best.moves}手 (${formatGameTime(best.seconds)})` : '未記録';
     }
 
+    const progressBar = document.getElementById('puzzle-progress-bar');
+    const progressLabel = document.getElementById('puzzle-progress-label');
+    const total = puzzleState.size * puzzleState.size - 1;
+    const correctCount = puzzleState.tiles.filter((v, i) => v !== 0 && v === i + 1).length;
+    const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+    if (progressBar?.style) progressBar.style.width = `${puzzleState.solved ? 100 : pct}%`;
+    if (progressLabel) progressLabel.textContent = `${puzzleState.solved ? 100 : pct}%`;
+
     if (statusEl) {
         if (puzzleState.solved) {
-            statusEl.textContent = `クリアおめでとうございます！ ${puzzleState.moves}手・${formatGameTime(puzzleState.seconds)}で完成！`;
+            statusEl.textContent = `CLEAR！ ${puzzleState.moves}手 · ${formatGameTime(puzzleState.seconds)}`;
         } else {
-            const total = puzzleState.size * puzzleState.size - 1;
-            const correctCount = puzzleState.tiles.filter((v, i) => v !== 0 && v === i + 1).length;
-            statusEl.textContent = `正しい位置のタイル: ${correctCount} / ${total}枚（複数タイルまとめスライド対応）`;
+            statusEl.textContent = `整列 ${correctCount} / ${total}枚`;
         }
     }
 }

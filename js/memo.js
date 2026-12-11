@@ -1,6 +1,7 @@
 /* LifeTop - Rich Text Memo with formatting toolbar, auto-save, copy & export */
 import { userConfig } from "./config.js?v=9.0";
 import { save } from "./storage.js?v=9.0";
+import { showToast, triggerLuminaSweep } from "./ui-system.js?v=10-access-plus";
 
 const ALLOWED_TAGS = new Set([
     'B', 'STRONG', 'I', 'EM', 'U', 'S', 'STRIKE', 'DEL', 'MARK',
@@ -325,6 +326,8 @@ export async function copyMemoContent() {
     try {
         await navigator.clipboard.writeText(text);
         if (statusEl) statusEl.textContent = 'クリップボードにコピーしました！';
+        showToast('メモをクリップボードにコピーしました');
+        triggerLuminaSweep(globalThis.document?.querySelector?.('.memo-copy-btn'));
     } catch {
         if (textarea) {
             textarea.hidden = false;
@@ -332,6 +335,8 @@ export async function copyMemoContent() {
             document.execCommand('copy');
             textarea.hidden = true;
             if (statusEl) statusEl.textContent = 'クリップボードにコピーしました！';
+            showToast('メモをクリップボードにコピーしました');
+            triggerLuminaSweep(globalThis.document?.querySelector?.('.memo-copy-btn'));
         }
     }
 }

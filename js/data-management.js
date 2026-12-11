@@ -1,11 +1,12 @@
-import { userConfig, DEFAULT_SETTINGS, STORAGE_KEY, themes, colorCombos, fontStyles, bgGradients } from './config.js?v=9.0';
+import { userConfig, DEFAULT_SETTINGS, STORAGE_KEY, PDS4_COMBO_IDS, themes, colorCombos, fontStyles, bgGradients } from './config.js?v=9.0';
 import { writeStoredConfig } from './storage.js?v=9.0';
+import { confirmDialog } from './ui-dialog.js';
 
 export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function createBackup(config = userConfig) {
-    return JSON.stringify({ format: 'lifetop-backup', version: 1, appVersion: '9.0', createdAt: new Date().toISOString(), data: config }, null, 2);
+    return JSON.stringify({ format: 'lifetop-backup', version: 1, appVersion: '10.0-pds4', createdAt: new Date().toISOString(), data: config }, null, 2);
 }
 
 export function resetSettingsSnapshot(config = userConfig) {
@@ -25,12 +26,27 @@ export function parseBackup(text) {
         throw new Error('対応するLifeTopバックアップではありません。');
     }
     const data = backup.data;
-    // Backups created before synchronization timing existed remain restorable.
+    // Backups created before PDS4 or synchronization timing existed remain restorable.
     if (!Object.hasOwn(data, 'syncTiming')) data.syncTiming = DEFAULT_SETTINGS.syncTiming;
+    if (!Object.hasOwn(data, 'colorCombo')) data.colorCombo = DEFAULT_SETTINGS.colorCombo;
+    if (!Object.hasOwn(data, 'density')) data.density = data.compactLayout ? 'compact' : DEFAULT_SETTINGS.density;
+    if (!Object.hasOwn(data, 'comfort')) data.comfort = DEFAULT_SETTINGS.comfort;
+    if (!Object.hasOwn(data, 'motionMode')) data.motionMode = data.reduceMotion ? 'reduced' : DEFAULT_SETTINGS.motionMode;
+
     for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {
         if (typeof data[key] !== typeof value) throw new Error('設定データが不足しているか、形式が正しくありません。');
     }
-    const choices = {textSize:['standard','large','larger'],searchShape:['pill','rounded','square'],searchEngine:['google','bing','duckduckgo','yahoo'],syncTiming:['every3','everyVisit','live','manual']};
+    const choices = {
+        textSize: ['standard', 'large', 'larger'],
+        searchShape: ['pill', 'rounded', 'square'],
+        searchEngine: ['google', 'bing', 'duckduckgo', 'yahoo'],
+        syncTiming: ['every3', 'everyVisit', 'live', 'manual'],
+        colorMode: ['system', 'light', 'dark'],
+        colorCombo: PDS4_COMBO_IDS,
+        density: ['comfortable', 'spacious', 'compact', 'focus'],
+        comfort: ['standard', 'calm'],
+        motionMode: ['standard', 'reduced', 'expressive']
+    };
     if (Object.entries(choices).some(([key, values]) => !values.includes(data[key])) ||
         ![...themes, ...colorCombos.map(combo => combo.theme)].includes(data.theme) ||
         !fontStyles.some(font => font.family === data.fontFamily) || !Object.hasOwn(bgGradients, data.bgType)) {
@@ -85,7 +101,7 @@ export function initDataManagement() {
     };
     download.addEventListener('click', () => {
         try {
-            const blob = new Blob([createBackup()], {type:'application/json'});
+            const blob = new Blob([createBackup()], { type: 'application/json' });
             if (blob.size > MAX_BACKUP_BYTES) throw new Error('データが10MBを超えているため、バックアップを作成できません。');
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -121,8 +137,15 @@ export function initDataManagement() {
             window.location.reload();
         } catch { status.textContent = '保存できませんでした。現在のデータは変更していません。ブラウザの保存設定や空き容量を確認してください。'; }
     });
-    reset.addEventListener('click', () => {
-        if (!window.confirm('プロフィール・外観・時計・表示設定をデフォルトに戻します。ブックマーク・タスク・メモは残ります。実行しますか？')) return;
+    reset.addEventListener('click', async () => {
+        const accepted = await confirmDialog({
+            title: 'すべての設定を初期化しますか？',
+            message: 'プロフィール・外観・時計・表示設定を既定値に戻します。ブックマーク・タスク・メモは残ります。',
+            confirmLabel: '初期化する',
+            cancelLabel: 'キャンセル',
+            danger: true
+        });
+        if (!accepted) return;
         resetStatus.textContent = '';
         try {
             storeSnapshot(resetSettingsSnapshot());

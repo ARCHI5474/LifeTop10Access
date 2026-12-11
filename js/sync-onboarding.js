@@ -12,7 +12,9 @@ export function initSyncOnboarding({login, openAccount}) {
         const [title,copy]=steps[step];
         el('sync-guide-title').textContent=title;el('sync-guide-copy').textContent=copy;
         el('sync-guide-progress').textContent=`${step+1} / 3 · 同期のはじめ方`;
-        primary.textContent=busy?'ログインしています…':step<2?'次へ':user?'アカウントを確認':'Googleでログインして自動移行';
+        const label=busy?'ログインしています…':step<2?'次へ':user?'アカウントを確認':'Googleでログインして自動移行';
+        const face=primary.querySelector?.('.pasidea-button-face');
+        if(face)face.textContent=label;else primary.textContent=label;
         primary.disabled=busy;el('sync-guide-back').hidden=step<=0;
         el('sync-guide-error').textContent='';
     };

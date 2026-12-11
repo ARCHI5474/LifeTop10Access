@@ -22,6 +22,7 @@ let swLaps = [];
 // ツールタブ切り替え
 export function switchClockToolTab(tool) {
     if (!['timer', 'stopwatch'].includes(tool)) return;
+    const prevTool = activeTool;
     activeTool = tool;
     const timerPane = document.getElementById('clock-timer-pane');
     const swPane = document.getElementById('clock-stopwatch-pane');
@@ -31,16 +32,22 @@ export function switchClockToolTab(tool) {
     swBtn?.setAttribute('aria-selected', String(tool === 'stopwatch'));
     if (timerBtn) timerBtn.tabIndex = tool === 'timer' ? 0 : -1;
     if (swBtn) swBtn.tabIndex = tool === 'stopwatch' ? 0 : -1;
+    const activePane = tool === 'timer' ? timerPane : swPane;
+    const inactivePane = tool === 'timer' ? swPane : timerPane;
+    inactivePane?.classList.remove('active', 'pds4-slide-enter');
+    activePane?.classList.add('active');
     if (tool === 'timer') {
-        timerPane?.classList.add('active');
-        swPane?.classList.remove('active');
         timerBtn?.classList.add('active');
         swBtn?.classList.remove('active');
     } else {
-        swPane?.classList.add('active');
-        timerPane?.classList.remove('active');
         swBtn?.classList.add('active');
         timerBtn?.classList.remove('active');
+    }
+    if (prevTool !== tool && activePane?.classList) {
+        activePane.style?.setProperty?.('--pds4-slide-dir', tool === 'stopwatch' ? '1' : '-1');
+        activePane.classList.remove('pds4-slide-enter');
+        void activePane.offsetWidth;
+        activePane.classList.add('pds4-slide-enter');
     }
 }
 
@@ -125,6 +132,12 @@ function updateTimerDisplay() {
     const m = Math.floor(remaining / 60);
     const s = remaining % 60;
     el.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+    const bar = document.getElementById('timer-progress-bar');
+    if (bar?.style) {
+        const pct = timerDuration > 0 ? Math.max(0, Math.min(100, (timerRemaining / timerDuration) * 100)) : 0;
+        bar.style.width = `${pct}%`;
+        bar.classList?.toggle?.('pasidea-lumina-guide', timerRunning);
+    }
 }
 
 function updateTimerPresets() {
@@ -138,8 +151,8 @@ function updateTimerButtons() {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(timerRunning));
     btn.innerHTML = timerRunning
-        ? '<span class="material-symbols-outlined">pause</span> 一時停止'
-        : '<span class="material-symbols-outlined">play_arrow</span> スタート';
+        ? '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">pause</span> 一時停止</span>'
+        : '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>';
 }
 
 function onTimerComplete() {
@@ -294,8 +307,8 @@ function updateSwButtons() {
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(swRunning));
     btn.innerHTML = swRunning
-        ? '<span class="material-symbols-outlined">pause</span> 一時停止'
-        : '<span class="material-symbols-outlined">play_arrow</span> スタート';
+        ? '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">pause</span> 一時停止</span>'
+        : '<span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>';
 }
 
 function formatStopwatchTime(ms) {

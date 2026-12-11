@@ -1,385 +1,2136 @@
-/* PDS3 tokens for shared LifeTop components. */
+/* ==========================================================================
+   LifeTop10 Access — Pasidea DesignSystem 4.0 (PDS4) Integration Layer
+   All colors strictly reference --pasidea-* tokens (PDS4-COL-001).
+   All interactive controls enforce >= 48x48px & >= 8px gap (PDS4-DIM-001).
+   ========================================================================== */
+
+/* 1. Legacy Variable Bridge -> PDS4 Semantic Tokens */
+:root,
 body.ui-system {
-  --md-sys-color-primary: var(--ui-primary);
-  --md-sys-color-on-primary: var(--ui-on-primary);
-  --md-sys-color-primary-container: var(--ui-primary-soft);
-  --md-sys-color-on-primary-container: var(--ui-on-primary-soft);
-  --md-sys-color-secondary-container: var(--ui-primary-soft);
-  --md-sys-color-on-secondary-container: var(--ui-on-primary-soft);
-  --md-sys-color-surface: var(--ui-bg);
-  --md-sys-color-surface-container-low: var(--ui-surface);
-  --md-sys-color-surface-container: var(--ui-surface);
-  --md-sys-color-surface-container-high: var(--ui-surface-muted);
-  --md-sys-color-surface-container-highest: var(--ui-surface-muted);
-  --md-sys-color-on-surface: var(--ui-text);
-  --md-sys-color-on-surface-variant: var(--ui-text-muted);
-  --md-sys-color-outline: var(--ui-control-border);
-  --md-sys-color-outline-variant: var(--ui-border);
-  --md-sys-color-error: var(--ui-danger);
-  --md-sys-color-tertiary: var(--ui-success);
-  --text-color: var(--ui-text);
-  --text-secondary: var(--ui-text-muted);
-  --text-muted: var(--ui-text-muted);
-  --line-soft: var(--ui-border);
-  --control-border: var(--ui-control-border);
-  --panel-border: var(--ui-border);
-  --p: var(--ui-primary);
-  --p-strong: var(--ui-primary);
-  --p-soft: var(--ui-primary-soft);
-  --p-rgb: var(--ui-primary-rgb, 168, 199, 250);
-  --glass-bg: var(--ui-surface);
-  --surface-raised: var(--ui-surface);
-  --surface-soft: var(--ui-surface-muted);
-  --surface-card-hover: var(--ui-surface-muted);
-  --control-bg: var(--ui-surface-muted);
-  --input-bg: var(--ui-surface);
-  --panel-bg: var(--ui-surface);
-  --glass-border: var(--ui-border);
-  --glass-shadow: var(--ui-shadow-sm);
-  --dialog-shadow: var(--ui-shadow-lg);
+  --md-sys-color-primary: var(--pasidea-primary);
+  --md-sys-color-on-primary: var(--pasidea-on-primary);
+  --md-sys-color-primary-container: var(--pasidea-primary-container);
+  --md-sys-color-on-primary-container: var(--pasidea-on-primary-container);
+  --md-sys-color-secondary-container: var(--pasidea-secondary-container);
+  --md-sys-color-on-secondary-container: var(--pasidea-on-secondary-container);
+  --md-sys-color-surface: var(--pasidea-surface);
+  --md-sys-color-surface-container-lowest: var(--pasidea-surface-container-lowest);
+  --md-sys-color-surface-container-low: var(--pasidea-surface-container-low);
+  --md-sys-color-surface-container: var(--pasidea-surface-container);
+  --md-sys-color-surface-container-high: var(--pasidea-surface-container-high);
+  --md-sys-color-surface-container-highest: var(--pasidea-surface-container-highest);
+  --md-sys-color-on-surface: var(--pasidea-on-surface);
+  --md-sys-color-on-surface-variant: var(--pasidea-on-surface-variant);
+  --md-sys-color-outline: var(--pasidea-outline);
+  --md-sys-color-outline-variant: var(--pasidea-outline-variant);
+  --md-sys-color-error: var(--pasidea-error);
+  --md-sys-color-tertiary: var(--pasidea-success);
+
+  --text-color: var(--pasidea-on-surface);
+  --text-secondary: var(--pasidea-on-surface-variant);
+  --text-muted: var(--pasidea-on-surface-variant);
+  --line-soft: var(--pasidea-outline-variant);
+  --control-border: var(--pasidea-outline);
+  --panel-border: var(--pasidea-outline-variant);
+
+  --p: var(--pasidea-primary);
+  --p-strong: var(--pasidea-primary);
+  --p-soft: var(--pasidea-primary-container);
+
+  --glass-bg: var(--pasidea-surface-container-low);
+  --surface-raised: var(--pasidea-surface-container-low);
+  --surface-soft: var(--pasidea-surface-container);
+  --surface-card-hover: var(--pasidea-surface-container-high);
+  --control-bg: var(--pasidea-surface-container);
+  --input-bg: var(--pasidea-surface-container-lowest);
+  --panel-bg: var(--pasidea-surface-container-highest);
+  --glass-border: var(--pasidea-outline-variant);
+  --glass-shadow: var(--pasidea-elevation-flat);
+  --dialog-shadow: var(--pasidea-elevation-overlay);
   --inner-highlight: none;
-  --gummy-sheen: none;
+  --gummy-sheen: var(--pasidea-sheen);
   --gummy-highlight: none;
-  --gummy-surface: var(--ui-surface);
-  --gummy-control: var(--ui-surface-muted);
-  --gummy-on-control: var(--ui-text);
-  --gummy-body-shadow: var(--ui-shadow-sm);
-  --gummy-radius-control: var(--ui-radius-sm);
-  --gummy-radius-selected: var(--ui-radius-sm);
-  --gummy-radius-card: var(--ui-radius-md);
-  --gummy-radius-dialog: var(--ui-radius-lg);
-  --radius-hero: var(--ui-radius-md);
-  --radius-card: var(--ui-radius-md);
-  --radius-dialog: var(--ui-radius-lg);
-  --radius-lg: var(--ui-radius-lg);
-  --radius-md: var(--ui-radius-md);
-  --radius-sm: var(--ui-radius-sm);
-  --control-radius: var(--ui-radius-sm);
-  --duration-press: var(--ui-duration-instant);
-  --duration-fast: var(--ui-duration-fast);
-  --duration-normal: var(--ui-duration-normal);
-  --duration-open: var(--ui-duration-normal);
-  --duration-close: var(--ui-duration-fast);
-  --duration-switch: var(--ui-duration-fast);
-  --ease-spring: var(--ui-ease-standard);
-  --gummy-spring: var(--ui-ease-standard);
-  --motion-soft-spring: var(--ui-ease-standard);
-  --control-feedback: background-color var(--ui-duration-fast) var(--ui-ease-standard), border-color var(--ui-duration-fast) var(--ui-ease-standard), transform var(--ui-duration-instant) var(--ui-ease-standard);
+  --gummy-surface: var(--pasidea-surface-container-low);
+  --gummy-control: var(--pasidea-surface-container);
+  --gummy-on-control: var(--pasidea-on-surface);
+  --gummy-body-shadow: var(--pasidea-elevation-flat);
+
+  --ui-card-fill: var(--pasidea-surface-container-low);
+  --ui-card-background: var(--pasidea-surface-container-low);
+  --ui-card-border: var(--pasidea-outline-variant);
+  --ui-card-shadow: var(--pasidea-elevation-flat);
+  --ui-inset-fill: var(--pasidea-surface-container);
+  --ui-icon-fill: var(--pasidea-surface-container-high);
+  --ui-icon-color: var(--pasidea-on-surface-variant);
+
+  --gummy-radius-control: var(--pasidea-radius-full);
+  --gummy-radius-selected: var(--pasidea-radius-md);
+  --gummy-radius-card: var(--pasidea-radius-lg);
+  --gummy-radius-dialog: var(--pasidea-radius-xl);
+  --radius-hero: var(--pasidea-radius-lg);
+  --radius-card: var(--pasidea-radius-lg);
+  --radius-dialog: var(--pasidea-radius-xl);
+  --radius-lg: var(--pasidea-radius-lg);
+  --radius-md: var(--pasidea-radius-md);
+  --radius-sm: var(--pasidea-radius-sm);
+  --control-radius: var(--pasidea-radius-full);
+
+  --duration-press: var(--pasidea-duration-press);
+  --duration-fast: var(--pasidea-duration-hover);
+  --duration-normal: var(--pasidea-duration-release);
+  --duration-open: var(--pasidea-duration-standard);
+  --duration-close: var(--pasidea-duration-hover);
+  --duration-switch: var(--pasidea-duration-micro);
+  --ease-spring: var(--pasidea-ease-bounce-soft);
+  --gummy-spring: var(--pasidea-ease-bounce-soft);
+  --motion-soft-spring: var(--pasidea-ease-bounce-soft);
+}
+
+/* Text Size & High Contrast Accessibility Scaling */
+html[data-text-size="large"] { font-size: 112.5%; }
+html[data-text-size="larger"] { font-size: 125%; }
+html.high-contrast,
+:root.high-contrast {
+  --pasidea-outline-variant: var(--pasidea-outline);
+  --pasidea-border-width: 2px;
+  --text-color: var(--pasidea-on-surface);
+  --text-secondary: var(--pasidea-on-surface-variant);
+  --text-muted: var(--pasidea-on-surface-variant);
+  --line-soft: var(--pasidea-outline);
+}
+:root.high-contrast body.ui-system .glass-card {
+  border-color: var(--pasidea-outline) !important;
+}
+
+/* Global hidden & popover protection over display:flex/grid rules */
+body.ui-system [hidden] {
+  display: none !important;
+}
+[popover]:not(:popover-open) {
+  display: none !important;
+}
+
+/* 2. Base Page & Background Surfaces */
+html:has(body.ui-system) {
+  background: var(--pasidea-surface);
+}
+html:has(body.ui-system.has-custom-background) {
+  background: transparent;
+}
+body.ui-system {
   margin: 0;
-  background: var(--ui-bg);
-  color: var(--ui-text);
-  font: 400 var(--pasidea-type-body)/1.6 var(--ui-font);
+  background: var(--pasidea-surface);
+  color: var(--pasidea-on-surface);
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-body);
+  line-height: 1.6;
 }
-html:has(body.ui-system) { background: var(--ui-bg, #111318); }
-html:has(body.ui-system.has-custom-background) { background: transparent; }
-body.ui-system.has-custom-background { background: transparent !important; }
-body.ui-system .bg-overlay { background: var(--ui-bg); }
-body.ui-system.has-custom-background .bg-overlay { background: var(--bg-gradient); }
-body.ui-system .bg-overlay::after { background: none; }
-body.ui-system.has-background-image .bg-overlay::after { background: rgb(0 0 0 / 45%); }
-body.ui-system :is(.glass-card,.mini-content,.settings-section,.mini-app-card,.game-guide-card,.game-score-card,.clock-tool-card) {
-  background: var(--ui-surface) !important;
-  color: var(--ui-text);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--pasidea-radius-card) !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+body.ui-system.has-custom-background {
+  background: transparent !important;
 }
-body.ui-system :is(.glass-card,.hero-section):is(:hover,:active) { transform: none !important; scale: 1 !important; box-shadow: none !important; }
-body.ui-system :is(.glass-card,.hero-section)::before { background: none !important; box-shadow: none !important; }
-body.ui-system :is(.glass-card,.mini-content,.settings-section) { padding: var(--ui-space-6); }
-body.ui-system :is(.settings-panel,.help-modal-card,.popup-modal-card,.weather-modal-content,.game-modal-card,.game-rules,.sync-guide,.bookmark-dialog) {
-  background: var(--ui-surface) !important;
-  color: var(--ui-text);
-  border: 1px solid var(--ui-border);
-  border-radius: var(--pasidea-radius-dialog) !important;
-  box-shadow: var(--ui-shadow-lg) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+body.ui-system .bg-overlay {
+  background: var(--pasidea-ambient-glow), var(--pasidea-surface);
 }
-body.ui-system .modal-overlay { background: rgb(0 0 0 / 55%); backdrop-filter: none; }
-body.ui-system :is(.card-header,.utility-card-header,.bookmark-card-header) { margin-bottom: var(--ui-space-6); padding-bottom: 0; }
-body.ui-system :is(.card-header h3,.mini-app-card strong,.game-sidebar h3,.settings-section h3,.settings-about h3) { font-family: var(--ui-font); font-size: var(--pasidea-type-heading); line-height: 1.4; font-weight: 700; letter-spacing: 0; }
-body.ui-system :is(.mini-main h1,.settings-title) { font-family: var(--ui-font); font-size: 28px; line-height: 1.3; font-weight: 700; letter-spacing: 0; }
-body.ui-system :is(.mini-main h2,.weather-modal-title,.help-modal-title) { font-family: var(--ui-font); font-size: var(--pasidea-type-title); line-height: 1.35; font-weight: 700; }
-body.ui-system :is(.settings-help,.settings-section-desc,.mini-note,.mini-storage-note,.mini-kicker,.mini-app-card small,.mini-brand span,.news-status-text,.news-source-badge,.memo-save-status,.weather-summary-label,.environment-info,.settings-about-codename,.game-note,.game-record-line) { font-size: 12px !important; line-height: 1.5; color: var(--ui-text-muted); }
-body.ui-system :is(.mini-intro,.mini-app-card span,.todo-text,.news-title,.news-item-title,.trend-title,.yt-card-title,.settings-section p,.settings-section label,.memo-footer,.mini-page label) { font-family: var(--ui-font); font-size: 14px; line-height: 1.6; }
-body.ui-system :is(button,.primary-btn,.secondary-btn,.tonal-btn,.text-btn,.ctrl-btn,.mini-file-label,.background-upload-btn):not(.cc-control):not(.puzzle-tile):not(.othello-cell):not(.go-cell):not(.shogi-cell):not(.casual-cell):not(.memory-card):not(:where(.game-stage-wrap *, .extra-board *, .puzzle-board *, .othello-board *)) {
-  font-family: var(--ui-font);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  border-radius: var(--ui-radius-sm);
-  transition: var(--control-feedback);
-  box-shadow: none;
+body.ui-system.has-custom-background .bg-overlay {
+  background: var(--bg-gradient);
 }
-body.ui-system :is(.primary-btn,.search-button,.todo-input-wrapper > button):is(:hover,:not(:hover)),
-body.ui-system #game-modal .primary-btn:is(:hover,:not(:hover)) {
-  background: var(--ui-primary) !important;
-  color: var(--ui-on-primary) !important;
-  border: 1px solid transparent;
-  border-radius: var(--ui-radius-pill);
-  min-height: var(--ui-control-height);
-  padding: var(--ui-space-2) var(--ui-space-4);
-  box-shadow: var(--ui-sheen) !important;
+body.ui-system .bg-overlay::after {
+  background: none;
 }
-body.ui-system :is(.primary-btn,.search-button,.todo-input-wrapper > button):hover:not(:disabled) { background: var(--ui-primary-hover) !important; }
-body.ui-system :is(.primary-btn,.search-button,.todo-input-wrapper > button):active:not(:disabled) { background: var(--ui-primary-pressed) !important; }
-body.ui-system :is(.secondary-btn,.tonal-btn,.ctrl-btn,.background-upload-btn,.timer-preset-btn,.mini-file-label,.add-bookmark-btn,.add-folder-btn):is(:hover,:not(:hover)),
-body.ui-system #game-modal :is(.tonal-btn,.ctrl-btn,.extra-controls button):is(:hover,:not(:hover)) {
-  background: var(--ui-surface) !important;
-  color: var(--ui-text) !important;
-  border: 1px solid var(--ui-control-border);
-  border-radius: var(--ui-radius-pill);
-  min-height: var(--ui-control-height);
-  padding: var(--ui-space-2) var(--ui-space-4);
-  box-shadow: none !important;
+body.ui-system.has-background-image .bg-overlay::after {
+  background: var(--pasidea-wallpaper-scrim);
 }
-body.ui-system :is(.secondary-btn,.tonal-btn,.ctrl-btn,.mini-file-label,.timer-preset-btn):hover:not(:disabled) { background: var(--ui-surface-muted) !important; }
-body.ui-system .text-btn:is(:hover,:not(:hover)) { background: transparent !important; color: var(--ui-primary); border: 1px solid transparent; border-radius: var(--ui-radius-sm); min-height: 40px; padding: 8px 12px; box-shadow: none; }
-body.ui-system :is(.icon-btn,.icon-btn-small,.close-action,.search-clear-btn,.memo-tool-btn):is(:hover,:not(:hover)),
-body.ui-system .dashboard-header :is(.icon-btn,.icon-btn-small):is(:hover,:not(:hover)) {
+
+/* Skip Link (Visible on Focus) */
+.pasidea-skip-link:focus {
+  position: fixed;
+  inset-block-start: var(--pasidea-space-12);
+  inset-inline-start: var(--pasidea-space-16);
+  z-index: var(--pasidea-z-toast);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  padding: 8px;
-  border: 1px solid transparent;
-  border-radius: var(--ui-radius-sm);
-  background: transparent;
-  color: var(--ui-text-muted);
-  box-shadow: none;
-}
-body.ui-system :is(.icon-btn,.icon-btn-small,.close-action,.memo-tool-btn):hover { background: var(--ui-surface-muted); color: var(--ui-text); }
-body.ui-system :is(button,.tonal-btn,.text-btn,.ctrl-btn,.icon-btn,.mini-file-label):disabled { opacity: .48; cursor: not-allowed; }
-body.ui-system :is(button,a,summary,[contenteditable],.mini-file-label,.background-upload-btn):focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
-body.ui-system :is(button,a.primary-btn,a.tonal-btn):active:not(:disabled) { scale: 1 !important; transform: scale(.98); }
-body.ui-system :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea,.settings-input,.bookmark-folder-select) {
-  min-height: var(--ui-control-height);
-  border: 1px solid var(--ui-control-border);
-  border-radius: var(--pasidea-radius-input);
-  padding: var(--ui-space-2) var(--ui-space-3);
-  color: var(--ui-text);
-  background: var(--ui-surface);
-  font: 400 14px/1.5 var(--ui-font);
-  box-shadow: none;
-}
-body.ui-system :is(input,select,textarea):focus-visible { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
-body.ui-system input::placeholder, body.ui-system textarea::placeholder { color: var(--ui-text-muted); opacity: .85; }
-body.ui-system :is(input[type=checkbox],input[type=radio],input[type=range]) { accent-color: var(--ui-primary); }
-body.ui-system :is(.utility-tabs,.news-tabs,.bookmark-tabs-container,.clock-tool-switch,.game-selector-tabs,.settings-category-tabs) { background: var(--ui-surface-muted); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-sm); box-shadow: none; padding: 4px; gap: 4px; }
-body.ui-system :is(.tab-btn,.tool-tab-btn,.news-tab-btn,.bookmark-tab-item,.game-tab-btn,.game-seg-btn,.bm-dialog-mode-btn,.settings-category-tabs > button):is(:hover,:not(:hover)) {
-  min-height: 36px;
-  background: transparent;
-  color: var(--ui-text-muted);
-  border: 0;
-  border-radius: var(--ui-radius-xs);
-  font-size: 14px;
-  font-weight: 500;
-  box-shadow: none;
-}
-body.ui-system :is(.tab-btn,.tool-tab-btn,.news-tab-btn,.bookmark-tab-item,.game-tab-btn,.game-seg-btn,.bm-dialog-mode-btn,.settings-category-tabs > button):is(.active,[aria-selected=true],[aria-pressed=true]) {
-  background: var(--ui-primary-soft) !important;
-  color: var(--ui-on-primary-soft) !important;
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--ui-primary) !important;
-}
-body.ui-system .sliding-selection::before { display: none !important; }
-body.ui-system :is(.bookmark-item,.todo-item,.news-item,.trend-item,.yt-card-item) { background: transparent; border: 1px solid transparent; border-bottom-color: var(--ui-border); border-radius: var(--ui-radius-sm); box-shadow: none; }
-body.ui-system :is(.bookmark-item,.todo-item,.news-item,.trend-item,.yt-card-item):hover { background: var(--ui-surface-muted); transform: none; box-shadow: none; }
-body.ui-system .bookmark-item { background: var(--ui-surface-muted); border: 1px solid var(--ui-border); }
-body.ui-system :is(.todo-delete,.bookmark-delete,.bookmark-delete-btn,.danger-btn) { color: var(--ui-danger); }
-body.ui-system :is(.search-form,.search-form:hover,.search-form:focus-within) { background: var(--ui-surface); border: 1px solid var(--ui-control-border); border-radius: var(--search-radius, var(--pasidea-radius-input)); box-shadow: none; padding: 4px 4px 4px 12px; }
-body.ui-system .search-form input[type=search] { background: transparent; border: 0; padding: 8px; outline: none; }
-body.ui-system .search-form:focus-within { outline: 3px solid var(--ui-focus); outline-offset: 2px; }
-body.ui-system .search-button { width: 40px; min-width: 40px; height: 40px; padding: 8px !important; }
-body.ui-system .user-badge { border-radius: var(--ui-radius-sm); border: 1px solid var(--ui-border); background: var(--ui-surface); box-shadow: none; min-height: 40px; }
-body.ui-system :is(.dashboard-header,.weather-summary-row,.hero-section,.dashboard-content > .container) { width: min(var(--ui-content-max),calc(100% - 64px)); max-width: var(--ui-content-max); margin-inline: auto; }
-body.ui-system .dashboard-header { padding: 24px 0; margin-bottom: 8px; }
-body.ui-system .dashboard-content > .container { padding: 0; }
-body.ui-system .hero-section { margin-block: 16px 24px; padding: 32px; gap: 32px; min-height: 232px; }
-body.ui-system .hero-section {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-body.ui-system .hero-section::before { display: none; }
-body.ui-system .dashboard-grid { gap: var(--ui-space-4); }
-body.ui-system #date-display { font-size: 14px; color: var(--ui-text-muted); }
-body.ui-system #greeting { font-family: var(--ui-font); font-size: 20px; line-height: 1.4; font-weight: 600; color: var(--ui-text); }
-body.ui-system #clock { font-family: var(--ui-clock-font,var(--ui-font)); font-size: clamp(48px,6vw,80px); font-variant-numeric: tabular-nums; letter-spacing: -.02em; color: var(--ui-text); text-shadow: none; }
-body.ui-system #clock-sec { font-size: 20px; color: var(--ui-text-muted); }
-body.ui-system.has-custom-background :is(#clock,#clock-sec,#date-display,#greeting) {
-  color: #fff;
-  text-shadow: 0 1px 3px #111318, 0 2px 8px #111318;
-}
-body.ui-system .weather-summary-card { padding: 16px 20px; min-height: 80px; }
-body.ui-system .weather-summary-icon { color: var(--ui-primary); }
-body.ui-system .settings-section { margin-bottom: 16px; }
-body.ui-system .settings-section > h3 { margin-bottom: 16px; }
-body.ui-system .settings-title { font-size: 20px; }
-body.ui-system .settings-panel.active { transition: transform var(--ui-duration-normal) var(--ui-ease-enter),opacity var(--ui-duration-normal) var(--ui-ease-enter) !important; }
-body.ui-system .settings-panel:not(.active) { transition-duration: var(--ui-duration-fast) !important; }
-body.ui-system :is(.mini-main) { max-width: var(--ui-content-max); margin-inline: auto; padding: 32px 32px 64px; }
-body.ui-system .mini-header { padding: 20px max(32px,calc((100% - 1136px)/2)); background: var(--ui-surface); border-color: var(--ui-border); }
-body.ui-system .mini-brand { font-family: var(--ui-font); font-size: 20px; font-weight: 700; }
-body.ui-system .mini-catalog { gap: 16px; }
-body.ui-system .mini-app-card { min-height: 164px; padding: 24px; text-align: left; }
-body.ui-system .mini-app-card:hover { border-color: var(--ui-primary); background: var(--ui-surface-muted) !important; }
-body.ui-system .mini-project-bar, body.ui-system .mini-tools { gap: 12px; margin-block: 16px; }
-body.ui-system .mini-project-bar { padding: 16px; background: var(--ui-surface); border: 1px solid var(--ui-border); border-radius: var(--ui-radius-md); }
-body.ui-system .mini-content { margin-top: 24px; }
-body.ui-system :is(.mini-paper,.mini-grid,.mini-stage,.mini-results,.mini-metrics,.mini-note,.mini-status,.mini-scroll) { border-color: var(--ui-border); border-radius: var(--ui-radius-sm); }
-body.ui-system .mini-paper { background: var(--ui-surface); color: var(--ui-text); font-family: var(--ui-font); }
-body.ui-system .mini-grid th, body.ui-system .mini-grid td { border-color: var(--ui-border); }
-body.ui-system .mini-grid th { background: var(--ui-surface-muted); color: var(--ui-text-muted); font-size: 12px; }
-body.ui-system .mini-grid td input { border: 0; border-radius: 0; background: transparent; min-height: 36px; }
-body.ui-system .mini-status { background: var(--ui-surface); color: var(--ui-text-muted); border-top: 1px solid var(--ui-border); font-size: 12px; }
-body.ui-system .mini-status[data-error=true] { color: var(--ui-danger); }
-body.ui-system :is(.festival-badges li,.festival-ticket-wrap canvas) { border-radius: var(--ui-radius-sm); }
-body.ui-system :is(.animate-fade-in,.animate-clock) { animation: none; opacity: 1; }
-body.ui-system .loading-screen { background: var(--ui-bg); }
-body.ui-system .loading-logo { font: 700 28px/1.3 var(--ui-font); }
-body.ui-system .app-footer { font-size: 12px; color: var(--ui-text-muted); gap: 16px; padding: 24px 16px; }
-/* Game controls share the system; board geometry and meaningful piece colors are content. */
-body.ui-system #game-modal :is(.game-sidebar,.game-guide-card,.extra-controls,.game-metrics,.game-score) { background: var(--ui-surface); border-color: var(--ui-border); border-radius: var(--ui-radius-sm); color: var(--ui-text); box-shadow: none; }
-body.ui-system #game-modal .game-sidebar button { font: 600 12px/1.2 var(--ui-font); border-radius: var(--ui-radius-sm); }
-body.ui-system #game-modal .game-tab-btn { font-size: 12px; }
-body.ui-system #game-modal :is(.game-note,.game-record-line,.game-help-btn,.game-status) { font-size: 12px; }
-body.ui-system :is(.puzzle-tile,.othello-cell,.go-cell,.shogi-cell,.memory-card,.casual-cell) { box-shadow: none; transition: background-color var(--ui-duration-fast) var(--ui-ease-standard); }
-@media(max-width:1023px) {
- body.ui-system :is(.dashboard-header,.weather-summary-row,.hero-section,.dashboard-content > .container) { width: calc(100% - 48px); }
- body.ui-system :is(.mini-main) { padding-inline: 24px; }
- body.ui-system .mini-header { padding-inline: 24px; }
-}
-@media(max-width:639px) {
- body.ui-system :is(.dashboard-header,.weather-summary-row,.hero-section,.dashboard-content > .container) { width: calc(100% - 32px); }
- body.ui-system .dashboard-header { gap: 12px; padding-block: 16px; }
- body.ui-system .header-right { gap: 4px; flex-wrap: wrap; }
- body.ui-system .header-right a { font-size: 12px; padding-inline: 8px; }
- body.ui-system .hero-section { grid-template-columns: 1fr; gap: 24px; padding: 24px; min-height: 0; }
- body.ui-system .glass-card { padding: 20px; }
- body.ui-system .dashboard-grid { grid-template-columns: 1fr; }
- body.ui-system :is(.mini-main) { padding: 24px 16px 64px; }
- body.ui-system .mini-header { padding: 16px; gap: 12px; }
- body.ui-system .mini-project-bar { padding: 12px; }
- body.ui-system .mini-content { padding: 16px; }
- body.ui-system .settings-panel { max-width: calc(100vw - 24px); }
- body.ui-system .weather-summary-card { width: 100%; }
- body.ui-system .settings-panel { width: calc(100vw - 16px); height: min(760px,calc(100dvh - 24px)); max-height: calc(100dvh - 24px); }
- body.ui-system .settings-header { padding: 16px; }
- body.ui-system .settings-body { min-height: 0; padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); gap: 12px; overscroll-behavior: contain; }
- body.ui-system .settings-panel .settings-section { padding: 16px; }
- body.ui-system .settings-category-tabs { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
- body.ui-system .settings-category-tabs::-webkit-scrollbar { display: none; }
- body.ui-system .settings-category-tabs > button { flex: 0 0 auto; white-space: nowrap; }
- body.ui-system .mini-catalog { grid-template-columns: minmax(0,1fr); gap: 12px; }
- body.ui-system .mini-app-card { min-height: 120px; padding: 16px; }
-}
-@media(prefers-reduced-motion:reduce) {
- body.ui-system *, body.ui-system *::before, body.ui-system *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
-}
-body.ui-system .cc-search-input input[type=search], body.ui-system .search-form input[type=search] { border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
-body.ui-system .mini-grid td input { border: 0 !important; border-radius: 0 !important; min-height: 32px; background: transparent !important; }
-body.ui-system #game-modal :is(.puzzle-board,.othello-board,.extra-board,.casual-board) { font-family: var(--ui-font); }
-body.ui-system .settings-panel { transform: translate(-50%,calc(-50% + 12px)) scale(.98) !important; }
-body.ui-system .settings-panel.active { transform: translate(-50%,-50%) scale(1) !important; }
-body.ui-system .weather-modal-content { transform: translateY(12px) scale(.98); transition: transform var(--ui-duration-fast) var(--ui-ease-exit),opacity var(--ui-duration-fast) var(--ui-ease-exit); }
-body.ui-system .weather-modal.active .weather-modal-content { transform: translateY(0) scale(1); transition-duration: var(--ui-duration-normal); transition-timing-function: var(--ui-ease-enter); }
-body.ui-system :is(.help-modal,.popup-modal).active :is(.help-modal-card,.popup-modal-card) { transform: translateY(0) scale(1); }
-body.ui-system small { font-size: 12px; line-height: 1.5; }
-body.ui-system :is(.notice-tag,.notice-text,.news-meta,.news-time,.news-source,.trend-count,.yt-meta,.yt-channel,.clock-tool-label) { font-size: 12px; line-height: 1.5; }
-body.ui-system .help-kicker { font-size: 12px; }
-body.ui-system :is(.game-modal-card,.help-modal-card,.popup-modal-card,.weather-modal-content) { scale: 1 !important; transform: translateY(12px) scale(.98); opacity: 0; transition: transform var(--ui-duration-fast) var(--ui-ease-exit),opacity var(--ui-duration-fast) var(--ui-ease-exit); }
-body.ui-system :is(.game-modal,.help-modal,.popup-modal,.weather-modal).active :is(.game-modal-card,.help-modal-card,.popup-modal-card,.weather-modal-content) { transform: translateY(0) scale(1); opacity: 1; transition: transform var(--ui-duration-normal) var(--ui-ease-enter),opacity var(--ui-duration-normal) var(--ui-ease-enter); }
-body.ui-system :is(.game-modal,.help-modal,.popup-modal,.weather-modal) { transition: opacity var(--ui-duration-fast) var(--ui-ease-exit),visibility 0s linear var(--ui-duration-fast); }
-body.ui-system :is(.game-modal,.help-modal,.popup-modal,.weather-modal).active { transition: opacity var(--ui-duration-normal) var(--ui-ease-enter),visibility 0s; }
-body.ui-system button:not(:disabled):active, body.ui-system a:active { transform: scale(.98) !important; scale: 1 !important; }
-body.ui-system .ui-mode-toggle { flex: none; }
-@media(max-width:639px) { body.ui-system .mini-header { flex-wrap: wrap; } body.ui-system .mini-brand { gap: 8px; } body.ui-system .mini-brand img { width: 28px; height: 28px; } body.ui-system .mini-header .text-btn { font-size: 12px; padding-inline: 8px; } body.ui-system .mini-header .ui-mode-toggle { margin-left: auto; } }
-
-/* Popup applications share the same tokens as the home screen. */
-body.ui-system .dashboard-header { display:flex; justify-content:space-between; }
-body.ui-system .header-right { margin-left:auto; }
-body.ui-system .dashboard-header .icon-btn { width:44px; height:44px; flex:0 0 44px; border:1px solid var(--ui-border); border-radius:14px; background: var(--ui-primary-soft); color: var(--ui-on-primary-soft); box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none; }
-body.ui-system .dashboard-header .icon-btn > .material-symbols-outlined { font-size:20px; }
-body.ui-system .dashboard-header .icon-btn:hover { background: var(--ui-primary-soft); color: var(--ui-on-primary-soft); border-color:var(--ui-primary); box-shadow:none; transform:translateY(-1px); }
-#cc-widgets { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.cc-saved-files { margin-top:24px; }
-.cc-saved-files .cc-row > div { flex:1; min-width:0; overflow-wrap:anywhere; }
-@media(max-width:1023px){#cc-widgets {grid-template-columns:repeat(2,minmax(0,1fr));}}
-
-body.ui-system .weather-summary-row { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch; }
-body.ui-system .weather-summary-card { width:100%;min-width:0;height:100%;flex-wrap:wrap;justify-content:flex-start; }
-.home-summary-card {height:112px;min-height:112px;padding:12px 16px;}
-.home-summary-icon {width:48px;height:48px;min-width:48px;max-width:48px;flex:0 0 48px;display:grid;place-items:center;font-size:26px;line-height:1;border-radius:16px;background:var(--ui-icon-fill);color:var(--ui-icon-color);border:1px solid var(--line-soft);}
-.home-summary-icon > .cc-icon-svg {width:24px;height:24px;}
-.home-summary-chevron {flex:none;color:var(--text-secondary);font-size:22px;}
-.home-summary-card .weather-summary-copy {gap:4px;}
-.home-summary-card .weather-summary-label {font-size:14px;line-height:1.4;color:var(--text-secondary);}
-.home-summary-card .weather-summary-values {gap:6px;flex-wrap:wrap;align-items:baseline;}
-.home-summary-card .weather-summary-values strong {font-size:16px;line-height:1.3;font-weight:600;overflow-wrap:anywhere;}
-@media(max-width:1023px){body.ui-system .weather-summary-row{grid-template-columns:repeat(2,minmax(0,1fr));}.home-summary-card,body.ui-system .weather-summary-card{padding:12px;}}
-@media(max-width:639px){body.ui-system .weather-summary-row{grid-template-columns:1fr;gap:8px;}body.ui-system .weather-summary-card,.home-summary-card{height:72px;min-height:72px;}.home-summary-card{padding:10px 12px;gap:10px;}.home-summary-icon{width:44px;height:44px;min-width:44px;max-width:44px;flex-basis:44px;font-size:24px;}}
-
-body.ui-system.has-background-image :is(.glass-card,.mini-content,.settings-section,.mini-app-card,.game-guide-card,.game-score-card,.clock-tool-card,.settings-panel,.cc-app-popup,.cc-form-dialog,.cc-dashboard-panel) {
-  background-color: color-mix(in srgb,var(--ui-surface) 86%,transparent) !important;
-  backdrop-filter: blur(10px) saturate(115%) !important;
-  -webkit-backdrop-filter: blur(10px) saturate(115%) !important;
-}
-html:has(dialog[open]),body:has(dialog[open]){overscroll-behavior:none}
-dialog, .popup-modal,.settings-panel,.help-modal,.weather-modal{overscroll-behavior:contain}
-.studio-pager{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:16px}
-/* Release history remains available across every Quick-panel category. */
-.settings-release-notes{margin:12px 0 16px}
-.settings-release-notes a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 16px;border:1px solid var(--ui-border);border-radius:var(--ui-radius-sm);background:var(--ui-surface);color:var(--ui-text);text-decoration:none}
-.settings-release-notes a>span:first-child{min-width:0;overflow-wrap:anywhere}
-.settings-release-notes strong{display:block;font-size:14px;font-weight:600;line-height:1.5}
-.settings-release-notes small{display:block;margin-top:4px;color:var(--ui-text-muted);font-size:12px;line-height:1.5}
-.settings-release-notes a>.material-symbols-outlined{flex-shrink:0;color:var(--ui-primary);font-size:20px}
-.settings-release-notes a:hover{background:var(--ui-primary-soft);border-color:var(--ui-primary)}
-.settings-release-notes a:focus-visible{outline:3px solid var(--ui-focus);outline-offset:3px}
-
-body.ui-system .cc-app-popup .cc-app-shell { grid-template-columns: minmax(0, 1fr); }
-body.ui-system .cc-home:not(:has(#cc-notice:not([hidden]), #cc-status:not(:empty))) { margin-block: 0; }
-
-body.ui-system #settings-category-advanced > .settings-section {
-  margin-block-end: 0;
-}
-
-body.ui-system #settings-category-advanced .detail-disclosure {
-  padding-block: 0;
-}
-
-body.ui-system #settings-category-advanced .detail-disclosure > summary {
-  padding-block: var(--ui-space-3);
   min-block-size: var(--pasidea-control-height);
-  font-size: var(--pasidea-type-heading);
+  padding: var(--pasidea-space-12) var(--pasidea-space-24);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-primary);
+  color: var(--pasidea-on-primary);
   font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--pasidea-elevation-floating);
+}
+
+/* Focus Ring (PDS4 Standard) */
+body.ui-system :is(button, a, input, select, textarea, summary, [contenteditable], [tabindex]):focus-visible {
+  outline: var(--pasidea-focus-width) solid var(--pasidea-focus-color) !important;
+  outline-offset: var(--pasidea-focus-offset) !important;
+}
+
+/* 3. Topbar & Main Page Container */
+body.ui-system .pasidea-topbar.dashboard-header {
+  display: block !important;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--pasidea-z-navigation);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: var(--pasidea-topbar-glass);
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+}
+
+body.ui-system .pasidea-topbar-inner {
+  width: 100%;
+  max-inline-size: var(--pasidea-wide-max);
+  min-block-size: var(--pasidea-header-height);
+  margin-inline: auto;
+  padding-inline: var(--pasidea-space-24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-16);
+}
+
+body.ui-system .header-left,
+body.ui-system .header-right {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system main.pasidea-page-container.dashboard-content {
+  width: 100%;
+  max-inline-size: var(--pasidea-wide-max);
+  margin-inline: auto;
+  padding: var(--pasidea-space-24);
+  display: grid;
+  gap: var(--pasidea-content-gap);
+}
+
+body.ui-system .dashboard-content > .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+body.ui-system .dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pasidea-content-gap);
+  align-items: start;
+}
+
+/* Focus Density Mode */
+:root[data-density="focus"] body.ui-system :is(.trends-card, .weather-summary-row) {
+  display: none;
+}
+
+/* 4. PDS4 Button System & Gummy Tactility (.pasidea-button + .pasidea-button-face) */
+body.ui-system :is(.pasidea-button, .pasidea-icon-button):not([hidden]):is(:hover, :not(:hover), :active) {
+  display: inline-flex !important;
+  align-items: stretch;
+  justify-content: center;
+  min-block-size: var(--pasidea-control-height) !important;
+  min-inline-size: var(--pasidea-control-height) !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  scale: none !important;
+  transform: none !important;
+  filter: none !important;
+  text-decoration: none;
   cursor: pointer;
 }
 
-body.ui-system #settings-category-advanced .detail-stack {
-  display: grid;
-  min-inline-size: 0;
-  gap: var(--ui-space-3);
-}
-
-body.ui-system #settings-category-advanced .detail-disclosure[open] > .detail-stack {
-  padding-block: var(--ui-space-3) var(--ui-space-4);
-  border-top: 1px solid var(--ui-border);
-}
-
-body.ui-system #settings-category-advanced .detail-stack :is(input[type=file],button) {
+body.ui-system .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: auto !important;
+  block-size: auto !important;
   max-inline-size: 100%;
+  flex: 0 0 auto;
 }
 
-body.ui-system #settings-category-advanced .detail-stack [role=status]:empty {
+body.ui-system .pasidea-icon-button:not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: var(--pasidea-control-height) !important;
+  block-size: var(--pasidea-control-height) !important;
+  flex: 0 0 var(--pasidea-control-height) !important;
+  color: var(--pasidea-on-surface-variant) !important;
+}
+
+body.ui-system .pasidea-button,
+body.ui-system .pasidea-button.pasidea-button-primary {
+  --button-bg: var(--pasidea-primary);
+  --button-fg: var(--pasidea-on-primary);
+  --button-border: transparent;
+  --button-shadow: var(--pasidea-sheen);
+  color: var(--button-fg) !important;
+}
+
+body.ui-system .pasidea-button.pasidea-button-secondary {
+  --button-bg: var(--pasidea-primary-container);
+  --button-fg: var(--pasidea-on-primary-container);
+  --button-border: transparent;
+  --button-shadow: none;
+  color: var(--button-fg) !important;
+}
+
+body.ui-system .pasidea-button.pasidea-button-outline {
+  --button-bg: var(--pasidea-surface-container-low);
+  --button-fg: var(--pasidea-on-surface);
+  --button-border: var(--pasidea-outline);
+  --button-shadow: none;
+  color: var(--button-fg) !important;
+}
+
+body.ui-system .pasidea-button.pasidea-button-text {
+  --button-bg: transparent;
+  --button-fg: var(--pasidea-primary);
+  --button-border: transparent;
+  --button-shadow: none;
+  color: var(--button-fg) !important;
+}
+
+body.ui-system .pasidea-button.pasidea-button-danger {
+  --button-bg: var(--pasidea-error);
+  --button-fg: var(--pasidea-on-error);
+  --button-border: transparent;
+  --button-shadow: none;
+  color: var(--button-fg) !important;
+}
+
+body.ui-system .pasidea-button > .pasidea-button-face {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-24);
+  border: var(--pasidea-border-width) solid var(--button-border);
+  border-radius: inherit;
+  background: var(--button-bg);
+  color: var(--button-fg);
+  box-shadow: var(--button-shadow);
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-label);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+body.ui-system .pasidea-icon-button > .pasidea-button-face {
+  display: inline-flex;
+  flex: 1 1 100%;
+  inline-size: 100%;
+  min-inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 100%;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: var(--pasidea-border-width) solid transparent;
+  border-radius: var(--pasidea-radius-full);
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  transition:
+    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+/* Active toggle state for icon buttons & preset buttons (PDS4-COL-002: color + border) */
+body.ui-system .pasidea-icon-button:is(.active, [aria-pressed="true"]) > .pasidea-button-face {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  border-color: var(--pasidea-primary);
+}
+
+body.ui-system .pasidea-button:is(.active, [aria-pressed="true"]):not(.pasidea-button-primary) {
+  --button-bg: var(--pasidea-primary-container);
+  --button-fg: var(--pasidea-on-primary-container);
+  --button-border: var(--pasidea-primary);
+}
+
+@media (hover: hover) {
+  body.ui-system .pasidea-button:not(:disabled):not([aria-disabled="true"]):hover > .pasidea-button-face {
+    background: color-mix(in srgb, var(--button-bg), var(--button-fg) var(--pasidea-hover-mix));
+  }
+  body.ui-system .pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):hover > .pasidea-button-face {
+    background: var(--pasidea-surface-container-high);
+    color: var(--pasidea-on-surface);
+  }
+}
+
+body.ui-system .pasidea-button:not(:disabled):not([aria-disabled="true"]):active > .pasidea-button-face,
+body.ui-system .pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):active > .pasidea-button-face {
+  transform: scale(var(--pasidea-scale-b2-press)) !important;
+  transition-duration: var(--pasidea-duration-press) !important;
+}
+
+body.ui-system :is(.pasidea-button, .pasidea-icon-button):is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--pasidea-disabled-opacity) !important;
+  cursor: not-allowed !important;
+}
+
+/* User Badge in Topbar */
+body.ui-system #user-badge > .pasidea-button-face {
+  padding-inline: var(--pasidea-space-12) var(--pasidea-space-16);
+}
+body.ui-system .user-avatar {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+body.ui-system .user-avatar img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* 5. Cards, Translucent Glass Surfaces & Headers */
+body.ui-system :is(.pasidea-card, .glass-card, .settings-section, .game-guide-card, .game-score-card, .clock-tool-card) {
+  background: var(--pasidea-card-glass) !important;
+  color: var(--pasidea-on-surface);
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-lg) !important;
+  box-shadow: var(--pasidea-elevation-soft) !important;
+  backdrop-filter: blur(20px) saturate(135%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
+  padding: var(--pasidea-space-24);
+}
+
+:root[data-comfort="calm"] body.ui-system :is(.pasidea-card, .glass-card, .pasidea-topbar.dashboard-header) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.ui-system #settings-panel :is(.pasidea-card, .settings-section) {
+  background: var(--pasidea-surface-container-low) !important;
+  border-color: var(--pasidea-outline-variant) !important;
+  box-shadow: var(--pasidea-elevation-flat) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.ui-system .glass-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pasidea-space-16);
+}
+
+:root[data-density="compact"] body.ui-system :is(.pasidea-card, .glass-card, .settings-section) {
+  padding: var(--pasidea-space-16);
+}
+
+body.ui-system :is(.glass-card, .hero-section):is(:hover, :active) {
+  transform: none !important;
+  scale: none !important;
+}
+body.ui-system :is(.glass-card, .hero-section)::before {
+  display: none !important;
+}
+
+body.ui-system :is(.card-header, .pasidea-card-header) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  margin-block-end: 0;
+  padding-block-end: 0;
+  border: 0;
+}
+
+body.ui-system :is(.card-header h2, .card-header h3, .pasidea-heading) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  margin: 0;
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-heading);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--pasidea-on-surface);
+}
+
+body.ui-system :is(.card-header h2, .card-header h3) > .material-symbols-outlined {
+  color: var(--pasidea-primary);
+  font-size: var(--pasidea-icon-size);
+}
+
+/* 6. Weather & Calendar Summary Strip */
+body.ui-system .weather-summary-row {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--pasidea-space-16);
+  align-items: stretch;
+}
+
+body.ui-system .weather-summary-card,
+body.ui-system .home-summary-card {
+  width: 100%;
+  min-inline-size: 0;
+  min-block-size: 88px;
+  height: auto;
+  padding: var(--pasidea-space-16) var(--pasidea-space-24) !important;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--pasidea-space-16);
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+@media (hover: hover) {
+  body.ui-system .weather-summary-card:hover,
+  body.ui-system .home-summary-card:hover {
+    background: var(--pasidea-card-glass-hover) !important;
+    border-color: var(--pasidea-primary) !important;
+  }
+}
+
+body.ui-system .home-summary-icon,
+body.ui-system .weather-summary-icon,
+body.ui-system .weather-summary-card #weather-icon {
+  inline-size: var(--pasidea-control-height);
+  block-size: var(--pasidea-control-height);
+  min-inline-size: var(--pasidea-control-height);
+  max-inline-size: var(--pasidea-control-height);
+  flex: 0 0 var(--pasidea-control-height);
+  display: grid;
+  place-items: center;
+  border-radius: var(--pasidea-radius-md) !important;
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+  border: 0 !important;
+  font-size: var(--pasidea-icon-size);
+}
+
+body.ui-system .weather-summary-copy {
+  flex: 1;
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--pasidea-space-4);
+}
+
+body.ui-system .weather-summary-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system .weather-summary-values strong {
+  font-size: var(--pasidea-text-title);
+  font-weight: 700;
+  color: var(--pasidea-on-surface);
+}
+
+body.ui-system .home-summary-chevron {
+  flex: none;
+  color: var(--pasidea-on-surface-variant);
+}
+
+/* 7. Hero Section (Floating Clock — No Background Box) */
+body.ui-system .hero-section {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--pasidea-space-12) var(--pasidea-space-8);
+  border-radius: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: var(--pasidea-space-32);
+  min-block-size: 0;
+}
+
+body.ui-system #date-display {
+  font-size: var(--pasidea-text-label);
+  color: var(--pasidea-on-surface-variant);
+  font-weight: 600;
+}
+
+body.ui-system #greeting {
+  font-family: var(--pasidea-font-expressive);
+  font-size: var(--pasidea-text-title);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--pasidea-on-surface);
+}
+
+body.ui-system #clock {
+  font-family: var(--ui-clock-font, var(--pasidea-font-expressive));
+  font-size: clamp(3rem, 6vw, 4.75rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  color: var(--pasidea-on-surface);
+  text-shadow: none;
+}
+
+body.ui-system #clock-sec {
+  font-family: var(--pasidea-font-mono);
+  font-size: var(--pasidea-text-title);
+  color: var(--pasidea-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp legibility for backgroundless Hero clock over photo wallpapers */
+body.ui-system.has-background-image :is(#clock, #greeting) {
+  color: var(--pasidea-hero-wallpaper-fg);
+  text-shadow: var(--pasidea-hero-wallpaper-shadow);
+}
+body.ui-system.has-background-image :is(#date-display, #clock-sec) {
+  color: var(--pasidea-hero-wallpaper-sub);
+  text-shadow: var(--pasidea-hero-wallpaper-shadow);
+}
+
+/* Search Bar (Floating Frosted Pill) */
+body.ui-system :is(.search-form, .search-form:hover, .search-form:focus-within) {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-16);
+  background: var(--pasidea-card-glass-hover) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--search-radius, var(--pasidea-radius-full)) !important;
+  box-shadow: var(--pasidea-elevation-raised) !important;
+}
+
+body.ui-system .search-form:focus-within {
+  border-color: var(--pasidea-primary) !important;
+  outline: var(--pasidea-focus-width) solid var(--pasidea-focus-color);
+  outline-offset: var(--pasidea-focus-offset);
+}
+
+body.ui-system .search-icon {
+  color: var(--pasidea-on-surface-variant);
+  flex-shrink: 0;
+}
+
+body.ui-system .search-form input[type="search"] {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--pasidea-control-height);
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--pasidea-on-surface) !important;
+  font-size: var(--pasidea-text-body);
+  padding: var(--pasidea-space-8);
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+body.ui-system .search-button:not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: var(--pasidea-control-height) !important;
+  block-size: var(--pasidea-control-height) !important;
+  flex: 0 0 var(--pasidea-control-height) !important;
+}
+
+body.ui-system .search-button > .pasidea-button-face {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0 !important;
+}
+
+body.ui-system .search-suggestions {
+  background: var(--pasidea-surface-container-highest) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border-radius: var(--pasidea-radius-lg) !important;
+  box-shadow: var(--pasidea-elevation-floating) !important;
+  z-index: var(--pasidea-z-popover);
+}
+
+body.ui-system :is(.search-suggestion, .suggestion-item) {
+  color: var(--pasidea-on-surface) !important;
+}
+body.ui-system :is(.search-suggestion, .suggestion-item):is(:hover, .active, [aria-selected="true"]) {
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+}
+
+/* 8. Inputs, Selects, Segmented Controls, Switches & Disclosures (Section 5.4) */
+body.ui-system :is(
+  .pasidea-input,
+  .pasidea-select,
+  .pasidea-textarea,
+  #todo-input,
+  #memo-area,
+  .settings-input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input),
+  select,
+  textarea
+):is(:hover, :focus, :not(:focus)) {
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  color: var(--pasidea-on-surface) !important;
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-body);
+  box-shadow: none !important;
+}
+
+body.ui-system :is(
+  .pasidea-input,
+  .pasidea-select,
+  .pasidea-textarea,
+  #todo-input,
+  #memo-editor,
+  #memo-area,
+  .settings-input,
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input),
+  select,
+  textarea
+):focus {
+  border-color: var(--pasidea-primary) !important;
+}
+
+body.ui-system input[type="checkbox"].pasidea-switch {
+  inline-size: 52px !important;
+  min-inline-size: 52px !important;
+  block-size: 32px !important;
+  min-block-size: 32px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex: 0 0 52px !important;
+  border-radius: var(--pasidea-radius-full) !important;
+}
+
+/* Custom Styled <select>, <input type="file">, <input type="checkbox">, <progress>, <dl>, <kbd> (No Raw HTML) */
+body.ui-system :is(select, .pasidea-select):is(:hover, :focus, :not(:focus)) {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  padding-inline-end: var(--pasidea-space-48) !important;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--pasidea-on-surface-variant) 50%),
+    linear-gradient(135deg, var(--pasidea-on-surface-variant) 50%, transparent 50%) !important;
+  background-position:
+    calc(100% - 21px) 50%,
+    calc(100% - 15px) 50% !important;
+  background-size: 6px 6px, 6px 6px !important;
+  background-repeat: no-repeat !important;
+  cursor: pointer;
+}
+
+body.ui-system input[type="file"] {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-4);
+  border: var(--pasidea-border-width) dashed var(--pasidea-outline);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-surface-container-lowest);
+  color: var(--pasidea-on-surface-variant);
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-caption);
+  cursor: pointer;
+}
+
+body.ui-system input[type="file"]::file-selector-button {
+  min-block-size: 38px;
+  margin-inline-end: var(--pasidea-space-12);
+  padding: var(--pasidea-space-8) var(--pasidea-space-16);
+  border: 0;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-label);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+body.ui-system input[type="checkbox"]:not(.pasidea-switch) {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  inline-size: 22px !important;
+  block-size: 22px !important;
+  min-inline-size: 22px !important;
+  min-block-size: 22px !important;
+  flex: 0 0 22px !important;
+  margin: 0;
+  padding: 0 !important;
+  border-radius: var(--pasidea-radius-xs) !important;
+  border: 2px solid var(--pasidea-outline) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+body.ui-system input[type="checkbox"]:not(.pasidea-switch)::after {
+  content: "";
+  inline-size: 5px;
+  block-size: 10px;
+  border: solid var(--pasidea-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) scale(0);
+  margin-block-end: 2px;
+  transition: transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft);
+}
+
+body.ui-system input[type="checkbox"]:not(.pasidea-switch):checked {
+  background: var(--pasidea-primary) !important;
+  border-color: var(--pasidea-primary) !important;
+}
+
+body.ui-system input[type="checkbox"]:not(.pasidea-switch):checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+body.ui-system progress {
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  block-size: 8px;
+  border: 0;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-surface-container-high);
+  overflow: hidden;
+}
+body.ui-system progress::-webkit-progress-bar {
+  background: var(--pasidea-surface-container-high);
+  border-radius: var(--pasidea-radius-full);
+}
+body.ui-system progress::-webkit-progress-value {
+  background: var(--pasidea-primary);
+  border-radius: var(--pasidea-radius-full);
+}
+body.ui-system progress::-moz-progress-bar {
+  background: var(--pasidea-primary);
+  border-radius: var(--pasidea-radius-full);
+}
+
+body.ui-system dl {
+  margin: 0;
+  display: grid;
+  gap: var(--pasidea-space-8);
+}
+body.ui-system dl > dt {
+  margin-block-start: var(--pasidea-space-4);
+  font-weight: 700;
+  font-size: var(--pasidea-text-label);
+  color: var(--pasidea-on-surface);
+}
+body.ui-system dl > dd {
+  margin: 0;
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-surface-container);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  font-size: var(--pasidea-text-caption);
+  color: var(--pasidea-on-surface-variant);
+  line-height: 1.6;
+}
+
+body.ui-system kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 28px;
+  padding: var(--pasidea-space-4) var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-sm);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  background: var(--pasidea-surface-container);
+  color: var(--pasidea-on-surface-variant);
+  font-family: var(--pasidea-font-mono);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 600;
+}
+
+body.ui-system :is(input, textarea)::placeholder {
+  color: var(--pasidea-on-surface-variant);
+  opacity: 0.8;
+}
+
+body.ui-system [aria-invalid="true"] {
+  border-color: var(--pasidea-error) !important;
+}
+
+/* Segmented Controls, Tablists & Smooth Sliding Indicator */
+@keyframes pds4-panel-slide {
+  from {
+    opacity: 0;
+    transform: translate3d(calc(var(--pds4-slide-dir, 1) * 14px), 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+body.ui-system .pds4-slide-enter {
+  animation: pds4-panel-slide var(--pasidea-duration-expand) var(--pasidea-ease-slide) both !important;
+}
+
+body.ui-system .sliding-selection {
+  position: relative;
+  isolation: isolate;
+}
+
+body.ui-system .sliding-selection::before {
+  content: "";
+  display: block !important;
   position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--selection-width, 0px);
+  block-size: var(--selection-height, 0px);
+  transform: translate3d(var(--selection-x, 0px), var(--selection-y, 0px), 0);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-primary);
+  box-shadow: var(--pasidea-elevation-soft);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+}
+
+body.ui-system .sliding-selection.selection-ready::before {
+  opacity: 1;
+  transition:
+    transform var(--pasidea-duration-expand) var(--pasidea-ease-slide),
+    inline-size var(--pasidea-duration-expand) var(--pasidea-ease-slide),
+    block-size var(--pasidea-duration-expand) var(--pasidea-ease-slide),
+    opacity var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+body.ui-system :is(.pasidea-segmented-track, .utility-tabs, .news-tabs, .clock-tool-switch, .bm-dialog-mode-tabs, .settings-category-tabs, .game-segmented, .gamebox-filter-tabs) {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+  gap: var(--pasidea-space-4);
+  padding: var(--pasidea-space-4);
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  box-shadow: none !important;
+}
+body.ui-system :is(.pasidea-segmented-track, .utility-tabs, .news-tabs, .clock-tool-switch, .bm-dialog-mode-tabs, .settings-category-tabs, .game-segmented, .gamebox-filter-tabs)::-webkit-scrollbar {
+  display: none;
+}
+
+body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:hover, :not(:hover)) {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 1 1 0;
+  min-inline-size: max-content;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height) !important;
+  padding-inline: var(--pasidea-space-16);
+  border: var(--pasidea-border-width) solid transparent !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  background: transparent !important;
+  color: var(--pasidea-on-surface-variant) !important;
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-label);
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none !important;
+  scale: none !important;
+  cursor: pointer;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    color var(--pasidea-duration-micro) var(--pasidea-ease-standard);
+}
+
+body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:has(input:checked), .active, [aria-selected="true"], [aria-pressed="true"]):is(:hover, :not(:hover)) {
+  color: var(--pasidea-on-primary) !important;
+  font-weight: 700;
+}
+
+/* Fallback background only before JS sliding indicator initializes */
+body.ui-system :not(.selection-ready) > :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:has(input:checked), .active, [aria-selected="true"], [aria-pressed="true"]):is(:hover, :not(:hover)) {
+  background: var(--pasidea-primary) !important;
+}
+
+/* Bookmark Horizontal Scrollable Category Bar */
+body.ui-system .bookmark-tabs-container {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  padding: var(--pasidea-space-4);
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  border-radius: var(--pasidea-radius-full);
+}
+
+body.ui-system .bookmark-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+}
+body.ui-system .bookmark-tabs::-webkit-scrollbar { display: none; }
+
+body.ui-system .bookmark-tab-item:is(:hover, :not(:hover)) {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-block-size: var(--pasidea-control-height);
+  padding-inline: var(--pasidea-space-16);
+  border: 0;
+  border-radius: var(--pasidea-radius-full);
+  background: transparent !important;
+  color: var(--pasidea-on-surface-variant);
+  font-size: var(--pasidea-text-label);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color var(--pasidea-duration-micro) var(--pasidea-ease-standard);
+}
+
+body.ui-system .bookmark-tab-item:is(.active, [aria-pressed="true"], [aria-selected="true"]):is(:hover, :not(:hover)) {
+  color: var(--pasidea-on-primary) !important;
+  font-weight: 700;
+}
+
+body.ui-system .bookmark-tabs:not(.selection-ready) > .bookmark-tab-item:is(.active, [aria-pressed="true"], [aria-selected="true"]):is(:hover, :not(:hover)) {
+  background: var(--pasidea-primary) !important;
+}
+
+/* Choice Cards & PDS4 Color Combo Swatches */
+body.ui-system .pasidea-choice-card {
+  position: relative;
+  background: var(--pasidea-surface-container) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+}
+
+body.ui-system .pasidea-choice-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-system .pasidea-choice-card:has(input:checked) {
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+  border-color: var(--pasidea-primary) !important;
+  border-radius: var(--pasidea-radius-xl) !important;
+}
+
+body.ui-system .pasidea-choice-card:has(input:checked) .pasidea-caption {
+  color: var(--pasidea-on-primary-container);
+}
+
+body.ui-system .pasidea-choice-card:has(input:focus-visible) {
+  outline: var(--pasidea-focus-width) solid var(--pasidea-focus-color);
+  outline-offset: var(--pasidea-focus-offset);
+}
+
+body.ui-system .pds4-combo-card .pasidea-choice-content {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+body.ui-system .pds4-choice-indicator {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--pasidea-radius-full);
+  border: 2px solid var(--pasidea-outline);
+  background: var(--pasidea-surface-container-lowest);
+  color: transparent;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+body.ui-system .pds4-choice-indicator > .material-symbols-outlined {
+  font-size: 16px;
+}
+
+body.ui-system .pasidea-choice-card:has(input:checked) .pds4-choice-indicator {
+  background: var(--pasidea-primary);
+  border-color: var(--pasidea-primary);
+  color: var(--pasidea-on-primary);
+}
+
+body.ui-system .pds4-combo-swatch,
+body.ui-system .bg-preset-accent {
+  --swatch-bg: var(--pasidea-swatch-blue-breeze-bg);
+  --swatch-fg: var(--pasidea-swatch-blue-breeze-fg);
+}
+body.ui-system [data-combo-preview="forest-calm"] {
+  --swatch-bg: var(--pasidea-swatch-forest-calm-bg);
+  --swatch-fg: var(--pasidea-swatch-forest-calm-fg);
+}
+body.ui-system [data-combo-preview="sand-milk"] {
+  --swatch-bg: var(--pasidea-swatch-sand-milk-bg);
+  --swatch-fg: var(--pasidea-swatch-sand-milk-fg);
+}
+body.ui-system [data-combo-preview="lavender-mist"] {
+  --swatch-bg: var(--pasidea-swatch-lavender-mist-bg);
+  --swatch-fg: var(--pasidea-swatch-lavender-mist-fg);
+}
+body.ui-system [data-combo-preview="slate-modern"] {
+  --swatch-bg: var(--pasidea-swatch-slate-modern-bg);
+  --swatch-fg: var(--pasidea-swatch-slate-modern-fg);
+}
+
+body.ui-system .pds4-combo-swatch {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--swatch-bg);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+body.ui-system .pds4-combo-swatch-dot {
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--swatch-fg);
+}
+
+body.ui-system .bg-preset-accent {
+  background: var(--swatch-fg) !important;
+}
+
+body.ui-system .bg-preset-thumb {
+  background-color: var(--pasidea-surface-container-high);
+}
+
+body.ui-system .bg-preset-card {
+  background: var(--pasidea-surface-container) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface) !important;
+  box-shadow: none !important;
+}
+
+body.ui-system .bg-preset-card.active {
+  background: var(--pasidea-primary-container) !important;
+  border-color: var(--pasidea-primary) !important;
+  color: var(--pasidea-on-primary-container) !important;
+}
+
+body.ui-system .bg-preset-name {
+  color: inherit !important;
+}
+
+/* Settings Rows & Switches inside Cards */
+body.ui-system .pasidea-card .pasidea-settings-row,
+body.ui-system .settings-section .pasidea-settings-row {
+  background: var(--pasidea-surface-container);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+}
+
+/* Disclosure Panels */
+body.ui-system .pasidea-disclosure.settings-section {
+  padding: 0 !important;
+  overflow: hidden;
+}
+body.ui-system .pasidea-disclosure > summary {
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-16) var(--pasidea-space-24);
+  font-size: var(--pasidea-text-heading);
+  font-weight: 700;
+  color: var(--pasidea-on-surface);
+}
+body.ui-system .pasidea-disclosure[open] > .pasidea-disclosure-content {
+  padding: var(--pasidea-space-16) var(--pasidea-space-24) var(--pasidea-space-24);
+  border-block-start: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+}
+
+/* 9. Bookmarks, ToDo, Memo, Clock, News & Trends Items */
+body.ui-system .bookmark-grid {
+  gap: var(--pasidea-space-12);
+  margin-block: 0;
+}
+
+body.ui-system .bookmark-actions-row {
+  margin-block-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system .bookmark-actions-row > .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+  flex: 1 1 140px;
+}
+
+body.ui-system .bookmark-actions-row > .pasidea-button > .pasidea-button-face {
+  white-space: nowrap;
+  padding-inline: var(--pasidea-space-12);
+}
+
+:root[data-theme="dark"] body.ui-system .bookmark-item img {
+  background: var(--pasidea-on-surface);
+  padding: 3px;
+  border-radius: var(--pasidea-radius-sm);
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+body.ui-system .bookmark-item {
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface) !important;
+  min-block-size: 96px;
+  box-shadow: none !important;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    transform var(--pasidea-duration-release) var(--pasidea-ease-slide);
+}
+
+/* Smooth non-jittery bookmark edit state (replaces jerky legacy wiggle) */
+body.ui-system .bookmark-card.edit-mode .bookmark-item {
+  animation: none !important;
+  border-style: dashed !important;
+  border-color: var(--pasidea-primary) !important;
+}
+
+body.ui-system .bookmark-item .icon-wrapper {
+  background: var(--pasidea-surface-container-high) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-primary) !important;
+  box-shadow: none !important;
+}
+
+body.ui-system .bookmark-item .icon-letter {
+  color: var(--pasidea-primary) !important;
+}
+
+@media (hover: hover) {
+  body.ui-system .bookmark-item:hover {
+    background: var(--pasidea-card-item-hover) !important;
+    border-color: var(--pasidea-primary) !important;
+    transform: translateY(-2px) !important;
+  }
+  body.ui-system .bookmark-item:hover .icon-wrapper {
+    background: var(--pasidea-primary-container) !important;
+    border-color: var(--pasidea-primary) !important;
+    color: var(--pasidea-on-primary-container) !important;
+    transform: none !important;
+  }
+  body.ui-system .bookmark-item:hover .icon-letter {
+    color: var(--pasidea-on-primary-container) !important;
+  }
+}
+
+body.ui-system .bookmark-folder-bar {
+  background: var(--pasidea-surface-container) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface) !important;
+}
+
+body.ui-system :is(.folder-back-btn, .folder-rename-btn) {
+  min-block-size: 36px;
+  background: var(--pasidea-surface-container-low) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  color: var(--pasidea-on-surface) !important;
+}
+
+body.ui-system .bookmark-edit-bar {
+  background: var(--pasidea-surface-container-highest) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  box-shadow: var(--pasidea-elevation-soft) !important;
+}
+
+body.ui-system :is(.bookmark-reorder-btn, .bookmark-folder-move-btn) {
+  background: var(--pasidea-surface-container-low) !important;
+  color: var(--pasidea-on-surface) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+}
+
+body.ui-system .bookmark-delete-btn,
+body.ui-system .bookmark-delete-btn.close-action,
+body.ui-system .bookmark-delete-btn.close-action:hover {
+  background: var(--pasidea-error) !important;
+  color: var(--pasidea-on-error) !important;
+  border: 2px solid var(--pasidea-surface) !important;
+  box-shadow: var(--pasidea-elevation-soft) !important;
+}
+
+body.ui-system .bookmark-delete-btn.close-action > .material-symbols-outlined {
+  color: var(--pasidea-on-error) !important;
+}
+
+body.ui-system :is(.bookmark-empty, .todo-empty, .news-empty, .trends-empty) {
+  background: var(--pasidea-surface-container) !important;
+  border: var(--pasidea-border-width) dashed var(--pasidea-outline) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface-variant) !important;
+}
+
+/* Quickライフ — Tasks, Unified Memo Sheet & Timepiece Stage */
+body.ui-system .utility-card .tab-content.active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pasidea-space-12);
+}
+
+body.ui-system .todo-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  margin: 0;
+  padding: var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-12);
+  background: var(--pasidea-card-item-hover);
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  border-radius: var(--pasidea-radius-full);
+}
+
+body.ui-system .todo-input-wrapper:focus-within {
+  border-color: var(--pasidea-primary);
+}
+
+body.ui-system .todo-input-wrapper > input#todo-input:is(:hover, :focus, :not(:focus)) {
+  flex: 1;
+  min-inline-size: 0;
+  border: 0 !important;
+  background: transparent !important;
+  padding: var(--pasidea-space-8) !important;
+  outline: none !important;
+}
+
+body.ui-system .quicklife-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  padding-inline: var(--pasidea-space-4);
+}
+
+body.ui-system .quicklife-clear-btn:not([hidden]):is(:hover, :not(:hover), :active) {
+  min-block-size: 36px !important;
+}
+body.ui-system .quicklife-clear-btn > .pasidea-button-face {
+  min-block-size: 36px;
+  padding: var(--pasidea-space-4) var(--pasidea-space-12);
+  font-size: var(--pasidea-text-caption);
+}
+
+body.ui-system .todo-list {
+  display: grid;
+  gap: var(--pasidea-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.ui-system .todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-12);
+  min-block-size: 52px;
+  padding: var(--pasidea-space-4) var(--pasidea-space-8) var(--pasidea-space-4) var(--pasidea-space-16);
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  box-shadow: none !important;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+@media (hover: hover) {
+  body.ui-system .todo-item:hover {
+    background: var(--pasidea-card-item-hover) !important;
+  }
+}
+
+body.ui-system .todo-item-left {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-12);
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: var(--pasidea-control-height);
+  cursor: pointer;
+}
+
+body.ui-system .todo-item.completed {
+  opacity: 0.78;
+}
+
+body.ui-system .todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--pasidea-on-surface-variant);
+}
+
+/* Unified Memo Notebook Sheet */
+body.ui-system .memo-sheet {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--pasidea-radius-lg);
+  background: var(--pasidea-card-item-hover);
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  overflow: hidden;
+  transition: border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+body.ui-system .memo-sheet:focus-within {
+  border-color: var(--pasidea-primary);
+}
+
+body.ui-system .memo-toolbar {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  align-items: center;
+  gap: var(--pasidea-space-4);
+  margin: 0;
+  padding: var(--pasidea-space-8) var(--pasidea-space-12);
+  background: var(--pasidea-card-item-glass);
+  border: 0;
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  border-radius: 0;
+}
+body.ui-system .memo-toolbar::-webkit-scrollbar { display: none; }
+
+body.ui-system .memo-toolbar .memo-tool-btn:not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: 38px !important;
+  block-size: 38px !important;
+  min-inline-size: 38px !important;
+  min-block-size: 38px !important;
+  flex: 0 0 38px !important;
+}
+
+body.ui-system .memo-tool-divider {
+  inline-size: 1px;
+  block-size: 20px;
+  background: var(--pasidea-outline-variant);
+  flex: 0 0 1px;
+  margin-inline: var(--pasidea-space-4);
+}
+
+body.ui-system #memo-editor,
+body.ui-system #memo-editor:focus {
+  min-block-size: 210px;
+  padding: var(--pasidea-space-16);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--pasidea-on-surface) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+body.ui-system .memo-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  margin: 0;
+  padding: var(--pasidea-space-8) var(--pasidea-space-12) var(--pasidea-space-8) var(--pasidea-space-16);
+  background: var(--pasidea-card-item-glass);
+  border-block-start: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+}
+
+body.ui-system .memo-copy-btn:not([hidden]):is(:hover, :not(:hover), :active) {
+  min-block-size: 38px !important;
+}
+body.ui-system .memo-copy-btn > .pasidea-button-face {
+  min-block-size: 38px;
+  padding: var(--pasidea-space-8) var(--pasidea-space-16);
+  font-size: var(--pasidea-text-caption);
+}
+
+/* Clock Timer & Stopwatch — Clean Timepiece Stage */
+body.ui-system .clock-tool-pane.active {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pasidea-space-12);
+}
+
+body.ui-system .clock-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--pasidea-space-12);
+  padding: var(--pasidea-space-24) var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-lg);
+  background: var(--pasidea-card-item-glass);
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+}
+
+body.ui-system .clock-time-display {
+  font-family: var(--pasidea-font-mono);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--pasidea-on-surface) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+body.ui-system .timer-progress-track {
+  inline-size: min(100%, 280px);
+  block-size: 6px;
+  background: var(--pasidea-surface-container-highest);
+}
+
+body.ui-system .timer-progress-fill {
+  transition: width 240ms linear;
+}
+
+body.ui-system .timer-presets {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--pasidea-space-8);
+  margin: 0;
+}
+
+body.ui-system .timer-preset-btn:is(:hover, :not(:hover), :active) {
+  min-inline-size: 0 !important;
+  inline-size: 100% !important;
+  min-block-size: 42px !important;
+}
+
+body.ui-system .timer-preset-btn > .pasidea-button-face {
+  min-block-size: 42px;
+  padding-inline: var(--pasidea-space-8);
+  font-size: var(--pasidea-text-caption);
+}
+
+body.ui-system .clock-primary-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system .clock-primary-row > .primary-ctrl:not([hidden]):is(:hover, :not(:hover), :active) {
+  flex: 1 1 auto;
+  max-inline-size: 240px;
+}
+
+body.ui-system .clock-adjust-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system .clock-adjust-row > .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+  min-inline-size: 0 !important;
+  inline-size: 100% !important;
+  min-block-size: 40px !important;
+}
+
+body.ui-system .clock-adjust-row > .pasidea-button > .pasidea-button-face {
+  min-block-size: 40px;
+  padding-inline: var(--pasidea-space-8);
+  font-size: var(--pasidea-text-caption);
+}
+
+body.ui-system .sw-lap-item {
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface) !important;
+  padding: var(--pasidea-space-8) var(--pasidea-space-16);
+}
+
+body.ui-system .timer-alarm-banner {
+  background: var(--pasidea-warning-container) !important;
+  color: var(--pasidea-on-warning-container) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-warning) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+}
+
+/* News & Trends */
+body.ui-system .news-grid,
+body.ui-system .trends-list {
+  display: grid;
+  gap: var(--pasidea-space-8);
+  margin-block-start: 0;
+}
+
+body.ui-system :is(.news-item, .trend-item) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-12);
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  background: var(--pasidea-card-item-glass) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  color: var(--pasidea-on-surface) !important;
+  text-decoration: none;
+  box-shadow: none !important;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    transform var(--pasidea-duration-release) var(--pasidea-ease-slide);
+}
+
+@media (hover: hover) {
+  body.ui-system :is(.news-item, .trend-item):not(.news-skeleton):hover {
+    background: var(--pasidea-card-item-hover) !important;
+    border-color: var(--pasidea-primary) !important;
+    transform: translateY(-1px) !important;
+  }
+}
+
+body.ui-system .news-skeleton .skeleton-title {
+  min-block-size: 20px;
+  inline-size: 82%;
+}
+body.ui-system .news-skeleton .skeleton-meta {
+  min-block-size: 14px;
+  inline-size: 48%;
+}
+
+body.ui-system .trend-rank {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--pasidea-radius-sm);
+  background: var(--pasidea-surface-container-high);
+  color: var(--pasidea-on-surface-variant);
+  font-family: var(--pasidea-font-mono);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+body.ui-system .trend-rank.is-top {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+}
+
+/* 10. Dialogs, Modals & Quick Panel (Surface Container Highest, 32px Radius) */
+body.ui-system .modal-overlay {
+  background: var(--pasidea-scrim) !important;
+  backdrop-filter: none !important;
+}
+
+body.ui-system :is(
+  .pasidea-dialog,
+  #settings-panel,
+  .settings-panel,
+  .popup-modal-card,
+  .weather-modal-content,
+  .sync-guide,
+  .cc-dialog,
+  #game-rules
+) {
+  background: var(--pasidea-surface-container-highest) !important;
+  color: var(--pasidea-on-surface) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border-radius: var(--pasidea-radius-xl) !important;
+  box-shadow: var(--pasidea-elevation-overlay) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.ui-system dialog.pasidea-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto !important;
+  inline-size: min(var(--pasidea-dialog-max-width), calc(100vw - var(--pasidea-space-32)));
+  max-inline-size: none;
+  max-block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-32));
+  overflow-y: auto;
+  padding: var(--pasidea-space-24);
+}
+
+body.ui-system dialog.pasidea-dialog:not([open]) {
+  display: none !important;
+}
+
+body.ui-system #game-rules[popover]:popover-open {
+  position: fixed;
+  inset: 0;
+  margin: auto !important;
+  inline-size: min(440px, calc(100vw - var(--pasidea-space-32)));
+  max-block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-32));
+  overflow-y: auto;
+  padding: var(--pasidea-space-24);
+  display: grid;
+  gap: var(--pasidea-space-12);
+}
+
+body.ui-system .pasidea-dialog::backdrop,
+body.ui-system .cc-dialog::backdrop {
+  background: var(--pasidea-scrim) !important;
+}
+
+body.ui-system .pds4-dialog-actions {
+  justify-content: flex-end;
+}
+
+/* Allow long Japanese action labels inside panels and dialogs to wrap cleanly */
+body.ui-system :is(#settings-panel, .pasidea-dialog, .popup-modal-card, .weather-modal-content) .pasidea-button > .pasidea-button-face {
+  white-space: normal;
+  text-align: center;
+  padding-inline: var(--pasidea-space-16);
+}
+
+/* Quick Panel (#settings-panel) — Right Floating Drawer beating ID specificity */
+body.ui-system #settings-panel {
+  position: fixed !important;
+  inset: var(--pasidea-space-12) var(--pasidea-space-12) var(--pasidea-space-12) auto !important;
+  inline-size: min(480px, calc(100vw - var(--pasidea-space-24))) !important;
+  block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-24)) !important;
+  max-block-size: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  background: var(--pasidea-surface-container-highest) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(calc(100% + var(--pasidea-space-24))) !important;
+  transition:
+    transform var(--pasidea-duration-standard) var(--pasidea-ease-exit),
+    visibility 0s linear var(--pasidea-duration-standard) !important;
+}
+
+body.ui-system #settings-panel.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateX(0) !important;
+  transition:
+    transform var(--pasidea-duration-standard) var(--pasidea-ease-enter),
+    visibility 0s !important;
+}
+
+body.ui-system #settings-panel .color-combo-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+body.ui-system .settings-header {
+  flex: 0 0 auto;
+  padding: var(--pasidea-space-16) var(--pasidea-space-24);
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+}
+
+body.ui-system .settings-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  gap: var(--pasidea-space-16);
+  padding: var(--pasidea-space-16) var(--pasidea-space-24) var(--pasidea-space-24);
+}
+
+body.ui-system .settings-category-panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pasidea-space-16);
+}
+
+body.ui-system .profile-field {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+body.ui-system .profile-icon-picker {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system .profile-icon-picker > button {
+  min-block-size: var(--pasidea-control-height-large);
+  border-radius: var(--pasidea-radius-md);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  background: var(--pasidea-surface-container);
+  color: var(--pasidea-on-surface);
+  cursor: pointer;
+}
+
+body.ui-system .profile-icon-picker > button[aria-pressed="true"] {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  border-color: var(--pasidea-primary);
+  font-weight: 700;
+}
+
+body.ui-system .background-url-row {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+}
+body.ui-system .background-url-row > input {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+/* Release Notes Link Card */
+body.ui-system .settings-release-notes {
+  margin: 0;
+}
+body.ui-system .settings-release-notes a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-12);
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-16);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border-radius: var(--pasidea-radius-lg);
+  background: var(--pasidea-surface-container-low);
+  color: var(--pasidea-on-surface);
+  text-decoration: none;
+}
+body.ui-system .settings-release-notes a:hover {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  border-color: var(--pasidea-primary);
+}
+body.ui-system .settings-release-notes small {
+  display: block;
+  margin-block-start: var(--pasidea-space-4);
+  color: var(--pasidea-on-surface-variant);
+  font-size: var(--pasidea-text-caption);
+}
+
+/* Custom Wallpaper Translucent Glass Mode (Dashboard Cards Only — Overlays Stay Solid, Hero Stays Backgroundless) */
+body.ui-system.has-background-image #main-content :is(
+  .pasidea-card,
+  .glass-card
+) {
+  background-color: var(--pasidea-card-glass-wallpaper) !important;
+  backdrop-filter: blur(20px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+}
+
+/* Smooth Modal & Dialog Landing (Replaces 100ms jerky snap from legacy CSS) */
+@keyframes pds4-modal-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+body.ui-system :is(.game-modal[open], .popup-modal.active, .weather-modal.active)
+  :is(.game-modal-card, .popup-modal-card, .weather-modal-content),
+body.ui-system dialog.pasidea-dialog[open],
+body.ui-system #game-rules[popover]:popover-open {
+  animation: pds4-modal-arrive var(--pasidea-duration-standard) var(--pasidea-ease-settle) both !important;
+}
+
+/* Undo Bars & Status Banners */
+body.ui-system :is(.bookmark-undo, .todo-undo, .notice-board) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-surface-container);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  color: var(--pasidea-on-surface);
+}
+
+body.ui-system .form-error,
+body.ui-system [data-error="true"] {
+  color: var(--pasidea-error) !important;
+}
+
+/* Footer */
+body.ui-system .app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-16);
+  padding: var(--pasidea-space-24) var(--pasidea-space-16);
+  font-size: var(--pasidea-text-caption);
+  color: var(--pasidea-on-surface-variant);
+}
+
+/* Connected Canvas Adjustments */
+body.ui-system .cc-app-popup .cc-app-shell {
+  grid-template-columns: minmax(0, 1fr);
+}
+body.ui-system .cc-home:not(:has(#cc-notice:not([hidden]), #cc-status:not(:empty))) {
+  display: none;
+}
+body.ui-system .cc-control.cc-icon,
+body.ui-system .cc-row-menu > summary {
+  inline-size: var(--pasidea-control-height) !important;
+  block-size: var(--pasidea-control-height) !important;
+  min-inline-size: var(--pasidea-control-height) !important;
+  min-block-size: var(--pasidea-control-height) !important;
+}
+body.ui-system .cc-control.cc-icon > .pasidea-button-face {
+  position: static !important;
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+body.ui-system :is(.cc-previous, .cc-next) .cc-icon-svg {
+  transform: none !important;
+}
+body.ui-system .cc-menu-content .pasidea-button {
+  inline-size: 100%;
+}
+body.ui-system .cc-menu-content .pasidea-button > .pasidea-button-face {
+  justify-content: flex-start;
+  padding-inline: var(--pasidea-space-12);
+}
+
+/* Scroll Containment */
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overscroll-behavior: none;
+}
+dialog,
+.popup-modal,
+.settings-panel,
+.weather-modal {
+  overscroll-behavior: contain;
+}
+
+/* 11. Responsive Breakpoints (Tablet & Mobile) */
+@media (max-width: 1023px) {
+  body.ui-system .pasidea-topbar-inner,
+  body.ui-system main.pasidea-page-container.dashboard-content {
+    padding-inline: var(--pasidea-space-16);
+  }
+  body.ui-system .hero-section {
+    grid-template-columns: 1fr;
+    gap: var(--pasidea-space-24);
+    padding: var(--pasidea-space-24);
+  }
+  body.ui-system .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  body.ui-system .pasidea-topbar-inner {
+    flex-wrap: nowrap;
+    padding-inline: var(--pasidea-space-12);
+    padding-block: var(--pasidea-space-8);
+    gap: var(--pasidea-space-8);
+  }
+  body.ui-system #user-badge > .pasidea-button-face {
+    padding-inline: var(--pasidea-space-8) var(--pasidea-space-12);
+    white-space: nowrap;
+  }
+  body.ui-system .header-user-name {
+    max-inline-size: 84px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  body.ui-system #game-open-btn > .pasidea-button-face {
+    padding-inline: var(--pasidea-space-12);
+    white-space: nowrap;
+  }
+  body.ui-system .pasidea-button > .pasidea-button-face {
+    white-space: normal;
+    text-align: center;
+    padding-inline: var(--pasidea-space-16);
+  }
+  body.ui-system .todo-input-wrapper > .pasidea-button > .pasidea-button-face {
+    white-space: nowrap;
+    padding-inline: var(--pasidea-space-16);
+  }
+  body.ui-system .tab-scroll-btn {
+    display: none !important;
+  }
+  body.ui-system .bookmark-tab-item:is(:hover, :not(:hover)) {
+    padding-inline: var(--pasidea-space-12);
+  }
+  body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .bm-dialog-mode-btn, .settings-category-tabs > button):is(:hover, :not(:hover)) {
+    padding-inline: var(--pasidea-space-8);
+    gap: var(--pasidea-space-4);
+    font-size: var(--pasidea-text-caption);
+  }
+  body.ui-system main.pasidea-page-container.dashboard-content {
+    padding: var(--pasidea-space-16);
+  }
+  body.ui-system .weather-summary-row {
+    grid-template-columns: 1fr;
+    gap: var(--pasidea-space-8);
+  }
+  body.ui-system .weather-summary-card,
+  body.ui-system .home-summary-card {
+    min-block-size: 72px;
+    padding: var(--pasidea-space-12) var(--pasidea-space-16) !important;
+  }
+  body.ui-system .hero-section {
+    padding: var(--pasidea-space-16);
+    gap: var(--pasidea-space-16);
+  }
+  body.ui-system :is(.pasidea-card, .glass-card) {
+    padding: var(--pasidea-space-16);
+  }
+  body.ui-system #settings-panel {
+    inset: var(--pasidea-space-8) !important;
+    inline-size: calc(100vw - var(--pasidea-space-16)) !important;
+    block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-16)) !important;
+  }
+  body.ui-system .settings-header {
+    padding: var(--pasidea-space-16);
+  }
+  body.ui-system .settings-body {
+    padding: var(--pasidea-space-12) var(--pasidea-space-16) calc(var(--pasidea-space-16) + env(safe-area-inset-bottom));
+  }
+  body.ui-system .settings-category-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  body.ui-system .settings-category-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  body.ui-system .settings-category-tabs > button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  body.ui-system .profile-icon-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 11b. Icon / label contrast guarantees (PDS4-COL-001/002)
+   Legacy rules colour glyphs with --p-strong or fixed white; on PDS4 filled
+   surfaces that makes icons vanish. Glyphs now always inherit the owner's
+   on-* colour. */
+body.ui-system :is(.pasidea-button, .pasidea-icon-button, .pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .color-mode-btn, .dpad-btn, .memo-tool-btn, .add-bookmark-btn, .add-folder-btn, .folder-back-btn, .folder-rename-btn, .bookmark-reorder-btn, .bookmark-folder-move-btn, .bookmark-delete-btn, .close-action) .material-symbols-outlined {
+  color: inherit !important;
+  background: none !important;
+}
+
+body.ui-system :is(.tab-btn, .tool-tab-btn, .news-tab-btn, .game-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .pasidea-segment):is(.active, [aria-selected="true"], [aria-pressed="true"], :has(input:checked)) .material-symbols-outlined {
+  color: var(--pasidea-on-primary) !important;
+}
+
+body.ui-system :is(.weather-summary-card, .home-summary-card) {
+  flex-direction: row !important;
+}
+
+body.ui-system :is(.folder-count-badge, .bg-preset-check) {
+  background: var(--pasidea-primary) !important;
+  color: var(--pasidea-on-primary) !important;
+  border: 2px solid var(--pasidea-surface) !important;
+}
+
+body.ui-system :is(.bookmark-undo button:not(.pasidea-button), .alarm-stop-btn:not(.pasidea-button), .primary-ctrl[aria-pressed="true"]:not(.pasidea-button), .background-url-row button:not(.pasidea-button)) {
+  background: var(--pasidea-primary) !important;
+  color: var(--pasidea-on-primary) !important;
+  border-color: var(--pasidea-primary) !important;
+  box-shadow: none !important;
+}
+
+body.ui-system :is(.font-btn.active:not(.pasidea-button), .color-mode-btn.active:not(.pasidea-button)) {
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+  border-color: var(--pasidea-primary) !important;
+  box-shadow: none !important;
+}
+
+body.ui-system :is(.weather-detail-icon-wrap, .metric-icon, .help-item > .material-symbols-outlined) {
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+  border-color: transparent !important;
+}
+body.ui-system :is(.weather-detail-icon-wrap, .metric-icon) .material-symbols-outlined {
+  color: var(--pasidea-on-primary-container) !important;
+}
+
+body.ui-system :is(.weather-empty-state, .news-empty, .bookmark-empty, .todo-empty, .weather-hourly-section h4, .hourly-weather) .material-symbols-outlined,
+body.ui-system .game-header-title-wrap h2 .material-symbols-outlined {
+  color: var(--pasidea-primary) !important;
+}
+
+body.ui-system :is(.search-icon, .search-clear-btn) {
+  color: var(--pasidea-on-surface-variant) !important;
+}
+
+/* 12. Reduced Motion Synchronization */
+:root[data-motion="reduced"] body.ui-system *,
+:root[data-motion="reduced"] body.ui-system *::before,
+:root[data-motion="reduced"] body.ui-system *::after,
+:root.reduce-motion body.ui-system *,
+:root.reduce-motion body.ui-system *::before,
+:root.reduce-motion body.ui-system *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ui-system *,
+  body.ui-system *::before,
+  body.ui-system *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

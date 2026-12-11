@@ -76,6 +76,7 @@ export function initStabilityCheck() {
     const title=document.getElementById('stability-check-status');
     const results=document.getElementById('stability-check-results');
     const progress=document.getElementById('stability-check-progress');
+    const progressFill=document.getElementById('stability-check-progress-bar');
     let controller=null;
     const stop=()=>controller?.abort();
     const close=()=>{stop();dialog.close();trigger.focus({preventScroll:true});};
@@ -87,9 +88,12 @@ export function initStabilityCheck() {
     start.addEventListener('click',async()=>{
         if(controller)return;
         controller=new AbortController();
-        start.disabled=true;results.replaceChildren();progress.hidden=false;progress.value=0;
+        start.disabled=true;results.replaceChildren();progress.hidden=false;
+        if(progress.tagName==='PROGRESS')progress.value=0;
+        else {progress.setAttribute('aria-valuenow','0');if(progressFill)progressFill.style.inlineSize='0%';}
         title.textContent='検証中です。この画面を開いたまま約3秒お待ちください。';
         dialog.setAttribute('aria-busy','true');
+        dialog.classList.add('pasidea-lumina-aura');
         try {
             const key=`lifetop_stability_probe_${globalThis.crypto?.randomUUID?.() || Date.now()+'_'+Math.random().toString(36).slice(2)}`;
             let storageOK=false;
@@ -98,7 +102,10 @@ export function initStabilityCheck() {
             if(typeof ResizeObserver==='undefined')missing.push('自動レイアウト調整');
             if(!globalThis.CSS?.supports?.('container-type','size'))missing.push('盤面の自動サイズ調整');
             if(!globalThis.CSS?.supports?.('color','color-mix(in srgb, black, white)'))missing.push('テーマ色の調整');
-            const samples=await collectStabilitySamples({signal:controller.signal,onProgress:value=>progress.value=value,runtime:{
+            const samples=await collectStabilitySamples({signal:controller.signal,onProgress:value=>{
+                if(progress.tagName==='PROGRESS')progress.value=value;
+                else {const pct=Math.round(value*100);progress.setAttribute('aria-valuenow',String(pct));if(progressFill)progressFill.style.inlineSize=`${pct}%`;}
+            },runtime:{
                 now:()=>performance.now(),frame:callback=>requestAnimationFrame(callback),cancelFrame:id=>cancelAnimationFrame(id),timer:(fn,ms)=>setTimeout(fn,ms),clearTimer:id=>clearTimeout(id)
             }});
             const report=summarizeStability({...samples,storageOK,missing});
@@ -115,7 +122,11 @@ export function initStabilityCheck() {
         } catch(error) {
             title.textContent=error.name==='AbortError'?'検証を中断しました。画面を開いたまま、もう一度お試しください。':'検証できませんでした。ページを再読み込みしてお試しください。';
         } finally {
-            controller=null;start.disabled=false;start.textContent='もう一度チェック';progress.hidden=true;dialog.setAttribute('aria-busy','false');
+            controller=null;start.disabled=false;
+            const face=start.querySelector('.pasidea-button-face');
+            if(face)face.textContent='もう一度チェック';else start.textContent='もう一度チェック';
+            progress.hidden=true;dialog.setAttribute('aria-busy','false');
+            dialog.classList.remove('pasidea-lumina-aura');
         }
     });
 }

@@ -4,6 +4,7 @@ import { createSyncEngine, SYNC_RECOVERY_KEY, SYNC_META_KEY } from './sync-engin
 import { userConfig, STORAGE_KEY, DEFAULT_SETTINGS } from './config.js?v=9.0';
 import { onLocalSave, writeStoredConfig } from './storage.js?v=9.0';
 import { createBackup, parseBackup } from './data-management.js?v=9.0';
+import { confirmDialog } from './ui-dialog.js';
 import { mergeInitialData } from './sync-migration.js?v=9.0';
 import { initSyncOnboarding } from './sync-onboarding.js?v=10.0-ui8';
 import {beginSyncVisit, automaticSyncDue, normalizeSyncTiming} from './sync-timing.js?v=9.0';
@@ -179,11 +180,21 @@ export async function initCloudSync(refreshUI) {
         }
     });
     retry.addEventListener('click', () => void engine.sync());
-    useLocal.addEventListener('click', () => {
-        if (window.confirm('この端末の設定・ブックマーク・タスク・メモをクラウドに保存します。クラウドの既存データは置き換わります。続けますか？')) void engine.sync('local');
+    useLocal.addEventListener('click', async () => {
+        const accepted = await confirmDialog({
+            title: 'この端末のデータをクラウドへ保存しますか？',
+            message: 'この端末の設定・ブックマーク・タスク・メモをクラウドに保存します。クラウドの既存データは置き換わります。',
+            confirmLabel: '保存する'
+        });
+        if (accepted) void engine.sync('local');
     });
-    useCloud.addEventListener('click', () => {
-        if (window.confirm('この端末の内容をクラウドのデータで置き換えます。置き換え前の内容は復旧用に端末内に保存します。続けますか？')) void engine.sync('cloud');
+    useCloud.addEventListener('click', async () => {
+        const accepted = await confirmDialog({
+            title: 'クラウドのデータを反映しますか？',
+            message: 'この端末の内容をクラウドのデータで置き換えます。置き換え前の内容は復旧用に端末内に保存します。',
+            confirmLabel: '反映する'
+        });
+        if (accepted) void engine.sync('cloud');
     });
     recovery.addEventListener('click', () => {
         try {

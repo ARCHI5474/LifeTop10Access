@@ -154,8 +154,8 @@ export async function getWeatherData(lat, lon) {
                 if (!empty.querySelector('button')) {
                     const retry = document.createElement('button');
                     retry.type = 'button';
-                    retry.className = 'tonal-btn';
-                    retry.textContent = '再読み込み';
+                    retry.className = 'pasidea-button pasidea-button-secondary tonal-btn';
+                    retry.innerHTML = '<span class="pasidea-button-face">再読み込み</span>';
                     retry.onclick = () => { retry.remove(); fetchWeather(); };
                     empty.append(retry);
                 }
@@ -190,7 +190,7 @@ export function showWeatherDetail(refresh = false) {
             <div class="weather-empty-state">
                 <span class="material-symbols-outlined" aria-hidden="true">cloud_sync</span>
                 <p>お天気データを取得しています。少し待ってから再度お試しください。</p>
-                <button type="button" class="primary-btn" onclick="closeWeatherDetail()">閉じる</button>
+                <button type="button" class="pasidea-button pasidea-button-primary primary-btn" onclick="closeWeatherDetail()"><span class="pasidea-button-face">閉じる</span></button>
             </div>
         `;
         modal.inert = false;

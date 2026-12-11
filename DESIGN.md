@@ -1,4 +1,16 @@
-# 現行UI方針（v10.1、最新のユーザー指定を優先）
+# 現行UI方針（Pasidea DesignSystem 4.0 / PDS4）
+
+現行デザイン規格は **Pasidea DesignSystem 4.0（PDS4）—「迷わない UI。」**（`DesignSystem/PASIDEA_DESIGN_SYSTEM_4.0.md` および `css/pasidea-4.0.css`）。以下は旧仕様の記述より優先する。
+
+- **ベースCSSと色管理**：`css/pasidea-4.0.css` を唯一の正本とし、すべての色は `--pasidea-*` トークンで指定する（`PDS4-COL-001`）。Material 3 準拠の 5 段階 Surface 階層（Lowest / Base / Low / Mid / High / Highest）で情報の重なりを表現する。
+- **テーマと厳選5種カラーコンビ**：Light / Dark / System の3モード（`data-theme`）および WCAG 2.2 AA 準拠の厳選5種カラーコンビ（`blue-breeze` / `forest-calm` / `sand-milk` / `lavender-mist` / `slate-modern`、`data-combo`）を提供する。
+- **快適性・情報密度・省モーション**：`data-comfort="standard" | "calm"`、`data-density="comfortable" | "spacious" | "compact" | "focus"`、`data-motion="standard" | "reduced"` および `prefers-reduced-motion` に完全連動する。
+- **操作領域と標準コンポーネント**：すべての操作部品は最小 48×48px・隣接間隔 8px 以上を確保する（`PDS4-DIM-001`）。ボタンは外枠と `.pasidea-button-face` を分離し、`scale(0.96)` と `220ms` ソフトバウンスで弾性フィードバックを返す。
+- **ネイティブダイアログ禁止と流光（Lumina）演出**：`alert()` / `confirm()` / `prompt()` は使用せず、`.pasidea-dialog` または `#pasidea-toast-region` を使用する。機能的な状態変化として `.pasidea-lumina-shimmer`（スケルトン読込）、`.pasidea-lumina-guide`（進捗バー）、`.pasidea-lumina-sweep`（保存・完了）、`.pasidea-lumina-aura`（計測・生成中）を適用する。
+
+---
+
+# 旧UI方針（v10.1 履歴）
 
 現行リリースは **v10.1 / Festival Playground**。起動画面・設定情報・告知の表記を統一する。記念イベントの固有名は LifeTop v10.0 Festival を維持する。
 

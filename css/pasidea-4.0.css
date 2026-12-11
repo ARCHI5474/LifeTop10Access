@@ -1,0 +1,987 @@
+/* ==========================================================================
+   Pasidea DesignSystem 4.0 (PDS4) - Complete Base Stylesheet
+   Version: 4.0.0 | Specification: PDS4 | Concept: 迷わない UI。
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* 1. Color Tokens: Default (Blue Breeze — Refined Sky Sapphire) */
+  --pasidea-primary: #2457b8;
+  --pasidea-on-primary: #ffffff;
+  --pasidea-primary-container: #d8e7ff;
+  --pasidea-on-primary-container: #06214f;
+
+  --pasidea-secondary: #4a5e7e;
+  --pasidea-on-secondary: #ffffff;
+  --pasidea-secondary-container: #d8e5ff;
+  --pasidea-on-secondary-container: #0a1d38;
+
+  /* Material 3 5-Step Surface Hierarchy */
+  --pasidea-surface: #f5f8fe;
+  --pasidea-surface-container-lowest: #ffffff;
+  --pasidea-surface-container-low: #eef3fb;
+  --pasidea-surface-container: #e6edf8;
+  --pasidea-surface-container-high: #dde6f3;
+  --pasidea-surface-container-highest: #d4dfee;
+
+  --pasidea-on-surface: #161b24;
+  --pasidea-on-surface-variant: #434956;
+  --pasidea-outline: #717886;
+  --pasidea-outline-variant: #c3c9d6;
+
+  /* Semantic Status Colors */
+  --pasidea-success: #1e6e43;
+  --pasidea-on-success: #ffffff;
+  --pasidea-success-container: #d7f2e3;
+  --pasidea-on-success-container: #072916;
+
+  --pasidea-warning: #8a5300;
+  --pasidea-on-warning: #ffffff;
+  --pasidea-warning-container: #ffddb3;
+  --pasidea-on-warning-container: #2c1600;
+
+  --pasidea-error: #b3261e;
+  --pasidea-on-error: #ffffff;
+  --pasidea-error-container: #f9dedc;
+  --pasidea-on-error-container: #410e0b;
+
+  --pasidea-scrim: rgba(14, 18, 28, 0.42);
+  --pasidea-wallpaper-scrim: linear-gradient(180deg, rgba(12, 18, 30, 0.24) 0%, rgba(12, 18, 30, 0.12) 42%, rgba(12, 18, 30, 0.22) 100%);
+  --pasidea-ambient-glow: radial-gradient(ellipse 85% 55% at 50% -8%, color-mix(in srgb, var(--pasidea-primary) 15%, transparent), transparent 72%);
+
+  /* Translucent Glass Surface Tokens (Readable + Wallpaper-Friendly) */
+  --pasidea-topbar-glass: color-mix(in srgb, var(--pasidea-surface-container-lowest) 68%, transparent);
+  --pasidea-card-glass: color-mix(in srgb, var(--pasidea-surface-container-lowest) 72%, transparent);
+  --pasidea-card-glass-wallpaper: color-mix(in srgb, var(--pasidea-surface-container-lowest) 58%, transparent);
+  --pasidea-card-glass-hover: color-mix(in srgb, var(--pasidea-surface-container-lowest) 82%, transparent);
+  --pasidea-card-item-glass: color-mix(in srgb, var(--pasidea-surface-container-lowest) 62%, transparent);
+  --pasidea-card-item-hover: color-mix(in srgb, var(--pasidea-surface-container-lowest) 84%, transparent);
+  --pasidea-card-border-glass: color-mix(in srgb, var(--pasidea-outline-variant) 65%, rgba(255, 255, 255, 0.45));
+  --pasidea-overlay-glass: color-mix(in srgb, var(--pasidea-surface-container-lowest) 94%, transparent);
+  --pasidea-hero-wallpaper-fg: #ffffff;
+  --pasidea-hero-wallpaper-sub: rgba(255, 255, 255, 0.9);
+  --pasidea-hero-wallpaper-shadow: 0 2px 20px rgba(8, 12, 22, 0.48), 0 1px 3px rgba(8, 12, 22, 0.36);
+
+  /* Lumina (流光) Tokens */
+  --pasidea-lumina-color: rgba(255, 255, 255, 0.52);
+  --pasidea-lumina-aura: rgba(36, 87, 184, 0.22);
+  --pasidea-lumina-duration: 2.2s;
+
+  /* 2. Typography */
+  --pasidea-font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --pasidea-font-serif: "Noto Serif JP", Georgia, serif;
+  --pasidea-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --pasidea-font-expressive: "Outfit", "Noto Sans JP", sans-serif;
+
+  --pasidea-text-display-large: 3rem;
+  --pasidea-text-display: 2.25rem;
+  --pasidea-text-headline: 1.75rem;
+  --pasidea-text-title: 1.375rem;
+  --pasidea-text-heading: 1.0625rem;
+  --pasidea-text-body-large: 1.125rem;
+  --pasidea-text-body: 0.9375rem;
+  --pasidea-text-label: 0.875rem;
+  --pasidea-text-caption: 0.75rem;
+
+  /* 3. Spacing */
+  --pasidea-space-0: 0px;
+  --pasidea-space-4: 4px;
+  --pasidea-space-8: 8px;
+  --pasidea-space-12: 12px;
+  --pasidea-space-16: 16px;
+  --pasidea-space-24: 24px;
+  --pasidea-space-32: 32px;
+  --pasidea-space-48: 48px;
+  --pasidea-space-64: 64px;
+
+  /* 4. Shape */
+  --pasidea-radius-none: 0px;
+  --pasidea-radius-xs: 4px;
+  --pasidea-radius-sm: 8px;
+  --pasidea-radius-md: 16px;
+  --pasidea-radius-lg: 24px;
+  --pasidea-radius-xl: 32px;
+  --pasidea-radius-2xl: 48px;
+  --pasidea-radius-full: 9999px;
+
+  /* 5. Dimensions & Layout */
+  --pasidea-container-max: 960px;
+  --pasidea-reading-max: 720px;
+  --pasidea-wide-max: 1280px;
+  --pasidea-workspace-max: 1600px;
+
+  --pasidea-control-height: 48px;
+  --pasidea-control-height-large: 56px;
+  --pasidea-card-min-width: 280px;
+  --pasidea-dialog-max-width: 480px;
+  --pasidea-header-height: 64px;
+
+  --pasidea-icon-size: 24px;
+  --pasidea-icon-size-small: 20px;
+  --pasidea-icon-stroke: 2;
+
+  --pasidea-border-width: 1px;
+  --pasidea-focus-width: 2px;
+  --pasidea-focus-offset: 2px;
+  --pasidea-focus-color: var(--pasidea-primary);
+  --pasidea-content-gap: var(--pasidea-space-16);
+
+  /* 6. State & Elevation */
+  --pasidea-disabled-opacity: 0.45;
+  --pasidea-hover-mix: 8%;
+  --pasidea-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --pasidea-elevation-flat: none;
+  --pasidea-elevation-soft: 0 2px 8px rgba(24, 28, 34, 0.05);
+  --pasidea-elevation-raised: 0 4px 12px rgba(24, 28, 34, 0.08);
+  --pasidea-elevation-floating: 0 8px 24px rgba(24, 28, 34, 0.12);
+  --pasidea-elevation-overlay: 0 12px 32px rgba(24, 28, 34, 0.14);
+
+  /* 7. Z-index */
+  --pasidea-z-base: 1;
+  --pasidea-z-sticky: 100;
+  --pasidea-z-navigation: 200;
+  --pasidea-z-popover: 500;
+  --pasidea-z-modal: 1000;
+  --pasidea-z-toast: 2000;
+
+  /* 8. Motion & Bounce */
+  --pasidea-duration-none: 0ms;
+  --pasidea-duration-press: 80ms;
+  --pasidea-duration-hover: 150ms;
+  --pasidea-duration-micro: 180ms;
+  --pasidea-duration-release: 220ms;
+  --pasidea-duration-standard: 240ms;
+  --pasidea-duration-expand: 280ms;
+  --pasidea-duration-morph: 300ms;
+  --pasidea-duration-page: 320ms;
+  --pasidea-duration-expressive: 350ms;
+  --pasidea-duration-shared: 400ms;
+  --pasidea-duration-celebrate: 500ms;
+  --pasidea-duration-signature: 700ms;
+
+  --pasidea-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --pasidea-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --pasidea-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --pasidea-ease-bounce-soft: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+  --pasidea-ease-bounce-expressive: cubic-bezier(0.25, 1.2, 0.4, 1);
+  --pasidea-ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
+  --pasidea-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --pasidea-scale-rest: 1;
+  --pasidea-scale-b1-press: 0.98;
+  --pasidea-scale-b1-peak: 1.01;
+  --pasidea-scale-b2-press: 0.96;
+  --pasidea-scale-b2-peak: 1.02;
+  --pasidea-scale-b3-press: 0.94;
+  --pasidea-scale-b3-peak: 1.04;
+  --pasidea-scale-b4-press: 0.92;
+  --pasidea-scale-b4-peak: 1.06;
+
+  --pasidea-slide-micro: 4px;
+  --pasidea-slide-small: 8px;
+  --pasidea-slide-standard: 16px;
+  --pasidea-slide-large: 32px;
+  --pasidea-slide-full: 100%;
+}
+
+/* Dark Theme */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pasidea-primary: #9ec5ff;
+  --pasidea-on-primary: #052c6e;
+  --pasidea-primary-container: #0d4199;
+  --pasidea-on-primary-container: #dce9ff;
+  --pasidea-secondary: #b7c8e6;
+  --pasidea-on-secondary: #1e2e47;
+  --pasidea-secondary-container: #354661;
+  --pasidea-on-secondary-container: #d8e5ff;
+  --pasidea-surface: #0f131a;
+  --pasidea-surface-container-lowest: #0a0d12;
+  --pasidea-surface-container-low: #151a22;
+  --pasidea-surface-container: #1d232d;
+  --pasidea-surface-container-high: #262d39;
+  --pasidea-surface-container-highest: #313947;
+  --pasidea-on-surface: #e4e8f1;
+  --pasidea-on-surface-variant: #c1c7d3;
+  --pasidea-outline: #8d94a2;
+  --pasidea-outline-variant: #3f4552;
+  --pasidea-success: #81c995;
+  --pasidea-on-success: #08331c;
+  --pasidea-success-container: #0d3b22;
+  --pasidea-on-success-container: #d7f2e3;
+  --pasidea-warning: #ffb951;
+  --pasidea-on-warning: #382000;
+  --pasidea-warning-container: #4d2c00;
+  --pasidea-on-warning-container: #ffddb3;
+  --pasidea-error: #f2b8b5;
+  --pasidea-on-error: #601410;
+  --pasidea-error-container: #601410;
+  --pasidea-on-error-container: #f9dedc;
+  --pasidea-wallpaper-scrim: linear-gradient(180deg, rgba(6, 10, 18, 0.34) 0%, rgba(6, 10, 18, 0.2) 45%, rgba(6, 10, 18, 0.36) 100%);
+  --pasidea-ambient-glow: radial-gradient(ellipse 85% 55% at 50% -8%, color-mix(in srgb, var(--pasidea-primary) 14%, transparent), transparent 72%);
+  --pasidea-topbar-glass: color-mix(in srgb, var(--pasidea-surface-container-low) 66%, transparent);
+  --pasidea-card-glass: color-mix(in srgb, var(--pasidea-surface-container-low) 68%, transparent);
+  --pasidea-card-glass-wallpaper: color-mix(in srgb, var(--pasidea-surface-container-low) 54%, transparent);
+  --pasidea-card-glass-hover: color-mix(in srgb, var(--pasidea-surface-container) 78%, transparent);
+  --pasidea-card-item-glass: color-mix(in srgb, var(--pasidea-surface-container) 56%, transparent);
+  --pasidea-card-item-hover: color-mix(in srgb, var(--pasidea-surface-container-high) 74%, transparent);
+  --pasidea-card-border-glass: color-mix(in srgb, var(--pasidea-outline-variant) 64%, rgba(255, 255, 255, 0.14));
+  --pasidea-overlay-glass: color-mix(in srgb, var(--pasidea-surface-container-high) 94%, transparent);
+  --pasidea-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --pasidea-lumina-color: rgba(255, 255, 255, 0.16);
+  --pasidea-lumina-aura: rgba(158, 197, 255, 0.22);
+}
+
+/* Color Combos */
+:root[data-combo="forest-calm"] {
+  --pasidea-primary: #286a4b;
+  --pasidea-primary-container: #d2efe0;
+  --pasidea-on-primary-container: #082919;
+  --pasidea-surface: #f3f8f5;
+  --pasidea-on-surface: #151d18;
+  --pasidea-surface-container-low: #ebf3ee;
+  --pasidea-surface-container: #e1ece5;
+  --pasidea-surface-container-high: #d7e5dc;
+  --pasidea-surface-container-highest: #ccddd2;
+  --pasidea-lumina-aura: rgba(40, 106, 75, 0.22);
+}
+:root[data-combo="forest-calm"][data-theme="dark"] {
+  --pasidea-primary: #8ad6ad;
+  --pasidea-on-primary: #052c18;
+  --pasidea-primary-container: #154930;
+  --pasidea-on-primary-container: #d4f2e2;
+  --pasidea-surface: #0e1411;
+  --pasidea-on-surface: #e2ebe5;
+  --pasidea-surface-container-low: #141c18;
+  --pasidea-surface-container: #1c2621;
+  --pasidea-surface-container-high: #24312b;
+  --pasidea-surface-container-highest: #2e3e36;
+}
+
+:root[data-combo="sand-milk"] {
+  --pasidea-primary: #845b32;
+  --pasidea-primary-container: #f5e3cd;
+  --pasidea-on-primary-container: #2e1b08;
+  --pasidea-surface: #fbf8f3;
+  --pasidea-on-surface: #1f1a15;
+  --pasidea-surface-container-low: #f5efe6;
+  --pasidea-surface-container: #ede5d9;
+  --pasidea-surface-container-high: #e5dbcc;
+  --pasidea-surface-container-highest: #dcd0be;
+  --pasidea-lumina-aura: rgba(132, 91, 50, 0.22);
+}
+:root[data-combo="sand-milk"][data-theme="dark"] {
+  --pasidea-primary: #ebc296;
+  --pasidea-on-primary: #38210a;
+  --pasidea-primary-container: #563a1c;
+  --pasidea-on-primary-container: #f7e6d2;
+  --pasidea-surface: #161310;
+  --pasidea-on-surface: #ece5dd;
+  --pasidea-surface-container-low: #1e1a16;
+  --pasidea-surface-container: #27221d;
+  --pasidea-surface-container-high: #322b25;
+  --pasidea-surface-container-highest: #3d352e;
+}
+
+:root[data-combo="lavender-mist"] {
+  --pasidea-primary: #634ea0;
+  --pasidea-primary-container: #e8e0ff;
+  --pasidea-on-primary-container: #211447;
+  --pasidea-surface: #f7f5fd;
+  --pasidea-on-surface: #1b1824;
+  --pasidea-surface-container-low: #f1eefb;
+  --pasidea-surface-container: #e8e3f6;
+  --pasidea-surface-container-high: #dfd9f1;
+  --pasidea-surface-container-highest: #d5ceeb;
+  --pasidea-lumina-aura: rgba(99, 78, 160, 0.22);
+}
+:root[data-combo="lavender-mist"][data-theme="dark"] {
+  --pasidea-primary: #cbbaff;
+  --pasidea-on-primary: #271852;
+  --pasidea-primary-container: #413073;
+  --pasidea-on-primary-container: #ece5ff;
+  --pasidea-surface: #13111b;
+  --pasidea-on-surface: #e7e3f3;
+  --pasidea-surface-container-low: #1a1724;
+  --pasidea-surface-container: #221e2f;
+  --pasidea-surface-container-high: #2c273c;
+  --pasidea-surface-container-highest: #363049;
+}
+
+:root[data-combo="slate-modern"] {
+  --pasidea-primary: #3d5673;
+  --pasidea-primary-container: #d8e4f3;
+  --pasidea-on-primary-container: #0e1d2f;
+  --pasidea-surface: #f4f7fb;
+  --pasidea-on-surface: #161c24;
+  --pasidea-surface-container-low: #ecf1f7;
+  --pasidea-surface-container: #e2e9f1;
+  --pasidea-surface-container-high: #d8e0eb;
+  --pasidea-surface-container-highest: #ced8e4;
+  --pasidea-lumina-aura: rgba(61, 86, 115, 0.22);
+}
+:root[data-combo="slate-modern"][data-theme="dark"] {
+  --pasidea-primary: #a8c3e3;
+  --pasidea-on-primary: #112338;
+  --pasidea-primary-container: #273c54;
+  --pasidea-on-primary-container: #dce8f7;
+  --pasidea-surface: #101419;
+  --pasidea-on-surface: #e3e8ef;
+  --pasidea-surface-container-low: #161b21;
+  --pasidea-surface-container: #1e242c;
+  --pasidea-surface-container-high: #272e38;
+  --pasidea-surface-container-highest: #313945;
+}
+
+/* Density & Comfort Modes */
+:root[data-density="spacious"] { --pasidea-content-gap: var(--pasidea-space-24); }
+:root[data-density="compact"]  { --pasidea-content-gap: var(--pasidea-space-8); }
+:root[data-density="focus"]    { --pasidea-content-gap: var(--pasidea-space-16); }
+
+:root[data-comfort="calm"] {
+  --pasidea-sheen: none;
+  --pasidea-lumina-color: rgba(255, 255, 255, 0.08);
+  --pasidea-lumina-aura: transparent;
+  --pasidea-ambient-glow: none;
+  --pasidea-card-glass: color-mix(in srgb, var(--pasidea-surface-container-low) 90%, transparent);
+  --pasidea-card-glass-wallpaper: color-mix(in srgb, var(--pasidea-surface-container-low) 84%, transparent);
+  --pasidea-scale-b2-press: 0.985;
+  --pasidea-scale-b2-peak: 1.005;
+}
+
+/* Base Reset & Accessibility */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-padding-block-start: calc(var(--pasidea-header-height) + var(--pasidea-space-16));
+}
+
+body {
+  margin: 0;
+  font-family: var(--pasidea-font-sans);
+  font-size: var(--pasidea-text-body);
+  line-height: 1.6;
+  background: var(--pasidea-surface);
+  color: var(--pasidea-on-surface);
+  overflow-wrap: break-word;
+}
+
+button, input, select, textarea { font: inherit; }
+img, video { max-inline-size: 100%; block-size: auto; }
+button, a, input, select, textarea, summary { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: var(--pasidea-focus-width) solid var(--pasidea-focus-color);
+  outline-offset: var(--pasidea-focus-offset);
+}
+
+[hidden] { display: none !important; }
+
+.pasidea-skip-link:not(:focus) {
+  position: absolute;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+}
+
+/* Typography Classes */
+.pasidea-display { margin: 0; font-size: var(--pasidea-text-display); font-weight: 700; line-height: 1.25; }
+.pasidea-headline { margin: 0; font-size: var(--pasidea-text-headline); font-weight: 700; line-height: 1.3; }
+.pasidea-title { margin: 0; font-size: var(--pasidea-text-title); font-weight: 700; line-height: 1.35; }
+.pasidea-heading { margin: 0; font-size: var(--pasidea-text-heading); font-weight: 700; line-height: 1.4; }
+.pasidea-body { margin: 0; font-size: var(--pasidea-text-body); line-height: 1.6; }
+.pasidea-label { font-size: var(--pasidea-text-label); font-weight: 600; line-height: 1.4; }
+.pasidea-caption { margin: 0; font-size: var(--pasidea-text-caption); font-weight: 500; line-height: 1.4; color: var(--pasidea-on-surface-variant); }
+.pasidea-number { font-variant-numeric: tabular-nums; }
+
+/* Layout & Navigation */
+.pasidea-topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--pasidea-z-navigation);
+  background: var(--pasidea-surface-container-high);
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+}
+
+.pasidea-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-16);
+  max-inline-size: var(--pasidea-wide-max);
+  min-block-size: var(--pasidea-header-height);
+  margin-inline: auto;
+  padding-inline: var(--pasidea-space-24);
+}
+
+.pasidea-brand-title {
+  font-family: var(--pasidea-font-expressive);
+  font-size: var(--pasidea-text-title);
+  font-weight: 700;
+}
+
+.pasidea-nav-desktop {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+}
+
+.pasidea-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height);
+  padding-inline: var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  color: var(--pasidea-on-surface);
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+.pasidea-nav-item[aria-current="page"] {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  font-weight: 700;
+}
+
+.pasidea-bottom-nav {
+  display: none;
+}
+
+.pasidea-page-container {
+  inline-size: 100%;
+  max-inline-size: var(--pasidea-container-max);
+  margin-inline: auto;
+  padding: var(--pasidea-space-24);
+}
+
+.pasidea-stack {
+  display: grid;
+  gap: var(--pasidea-content-gap);
+}
+
+.pasidea-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--pasidea-card-min-width)), 1fr));
+  gap: var(--pasidea-space-16);
+}
+
+.pasidea-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+}
+
+@media (width < 600px) {
+  .pasidea-nav-desktop { display: none; }
+  .pasidea-page-container {
+    padding: var(--pasidea-space-16);
+    padding-block-end: calc(var(--pasidea-control-height-large) + var(--pasidea-space-32));
+  }
+  .pasidea-bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: var(--pasidea-z-navigation);
+    display: flex;
+    justify-content: space-around;
+    gap: var(--pasidea-space-8);
+    padding: var(--pasidea-space-8);
+    padding-block-end: max(var(--pasidea-space-8), env(safe-area-inset-bottom));
+    background: var(--pasidea-surface-container-high);
+    border-block-start: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  }
+  .pasidea-bottom-nav-item {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--pasidea-control-height);
+    border-radius: var(--pasidea-radius-full);
+    color: var(--pasidea-on-surface);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .pasidea-bottom-nav-item[aria-current="page"] {
+    background: var(--pasidea-primary-container);
+    color: var(--pasidea-on-primary-container);
+    font-weight: 700;
+  }
+}
+
+/* Buttons */
+.pasidea-button {
+  --button-bg: var(--pasidea-primary);
+  --button-fg: var(--pasidea-on-primary);
+  --button-border: transparent;
+  --button-shadow: var(--pasidea-sheen);
+
+  display: inline-flex;
+  min-block-size: var(--pasidea-control-height);
+  min-inline-size: var(--pasidea-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pasidea-radius-full);
+  background: transparent;
+  color: var(--button-fg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pasidea-button-face {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-24);
+  border: var(--pasidea-border-width) solid var(--button-border);
+  border-radius: inherit;
+  background: var(--button-bg);
+  box-shadow: var(--button-shadow);
+  transition:
+    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+.pasidea-button-secondary {
+  --button-bg: var(--pasidea-primary-container);
+  --button-fg: var(--pasidea-on-primary-container);
+  --button-shadow: none;
+}
+
+.pasidea-button-outline {
+  --button-bg: transparent;
+  --button-fg: var(--pasidea-primary);
+  --button-border: var(--pasidea-outline);
+  --button-shadow: none;
+}
+
+.pasidea-button-text {
+  --button-bg: transparent;
+  --button-fg: var(--pasidea-primary);
+  --button-shadow: none;
+}
+
+.pasidea-button-danger {
+  --button-bg: var(--pasidea-error);
+  --button-fg: var(--pasidea-on-error);
+}
+
+.pasidea-icon-button {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--pasidea-control-height);
+  block-size: var(--pasidea-control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--pasidea-radius-full);
+  background: transparent;
+  color: var(--pasidea-on-surface-variant);
+  cursor: pointer;
+}
+
+.pasidea-icon-button .pasidea-button-face {
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+@media (hover: hover) {
+  .pasidea-button:not(:disabled):hover .pasidea-button-face {
+    background: color-mix(in srgb, var(--button-bg), var(--button-fg) var(--pasidea-hover-mix));
+  }
+  .pasidea-icon-button:not(:disabled):hover .pasidea-button-face {
+    background: var(--pasidea-surface-container-high);
+  }
+}
+
+.pasidea-button:not(:disabled):not([aria-disabled="true"]):active .pasidea-button-face,
+.pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):active .pasidea-button-face {
+  transform: scale(var(--pasidea-scale-b2-press));
+  transition-duration: var(--pasidea-duration-press);
+}
+
+.pasidea-button:disabled,
+.pasidea-button[aria-disabled="true"],
+.pasidea-icon-button:disabled {
+  opacity: var(--pasidea-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.pasidea-icon {
+  inline-size: var(--pasidea-icon-size);
+  block-size: var(--pasidea-icon-size);
+  stroke: currentColor;
+  stroke-width: var(--pasidea-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* Cards, Badges & Progress */
+.pasidea-card {
+  display: grid;
+  gap: var(--pasidea-space-16);
+  min-inline-size: 0;
+  padding: var(--pasidea-space-16);
+  background: var(--pasidea-surface-container-low);
+  border-radius: var(--pasidea-radius-lg);
+}
+
+.pasidea-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+}
+
+.pasidea-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--pasidea-space-4) var(--pasidea-space-8);
+  border-radius: var(--pasidea-radius-sm);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 600;
+  background: var(--pasidea-surface-container);
+  color: var(--pasidea-on-surface-variant);
+}
+
+.pasidea-badge-primary {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+}
+
+.pasidea-progress {
+  inline-size: 100%;
+  block-size: 8px;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-surface-container);
+  overflow: hidden;
+}
+
+.pasidea-progress-bar {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--pasidea-primary);
+  transition: inline-size var(--pasidea-duration-standard) var(--pasidea-ease-standard);
+}
+
+/* Inputs, Selection, Switch & Disclosure */
+.pasidea-field {
+  display: grid;
+  gap: var(--pasidea-space-8);
+}
+
+.pasidea-field label {
+  font-weight: 600;
+}
+
+.pasidea-input,
+.pasidea-textarea,
+.pasidea-select {
+  inline-size: 100%;
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-surface-container-lowest);
+  color: var(--pasidea-on-surface);
+}
+
+.pasidea-input[aria-invalid="true"] {
+  border-color: var(--pasidea-error);
+}
+
+.pasidea-segmented {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.pasidea-segmented-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pasidea-space-4);
+  padding: var(--pasidea-space-4);
+  background: var(--pasidea-surface-container);
+  border-radius: var(--pasidea-radius-full);
+}
+
+.pasidea-segment {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-8);
+  min-block-size: var(--pasidea-control-height);
+  padding-inline: var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pasidea-segment input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pasidea-segment:has(input:checked) {
+  background: var(--pasidea-primary);
+  color: var(--pasidea-on-primary);
+}
+
+.pasidea-choice-group {
+  display: grid;
+  gap: var(--pasidea-space-8);
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+
+.pasidea-choice-card {
+  display: flex;
+  align-items: center;
+  gap: var(--pasidea-space-16);
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-16);
+  background: var(--pasidea-surface-container-low);
+  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border-radius: var(--pasidea-radius-lg);
+  cursor: pointer;
+  transition:
+    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    border-radius var(--pasidea-duration-morph) var(--pasidea-ease-standard);
+}
+
+.pasidea-choice-card:has(input:checked) {
+  background: var(--pasidea-primary-container);
+  color: var(--pasidea-on-primary-container);
+  border-color: var(--pasidea-primary);
+  border-radius: var(--pasidea-radius-xl);
+}
+
+.pasidea-choice-content {
+  display: grid;
+  gap: var(--pasidea-space-4);
+}
+
+.pasidea-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--pasidea-control-height-large);
+  gap: var(--pasidea-space-16);
+  padding: var(--pasidea-space-16);
+  background: var(--pasidea-surface-container-low);
+  border-radius: var(--pasidea-radius-lg);
+  cursor: pointer;
+}
+
+.pasidea-settings-description {
+  display: grid;
+  gap: var(--pasidea-space-4);
+  min-inline-size: 0;
+}
+
+.pasidea-switch {
+  appearance: none;
+  inline-size: 52px;
+  block-size: 32px;
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-surface-container-highest);
+  border: 2px solid var(--pasidea-outline);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--pasidea-duration-micro) var(--pasidea-ease-standard);
+}
+
+.pasidea-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--pasidea-outline);
+  transition: transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft);
+}
+
+.pasidea-switch:checked {
+  background: var(--pasidea-primary);
+  border-color: var(--pasidea-primary);
+}
+
+.pasidea-switch:checked::before {
+  background: var(--pasidea-on-primary);
+  transform: translateX(20px);
+}
+
+.pasidea-disclosure {
+  background: var(--pasidea-surface-container-low);
+  border-radius: var(--pasidea-radius-lg);
+}
+
+.pasidea-disclosure summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--pasidea-control-height);
+  gap: var(--pasidea-space-16);
+  padding: var(--pasidea-space-16);
+  list-style: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.pasidea-disclosure summary::-webkit-details-marker { display: none; }
+
+.pasidea-chevron {
+  inline-size: var(--pasidea-icon-size-small);
+  block-size: var(--pasidea-icon-size-small);
+  stroke: currentColor;
+  stroke-width: var(--pasidea-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  transition: transform var(--pasidea-duration-expand) var(--pasidea-ease-standard);
+}
+
+.pasidea-disclosure[open] .pasidea-chevron {
+  transform: rotate(180deg);
+}
+
+.pasidea-disclosure-content {
+  padding: 0 var(--pasidea-space-16) var(--pasidea-space-16);
+}
+
+/* Dialog, Toast & Skeleton */
+.pasidea-dialog {
+  inline-size: min(var(--pasidea-dialog-max-width), calc(100% - var(--pasidea-space-32)));
+  max-block-size: calc(100dvh - var(--pasidea-space-32));
+  padding: var(--pasidea-space-24);
+  border: 0;
+  border-radius: var(--pasidea-radius-xl);
+  background: var(--pasidea-surface-container-highest);
+  color: var(--pasidea-on-surface);
+  box-shadow: var(--pasidea-elevation-overlay);
+}
+
+.pasidea-dialog::backdrop {
+  background: var(--pasidea-scrim);
+}
+
+.pasidea-toast-region {
+  position: fixed;
+  inset-inline-end: var(--pasidea-space-16);
+  inset-block-end: var(--pasidea-space-24);
+  max-inline-size: calc(100% - var(--pasidea-space-32));
+  z-index: var(--pasidea-z-toast);
+  padding: var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-lg);
+  background: var(--pasidea-on-surface);
+  color: var(--pasidea-surface);
+  box-shadow: var(--pasidea-elevation-floating);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pasidea-duration-hover) var(--pasidea-ease-standard);
+}
+
+.pasidea-toast-region.is-visible {
+  opacity: 1;
+}
+
+.pasidea-skeleton {
+  min-block-size: var(--pasidea-space-48);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-surface-container);
+}
+
+/* Lumina (流光) Animations */
+@keyframes pasidea-lumina-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes pasidea-lumina-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
+}
+
+@keyframes pasidea-lumina-aura-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--pasidea-lumina-aura); }
+  50% { box-shadow: 0 0 0 5px transparent; }
+}
+
+.pasidea-lumina-shimmer,
+.pasidea-lumina-guide {
+  position: relative;
+  overflow: hidden;
+}
+
+.pasidea-lumina-shimmer::after,
+.pasidea-lumina-guide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--pasidea-lumina-color) 50%, transparent 100%);
+  animation: pasidea-lumina-shimmer var(--pasidea-lumina-duration) var(--pasidea-ease-standard) infinite;
+}
+
+.pasidea-lumina-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.pasidea-lumina-sweep::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 45%;
+  background: linear-gradient(90deg, transparent, var(--pasidea-lumina-color), transparent);
+  pointer-events: none;
+  animation: pasidea-lumina-sweep var(--pasidea-duration-celebrate) var(--pasidea-ease-standard) 1 both;
+}
+
+.pasidea-lumina-aura {
+  animation: pasidea-lumina-aura-pulse var(--pasidea-lumina-duration) var(--pasidea-ease-standard) infinite;
+}
+
+/* Reduced Motion & Forced Colors */
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .pasidea-button-face,
+  .pasidea-choice-card {
+    border: 1px solid ButtonText;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

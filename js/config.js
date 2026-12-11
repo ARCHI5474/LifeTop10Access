@@ -3,14 +3,19 @@
 LifeTop10 Access
    ======================== */
 const UPDATE_CONFIG = {
-    notice: "Pasidea DesignSystem 3.0を適用しました。",
+    notice: "Pasidea DesignSystem 4.0（PDS4）へ刷新しました。",
     tag: "LifeTop10 Access"
 };
 /* ========================================= */
 
 const STORAGE_KEY = 'lifetop_v1_0_data';
 const themes = [
-    "#3e3f3f", "#7e7e7e",  "#7279c5", "#E040FB", "#1cad67", "#FF2A6D"
+    "#2B5BB5", "#3B6E52", "#8A653E", "#6B589E", "#4A5D75",
+    "#3e3f3f", "#7e7e7e", "#7279c5", "#E040FB", "#1cad67", "#FF2A6D",
+    "#2F75A8", "#6C7A3D", "#A94F45", "#2E8B72", "#927C2F", "#A94D68",
+    "#A76A3E", "#7054A0", "#936044", "#327D80", "#A13E5D", "#5C63A8",
+    "#914D86", "#56804A", "#B66A2C", "#4E8A56", "#22B4BA", "#4962A8",
+    "#C27339", "#B53957"
 ];
 const fontStyles = [
     { name: 'Standard', family: "'Outfit', sans-serif" },
@@ -49,27 +54,44 @@ const bgGradients = {
 };
 
 
+const PDS4_COMBO_IDS = ['blue-breeze', 'forest-calm', 'sand-milk', 'lavender-mist', 'slate-modern'];
+
 const colorCombos = [
-    { name: 'ブルーベリー', bgType: 'gradient-blue', theme: '#2F75A8' },
-    { name: 'オリーブ', bgType: 'gradient-dark', theme: '#6C7A3D' },
-    { name: 'アプリコット', bgType: 'gradient-sunset', theme: '#A94F45' },
-    { name: 'ミント', bgType: 'gradient-aurora', theme: '#2E8B72' },
-    { name: 'レモン', bgType: 'gradient-cyber', theme: '#927C2F' },
-    { name: 'サクラ', bgType: 'gradient-deepsea', theme: '#A94D68' },
-    { name: 'カモミール', bgType: 'gradient-berry', theme: '#A76A3E' },
-    { name: 'ラベンダー', bgType: 'gradient-lavender', theme: '#7054A0' },
-    { name: 'カカオ', bgType: 'gradient-cocoa', theme: '#936044' },
-    { name: 'ユーカリ', bgType: 'gradient-teal', theme: '#327D80' },
-    { name: 'ザクロ', bgType: 'gradient-rose', theme: '#A13E5D' },
-    { name: 'アイリス', bgType: 'gradient-indigo', theme: '#5C63A8' },
-    { name: 'プラム', bgType: 'gradient-plum', theme: '#914D86' },
-    { name: 'ローズマリー', bgType: 'gradient-leaf', theme: '#56804A' },
-    { name: 'マンダリン', bgType: 'gradient-citrus', theme: '#B66A2C' },
-    { name: 'マッチャ', bgType: 'gradient-matcha', theme: '#4E8A56' },
-    { name: 'サイバー', bgType: 'gradient-neon', theme: '#22B4BA' },
-    { name: 'ミッドナイト', bgType: 'gradient-midnight', theme: '#4962A8' },
-    { name: 'サンライズ', bgType: 'gradient-sunrise', theme: '#C27339' },
-    { name: 'チェリー', bgType: 'gradient-cherry', theme: '#B53957' }
+    {
+        id: 'blue-breeze',
+        name: 'Blue Breeze',
+        desc: '澄んだ青基調の標準カラー',
+        bgType: 'gradient-blue',
+        theme: '#2457B8'
+    },
+    {
+        id: 'forest-calm',
+        name: 'Forest Calm',
+        desc: '目に優しい深緑のナチュラル配色',
+        bgType: 'gradient-matcha',
+        theme: '#286A4B'
+    },
+    {
+        id: 'sand-milk',
+        name: 'Sand Milk',
+        desc: '温もりある琥珀とカフェラテ調',
+        bgType: 'gradient-cocoa',
+        theme: '#845B32'
+    },
+    {
+        id: 'lavender-mist',
+        name: 'Lavender Mist',
+        desc: '上品で柔らかなラベンダー調',
+        bgType: 'gradient-lavender',
+        theme: '#634EA0'
+    },
+    {
+        id: 'slate-modern',
+        name: 'Slate Modern',
+        desc: '引き締まった北欧スレート調',
+        bgType: 'gradient-dark',
+        theme: '#3D5673'
+    }
 ];
 
 const bgPresets = [
@@ -79,7 +101,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-midnight',
-        theme: '#4962A8'
+        combo: 'slate-modern',
+        theme: '#4A5D75'
     },
     {
         id: 'northern-lights',
@@ -87,7 +110,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-aurora',
-        theme: '#2E8B72'
+        combo: 'forest-calm',
+        theme: '#3B6E52'
     },
     {
         id: 'mirror-lake',
@@ -95,7 +119,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-blue',
-        theme: '#2F75A8'
+        combo: 'blue-breeze',
+        theme: '#2B5BB5'
     },
     {
         id: 'misty-forest',
@@ -103,7 +128,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-matcha',
-        theme: '#4E8A56'
+        combo: 'forest-calm',
+        theme: '#3B6E52'
     },
     {
         id: 'sunset-ridge',
@@ -111,7 +137,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-sunrise',
-        theme: '#C27339'
+        combo: 'sand-milk',
+        theme: '#8A653E'
     },
     {
         id: 'twilight-coast',
@@ -119,7 +146,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-teal',
-        theme: '#327D80'
+        combo: 'blue-breeze',
+        theme: '#2B5BB5'
     },
     {
         id: 'night-cityscape',
@@ -127,7 +155,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-neon',
-        theme: '#22B4BA'
+        combo: 'slate-modern',
+        theme: '#4A5D75'
     },
     {
         id: 'spring-blossom',
@@ -135,7 +164,8 @@ const bgPresets = [
         url: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=2400&q=85',
         thumb: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=360&q=75',
         bgType: 'gradient-deepsea',
-        theme: '#A94D68'
+        combo: 'lavender-mist',
+        theme: '#6B589E'
     }
 ];
 
@@ -340,10 +370,14 @@ let userConfig = {
         { id: 1, text: "LifeTopを自分好みに設定する", completed: false }
     ],
     theme: colorCombos[0].theme,
+    colorCombo: "blue-breeze",
     fontFamily: fontStyles[0].family,
     bgType: "gradient-blue",
     bgImage: "",
-    colorMode: "dark",
+    colorMode: "system",
+    density: "comfortable",
+    comfort: "standard",
+    motionMode: "standard",
     clock12h: false,
     clockShowSec: false,
     profileIcon: "person",
@@ -369,6 +403,16 @@ const DEFAULT_SETTINGS = Object.freeze(Object.fromEntries(
     Object.entries(userConfig).filter(([key, value]) =>
         !['memo', 'memoHtml'].includes(key) && typeof value !== 'object')
 ));
+
+function inferLegacyCombo(parsed) {
+    if (PDS4_COMBO_IDS.includes(parsed.colorCombo)) return parsed.colorCombo;
+    const bg = parsed.bgType || '';
+    if (['gradient-matcha', 'gradient-aurora', 'gradient-leaf', 'gradient-teal', 'gradient-cyber'].includes(bg)) return 'forest-calm';
+    if (['gradient-cocoa', 'gradient-citrus', 'gradient-sunrise', 'gradient-sunset', 'gradient-cherry'].includes(bg)) return 'sand-milk';
+    if (['gradient-lavender', 'gradient-berry', 'gradient-plum', 'gradient-rose', 'gradient-indigo'].includes(bg)) return 'lavender-mist';
+    if (['gradient-dark', 'gradient-midnight', 'gradient-neon'].includes(bg)) return 'slate-modern';
+    return 'blue-breeze';
+}
 
 function mergeUserConfig(parsed) {
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return;
@@ -448,6 +492,21 @@ function mergeUserConfig(parsed) {
         /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(parsed.bgImage)
     ) ? parsed.bgImage : '';
 
+    const resolvedCombo = inferLegacyCombo(parsed);
+    const resolvedReduceMotion = typeof parsed.reduceMotion === 'boolean'
+        ? parsed.reduceMotion
+        : parsed.motionMode === 'reduced';
+    const resolvedMotionMode = resolvedReduceMotion
+        ? 'reduced'
+        : ['standard', 'reduced', 'expressive'].includes(parsed.motionMode)
+            ? parsed.motionMode
+            : 'standard';
+    const resolvedDensity = ['comfortable', 'spacious', 'compact', 'focus'].includes(parsed.density)
+        ? parsed.density
+        : (parsed.compactLayout === true ? 'compact' : 'comfortable');
+    const resolvedComfort = ['standard', 'calm'].includes(parsed.comfort) ? parsed.comfort : 'standard';
+    const resolvedColorMode = ['system', 'light', 'dark'].includes(parsed.colorMode) ? parsed.colorMode : 'system';
+
     userConfig = {
         ...userConfig,
         ...parsed,
@@ -457,22 +516,26 @@ function mergeUserConfig(parsed) {
         todoList: safeTodos,
         theme: themes.includes(parsed.theme) || colorCombos.some(combo => combo.theme === parsed.theme)
             ? parsed.theme
-            : userConfig.theme,
+            : (colorCombos.find(c => c.id === resolvedCombo)?.theme || userConfig.theme),
+        colorCombo: resolvedCombo,
         fontFamily: fontStyles.some(font => font.family === parsed.fontFamily)
             ? parsed.fontFamily
             : userConfig.fontFamily,
         bgType: Object.hasOwn(bgGradients, parsed.bgType) ? parsed.bgType : userConfig.bgType,
         bgImage: safeBackgroundImage,
-        colorMode: 'dark',
+        colorMode: resolvedColorMode,
+        density: resolvedDensity,
+        comfort: resolvedComfort,
+        motionMode: resolvedMotionMode,
         clock12h: typeof parsed.clock12h === 'boolean' ? parsed.clock12h : userConfig.clock12h,
         clockShowSec: typeof parsed.clockShowSec === 'boolean' ? parsed.clockShowSec : userConfig.clockShowSec,
         profileIcon: typeof parsed.profileIcon === 'string' && (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(parsed.profileIcon) || ['person','face','pets','eco','rocket_launch','favorite','star','sports_esports'].includes(parsed.profileIcon)) && parsed.profileIcon.length < 3000000 ? parsed.profileIcon : 'person',
         hideClockBackground: parsed.hideClockBackground === true,
         searchShape: ["pill", "rounded", "square"].includes(parsed.searchShape) ? parsed.searchShape : "pill",
-        reduceMotion: parsed.reduceMotion === true,
+        reduceMotion: resolvedMotionMode === 'reduced',
         textSize: ['standard', 'large', 'larger'].includes(parsed.textSize) ? parsed.textSize : 'standard',
         highContrast: parsed.highContrast === true,
-        compactLayout: parsed.compactLayout === true,
+        compactLayout: resolvedDensity === 'compact',
         showNews: parsed.showNews !== false,
         showYoutube: parsed.showYoutube !== false,
         searchEngine: ["google", "bing", "duckduckgo", "yahoo"].includes(parsed.searchEngine) ? parsed.searchEngine : "google",
@@ -491,6 +554,7 @@ function mergeUserConfig(parsed) {
 export {
     UPDATE_CONFIG,
     STORAGE_KEY,
+    PDS4_COMBO_IDS,
     themes,
     fontStyles,
     bgGradients,

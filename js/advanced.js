@@ -1,6 +1,7 @@
 import { userConfig } from './config.js?v=9.0';
 import { save } from './storage.js?v=9.0';
 import { updateClock } from './clock.js?v=9.0';
+import { applyUISystemPreferences, showToast } from './ui-system.js?v=10-access-plus';
 
 const engines = {
     google: ['Google', 'https://www.google.com/search', 'q'],
@@ -8,33 +9,57 @@ const engines = {
     duckduckgo: ['DuckDuckGo', 'https://duckduckgo.com/', 'q'],
     yahoo: ['Yahoo! JAPAN', 'https://search.yahoo.co.jp/search', 'p']
 };
-const defaults = { clockShowSec: false, reduceMotion: false, searchShape: 'pill', searchEngine: 'google', textSize: 'standard', highContrast: false, compactLayout: false, showNews: true };
+const defaults = {
+    clockShowSec: false,
+    reduceMotion: false,
+    motionMode: 'standard',
+    searchShape: 'pill',
+    searchEngine: 'google',
+    textSize: 'standard',
+    highContrast: false,
+    compactLayout: false,
+    density: 'comfortable',
+    comfort: 'standard',
+    colorMode: 'system',
+    showNews: true
+};
 
 export function applyAdvancedSettings() {
     const root = document.documentElement;
-    root.style.setProperty('--search-radius', { pill: '999px', rounded: '16px', square: '0px' }[userConfig.searchShape]);
-    root.classList.toggle('reduce-motion', userConfig.reduceMotion);
+    const shapeMap = {
+        pill: 'var(--pasidea-radius-full)',
+        rounded: 'var(--pasidea-radius-md)',
+        square: 'var(--pasidea-radius-sm)'
+    };
+    root.style.setProperty('--search-radius', shapeMap[userConfig.searchShape] || shapeMap.pill);
     root.dataset.textSize = userConfig.textSize;
     root.classList.toggle('high-contrast', userConfig.highContrast);
-    root.classList.toggle('compact-layout', userConfig.compactLayout);
+    root.classList.toggle('compact-layout', userConfig.density === 'compact' || userConfig.compactLayout);
+    applyUISystemPreferences(userConfig);
+
     for (const [key, selector] of [['showNews', '.news-card']]) {
         const card = document.querySelector(selector);
         if (card) card.hidden = !userConfig[key];
     }
-    for (const key of ['textSize', 'highContrast', 'compactLayout', 'showNews', 'syncTiming']) {
+    for (const key of ['textSize', 'highContrast', 'compactLayout', 'showNews', 'syncTiming', 'density']) {
         const control = document.getElementById('advanced-' + key);
         if (control) {
-            if (control.type === 'checkbox') control.checked = userConfig[key];
+            if (control.type === 'checkbox') control.checked = Boolean(userConfig[key]);
             else control.value = userConfig[key];
         }
     }
-    for (const key of ['searchShape', 'reduceMotion', 'searchEngine']) {
+    for (const key of ['searchShape', 'reduceMotion', 'searchEngine', 'colorMode', 'comfort', 'density', 'motionMode']) {
         const control = document.getElementById('advanced-' + key);
         if (!control) continue;
-        if (control.type === 'checkbox') control.checked = userConfig[key];
-        else control.querySelectorAll('input[type="radio"]').forEach(option => {
-            option.checked = option.value === userConfig[key];
-        });
+        if (control.type === 'checkbox') {
+            control.checked = Boolean(userConfig[key]);
+        } else if (control.tagName === 'SELECT') {
+            control.value = userConfig[key];
+        } else {
+            control.querySelectorAll('input[type="radio"]').forEach(option => {
+                option.checked = option.value === userConfig[key];
+            });
+        }
     }
     const seconds = document.getElementById('clock-show-sec-toggle');
     if (seconds) seconds.checked = userConfig.clockShowSec;
@@ -53,15 +78,27 @@ export function applyAdvancedSettings() {
 
 export function setAdvancedSetting(key, value) {
     if (key === 'syncTiming') {
-        if (!['every3','everyVisit','live','manual'].includes(value)) return;
+        if (!['every3', 'everyVisit', 'live', 'manual'].includes(value)) return;
     } else if (key === 'textSize') {
         if (!['standard', 'large', 'larger'].includes(value)) return;
     } else if (key === 'searchShape') {
         if (!['pill', 'rounded', 'square'].includes(value)) return;
     } else if (key === 'searchEngine') {
         if (!Object.hasOwn(engines, value)) return;
+    } else if (key === 'colorMode') {
+        if (!['system', 'light', 'dark'].includes(value)) return;
+    } else if (key === 'density') {
+        if (!['comfortable', 'spacious', 'compact', 'focus'].includes(value)) return;
+        userConfig.compactLayout = value === 'compact';
+    } else if (key === 'comfort') {
+        if (!['standard', 'calm'].includes(value)) return;
+    } else if (key === 'motionMode') {
+        if (!['standard', 'reduced', 'expressive'].includes(value)) return;
+        userConfig.reduceMotion = value === 'reduced';
     } else if (['reduceMotion', 'highContrast', 'compactLayout', 'showNews'].includes(key)) {
         value = Boolean(value);
+        if (key === 'reduceMotion') userConfig.motionMode = value ? 'reduced' : 'standard';
+        if (key === 'compactLayout') userConfig.density = value ? 'compact' : 'comfortable';
     } else return;
     userConfig[key] = value;
     applyAdvancedSettings();
@@ -72,5 +109,10 @@ export function resetAdvancedSettings() {
     Object.assign(userConfig, defaults);
     applyAdvancedSettings();
     updateClock();
-    if (save()) document.getElementById('advanced-reset-status').textContent = '高度な設定をデフォルトに戻しました。';
+    if (save()) {
+        const msg = '表示・検索・快適性設定を初期値に戻しました。';
+        const statusEl = document.getElementById('advanced-reset-status');
+        if (statusEl) statusEl.textContent = msg;
+        showToast(msg);
+    }
 }

@@ -1,33 +1,25 @@
-/* LifeTop - visual style application */
+/* LifeTop - PDS4 visual style application */
 import { bgGradients, colorCombos, bgPresets, userConfig } from "./config.js?v=9.0";
-
+import { applyUISystemPreferences } from "./ui-system.js?v=10-access-plus";
 
 export function applyStyles() {
     const root = document.documentElement;
-    root.dataset.colorMode = 'dark';
-    root.style.colorScheme = root.dataset.colorMode;
-    root.style.setProperty('--p', userConfig.theme);
-    const rgb = hexToRgb(userConfig.theme);
-    if (rgb) {
-        root.style.setProperty('--p-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
-        const strongColor = ensureBrightAccent(adjustColor(rgb, 48));
-        const darker = adjustColor(rgb, -36);
-        root.style.setProperty('--p-strong', rgbToHex(strongColor));
-        root.style.setProperty('--p-deep', rgbToHex(darker));
-        root.style.setProperty('--p-soft', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.18)`);
-        root.style.setProperty('--p-glow', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.32)`);
-        root.style.setProperty('--glass-border', `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, 0.28)`);
-    }
+    applyUISystemPreferences(userConfig);
+
+    root.style.setProperty('--p', 'var(--pasidea-primary)');
+    root.style.setProperty('--p-strong', 'var(--pasidea-primary)');
+    root.style.setProperty('--p-deep', 'var(--pasidea-primary-container)');
+    root.style.setProperty('--p-soft', 'var(--pasidea-primary-container)');
+    root.style.setProperty('--p-glow', 'var(--pasidea-lumina-aura)');
+    root.style.setProperty('--glass-border', 'var(--pasidea-outline-variant)');
     root.style.setProperty('--clock-f', userConfig.fontFamily);
 
-    const paletteColor = bgGradients[userConfig.bgType] || bgGradients['gradient-blue'];
-
-    const background = userConfig.bgImage
-        ? `url("${userConfig.bgImage.replace(/["\\]/g, '\\$&')}") center / cover no-repeat, ${paletteColor}`
-        : paletteColor;
+    const hasBgImage = Boolean(userConfig.bgImage);
+    const background = hasBgImage
+        ? `url("${userConfig.bgImage.replace(/["\\]/g, '\\$&')}") center / cover no-repeat, var(--pasidea-surface)`
+        : 'var(--pasidea-surface)';
     root.style.setProperty('--bg-gradient', background);
     root.style.setProperty('--bg-size', 'cover');
-    const hasBgImage = Boolean(userConfig.bgImage);
     document.getElementById('bg-overlay')?.classList.toggle('has-background-image', hasBgImage);
     document.body?.classList?.toggle('has-background-image', hasBgImage);
 }
@@ -41,50 +33,35 @@ export function hexToRgb(hex) {
     } : null;
 }
 
-function adjustColor(rgb, amount) {
-    return {
-        r: Math.min(255, Math.max(0, rgb.r + amount)),
-        g: Math.min(255, Math.max(0, rgb.g + amount)),
-        b: Math.min(255, Math.max(0, rgb.b + amount))
-    };
-}
-
-function ensureBrightAccent(rgb) {
-    const luminance = 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b;
-    if (luminance >= 145) return rgb;
-    const boost = Math.ceil((145 - luminance) * 0.85);
-    return adjustColor(rgb, boost);
-}
-
-function rgbToHex({ r, g, b }) {
-    return '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
-}
-
 export function renderBgSelector() {
     const container = document.getElementById('bg-selector-grid');
     if (!container) return;
-    
-    const html = Object.keys(bgGradients).map(key => {
-        const activeClass = (!userConfig.bgImage && userConfig.bgType === key) ? 'active' : '';
-        return `<div class="bg-option ${activeClass}" style="background: ${bgGradients[key]}" onclick="setBg('${key}', this)"></div>`;
-    }).join('');
 
-    container.innerHTML = html;
+    container.innerHTML = Object.keys(bgGradients).map(key => {
+        const activeClass = (!userConfig.bgImage && userConfig.bgType === key) ? 'active' : '';
+        return `<button type="button" class="bg-option ${activeClass}" aria-pressed="${Boolean(activeClass)}" onclick="setBg('${key}', this)"></button>`;
+    }).join('');
 }
 
 export function renderColorCombos() {
     const container = document.getElementById('color-combos');
     if (!container) return;
 
+    const currentCombo = userConfig.colorCombo || 'blue-breeze';
+    container.className = 'pasidea-choice-group color-combo-grid';
     container.innerHTML = colorCombos.map((combo, index) => {
-        const activeClass = !userConfig.bgImage && userConfig.bgType === combo.bgType && userConfig.theme.toLowerCase() === combo.theme.toLowerCase()
-            ? 'active'
-            : '';
-        const background = bgGradients[combo.bgType];
-        return `<button type="button" class="color-combo ${activeClass}" aria-pressed="${Boolean(activeClass)}" onclick="setColorCombo(${index}, this)">
-            <span class="color-combo-swatch" style="background:${background};"><span style="background:${combo.theme};"></span></span>
-            <span class="color-combo-name">${combo.name}</span>
-        </button>`;
+        const isActive = currentCombo === combo.id;
+        return `<label class="pasidea-choice-card pds4-combo-card ${isActive ? 'active' : ''}" data-combo-id="${combo.id}">
+            <input type="radio" name="pds4-color-combo" value="${combo.id}" ${isActive ? 'checked' : ''} onchange="setColorCombo(${index}, this)">
+            <span class="pds4-combo-swatch" data-combo-preview="${combo.id}" aria-hidden="true">
+                <span class="pds4-combo-swatch-dot"></span>
+            </span>
+            <span class="pasidea-choice-content">
+                <strong>${combo.name}${combo.id === 'blue-breeze' ? '（既定）' : ''}</strong>
+                <span class="pasidea-caption">${combo.desc}</span>
+            </span>
+            <span class="pds4-choice-indicator" aria-hidden="true">${isActive ? '<span class="material-symbols-outlined">check</span>' : ''}</span>
+        </label>`;
     }).join('');
 }
 
@@ -95,10 +72,9 @@ export function renderBgPresets() {
     container.innerHTML = bgPresets.map((preset, index) => {
         const isActive = userConfig.bgImage === preset.url;
         const activeClass = isActive ? 'active' : '';
-        const fallbackBg = bgGradients[preset.bgType] || '#182238';
         return `<button type="button" class="bg-preset-card ${activeClass}" aria-pressed="${isActive}" onclick="setPresetWallpaper(${index}, this)">
-            <span class="bg-preset-thumb" style="background-color:${fallbackBg}; background-image:url('${preset.thumb}');">
-                <span class="bg-preset-accent" style="background:${preset.theme};" aria-hidden="true"></span>
+            <span class="bg-preset-thumb" style="background-image:url('${preset.thumb}');">
+                <span class="bg-preset-accent" data-combo-preview="${preset.combo || 'blue-breeze'}" aria-hidden="true"></span>
                 <span class="bg-preset-check material-symbols-outlined" aria-hidden="true">check</span>
             </span>
             <span class="bg-preset-name">${preset.name}</span>

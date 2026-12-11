@@ -1,8 +1,17 @@
 import {escapeHTML as esc,apps} from './mini-model.js?v=1';
-export const iconAliases={account_tree:'dashboard_customize',apps:'grid_view',arrow_downward:'keyboard_arrow_down',arrow_upward:'keyboard_arrow_up',calendar_month:'schedule',description:'edit_note',forum:'newspaper',insert_drive_file:'edit_note',more_horiz:'keyboard_arrow_down',restore:'replay',slideshow:'smart_display',table_chart:'grid_on'};
+export const iconAliases={account_tree:'dashboard_customize',apps:'grid_view',arrow_downward:'keyboard_arrow_down',arrow_upward:'keyboard_arrow_up',calendar_month:'grid_on',description:'edit_note',forum:'newspaper',insert_drive_file:'edit_note',more_horiz:'keyboard_arrow_down',restore:'replay',slideshow:'smart_display',table_chart:'grid_on'};
 export const icon=name=>`<span class="material-symbols-outlined cc-icon-svg" aria-hidden="true">${iconAliases[name]||name}</span>`;
 
-export function uiButton(label,action,id='',style='quiet',glyph='') {return `<button type="button" class="cc-control cc-${style}" data-cc="${action}" data-id="${esc(id)}" ${style==='icon'?`aria-label="${esc(label)}" title="${esc(label)}"`: ''}>${glyph?icon(glyph):''}<span>${esc(label)}</span></button>`;}
+export function uiButton(label,action,id='',style='quiet',glyph='') {
+ if(style==='file-link'||style==='result'){
+  return `<button type="button" class="cc-control cc-${style}" data-cc="${action}" data-id="${esc(id)}">${glyph?icon(glyph):''}<span>${esc(label)}</span></button>`;
+ }
+ if(style==='icon'){
+  return `<button type="button" class="cc-control cc-icon pasidea-icon-button" data-cc="${action}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}"><span class="pasidea-button-face">${glyph?icon(glyph):''}<span class="cc-sr-only">${esc(label)}</span></span></button>`;
+ }
+ const pdsClass=style==='primary'?'pasidea-button pasidea-button-primary':style==='secondary-button'?'pasidea-button pasidea-button-secondary':style==='danger'?'pasidea-button pasidea-button-danger':'pasidea-button pasidea-button-text';
+ return `<button type="button" class="cc-control cc-${style} ${pdsClass}" data-cc="${action}" data-id="${esc(id)}"><span class="pasidea-button-face">${glyph?icon(glyph):''}<span>${esc(label)}</span></span></button>`;
+}
 const menu=(label,items)=>`<details class="cc-row-menu"><summary aria-label="${esc(label)}の操作">${icon('keyboard_arrow_down')}</summary><div class="cc-menu-content">${items}</div></details>`;
 const projectName=(state,id)=>state.projects.find(p=>p.id===id)?.name||'未分類';
 const typeName=f=>apps.find(a=>a.id===f.app)?.name||'Studio';
@@ -13,7 +22,7 @@ export function folderTree(state,projectId,parent='',depth=0,selected=''){
  if(depth>30)return '';
  return state.folders.filter(f=>!f.deletedAt&&f.projectId===projectId&&(f.parentId||'')===parent).map(f=>`<div class="cc-folder-tree-item" style="--folder-depth:${depth}"><button class="cc-tree-link ${selected===f.id?'is-current':''}" data-cc="folder-open" data-id="${esc(f.id)}" title="${esc(f.name)}">${icon('folder')}<span title="${esc(f.name)}">${esc(f.name)}</span></button></div>${folderTree(state,projectId,f.id,depth+1,selected)}`).join('');
 }
-export function renderProjectNavigation(state,project,folder){return `<div class="cc-sidebar-label"><span>プロジェクト</span><button type="button" class="cc-control cc-icon" data-cc="project" data-id="" aria-label="プロジェクト作成">${icon('add')}</button></div><button class="cc-tree-link ${!project?'is-current':''}" data-cc="all-files">${icon('folder_open')}<span>すべてのファイル</span></button>${state.projects.filter(p=>!p.deletedAt).map(p=>`<button class="cc-tree-link ${p.id===project&&!folder?'is-current':''}" data-cc="open-project" data-id="${esc(p.id)}" title="${esc(p.name)}">${icon('folder')}<span>${esc(p.name)}</span></button>${p.id===project?folderTree(state,p.id,'',0,folder):''}`).join('')}`;}
+export function renderProjectNavigation(state,project,folder){return `<div class="cc-sidebar-label"><span>プロジェクト</span><button type="button" class="cc-control cc-icon pasidea-icon-button" data-cc="project" data-id="" aria-label="プロジェクト作成"><span class="pasidea-button-face">${icon('add')}</span></button></div><button class="cc-tree-link ${!project?'is-current':''}" data-cc="all-files">${icon('folder_open')}<span>すべてのファイル</span></button>${state.projects.filter(p=>!p.deletedAt).map(p=>`<button class="cc-tree-link ${p.id===project&&!folder?'is-current':''}" data-cc="open-project" data-id="${esc(p.id)}" title="${esc(p.name)}">${icon('folder')}<span>${esc(p.name)}</span></button>${p.id===project?folderTree(state,p.id,'',0,folder):''}`).join('')}`;}
 function breadcrumb(state,project,folder){const parts=[];let id=folder;for(let i=0;id&&i<30;i++){const f=state.folders.find(x=>x.id===id);if(!f)break;parts.unshift(`<button data-cc="folder-open" data-id="${esc(f.id)}" title="${esc(f.name)}">${esc(f.name)}</button>`);id=f.parentId;}return `<nav class="cc-breadcrumb" aria-label="フォルダの場所"><button data-cc="all-files">すべてのファイル</button>${project?'<span>/</span>'+uiButton(projectName(state,project),'folder-root') :''}${parts.map(p=>'<span>/</span>'+p).join('')}</nav>`;}
 export function renderWorkspace({state,project,folder,scope='files',query='',sort='updated'}) {
  const p=state.projects.find(p=>p.id===project&&!p.deletedAt),trash=scope==='trash',live=f=>!f.deletedAt&&!state.projects.find(p=>p.id===f.projectId)?.deletedAt;
