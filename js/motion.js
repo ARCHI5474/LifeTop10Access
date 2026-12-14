@@ -6,17 +6,32 @@ export function initMotion() {
         preference.matches ||
         document.documentElement.dataset?.motion === 'reduced' ||
         document.documentElement.classList.contains('reduce-motion');
+    const isCalm = () => document.documentElement.dataset?.comfort === 'calm';
+    const WIDE_SURFACE = 'a.news-item, a.trend-item, .weather-summary-card, .home-summary-card, .gamebox-card, .pasidea-choice-card, .pasidea-settings-row, .choice-option, .pasidea-disclosure > summary';
+    const INTERACTIVE = 'button, a.bookmark-item, a.news-item, a.trend-item, .weather-summary-card, .home-summary-card, .bg-preset-card, .background-upload-btn, .choice-option, .pasidea-choice-card, .pasidea-settings-row, .switch, .pasidea-disclosure > summary';
     const presses = new Map();
     const running = new Map();
     const targetFor = target => {
         if (!(target instanceof Element)) return null;
-        if (target.closest('.puzzle-board, .othello-board, .extra-board, #orbit-board, [contenteditable], .ui-scope')) return null;
-        const control = target.closest('button, a.bookmark-item, .background-upload-btn, .choice-option, .pasidea-choice-card, .switch');
+        if (target.closest('.puzzle-board, .othello-board, .extra-board, #orbit-board, [contenteditable]')) return null;
+        if (target.matches?.('input, select, textarea')) return null;
+        const control = target.closest(INTERACTIVE);
         if (!control || control.matches(':disabled, [aria-disabled="true"]') || control.querySelector('input:disabled')) return null;
         if (control.matches('.pasidea-button, .pasidea-icon-button')) {
             return control.querySelector('.pasidea-button-face') || control;
         }
         return control.matches('.choice-option') ? control.querySelector('.choice-content') : control.matches('.switch') ? control.querySelector('.slider') : control;
+    };
+    const profileFor = element => {
+        const calm = isCalm();
+        const wide = Boolean(element.matches?.(WIDE_SURFACE) || element.closest?.('.choice-option'));
+        if (calm) {
+            return { press: '.985', peak: '1.005', duration: 190 };
+        }
+        if (wide) {
+            return { press: '.982', peak: '1.01', duration: 240 };
+        }
+        return { press: '.96', peak: '1.022', duration: 240 };
     };
     const animate = (element, frames, options) => {
         const currentScale = getComputedStyle(element).scale;
@@ -31,19 +46,21 @@ export function initMotion() {
         }).catch(() => {});
     };
     const release = (element, bounce) => {
+        const { press, peak, duration } = profileFor(element);
         animate(element, bounce ? [
-            { scale: '.965', offset: 0 },
-            { scale: '1.015', offset: .52 },
+            { scale: press, offset: 0 },
+            { scale: peak, offset: .54 },
             { scale: '1', offset: 1 }
         ] : [{ scale: getComputedStyle(element).scale }, { scale: '1' }],
-        { duration: bounce ? 220 : 140, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.1)' });
+        { duration: bounce ? duration : 150, easing: 'cubic-bezier(0.2, 0.9, 0.3, 1.1)' });
     };
     document.addEventListener('pointerdown', event => {
         if (!event.isPrimary || event.button !== 0 || reduced()) return;
         const element = targetFor(event.target);
         if (!element) return;
+        const { press } = profileFor(element);
         presses.set(event.pointerId, { element, x: event.clientX, y: event.clientY });
-        animate(element, [{ scale: '1' }, { scale: '.965' }], { duration: 80, fill: 'forwards', easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+        animate(element, [{ scale: '1' }, { scale: press }], { duration: 85, fill: 'forwards', easing: 'cubic-bezier(0.2, 0, 0, 1)' });
     }, { passive: true });
     document.addEventListener('pointermove', event => {
         const press = presses.get(event.pointerId);
@@ -72,7 +89,7 @@ export function initMotion() {
         presses.clear();
     };
     preference.addEventListener('change', reset);
-    new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(reset).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-motion'] });
     window.addEventListener('blur', () => {
         presses.forEach(({ element }) => release(element, false));
         presses.clear();

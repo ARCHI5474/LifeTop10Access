@@ -14,13 +14,13 @@ export function validateCanvas(data) {
     if(data.sync&&(!['off','selected','all'].includes(data.sync.mode)||!Array.isArray(data.sync.groups)||data.sync.groups.some(k=>!['workspace','calendar','flow','dashboard'].includes(k))))throw Error('同期設定が不正です。');
     const ids=new Set();
     for(const item of [...data.projects,...data.folders,...data.files,...data.events,...data.flows]) {
-        if(!item || typeof item.id!=='string' || !item.id || ids.has(item.id)) throw Error('保存データのIDが不正です。');
+        if(!item || typeof item!=='object' || Array.isArray(item) || typeof item.id!=='string' || !item.id || ids.has(item.id)) throw Error('保存データのIDが不正です。');
         ids.add(item.id);
     }
     for(const item of [...data.projects,...data.folders,...data.files,...data.flows])if(typeof item.name!=='string'||!item.name.trim()||item.name.length>2000)throw Error('名前を確認してください。');
     for(const p of data.projects)if(!Number.isFinite(p.progress)||p.progress<0||p.progress>100||typeof p.description!=='string')throw Error('プロジェクトが不正です。');
     for(const f of data.folders)if(!data.projects.some(p=>p.id===f.projectId)||!folderTargetValid(data.folders,f.id,f.parentId,f.projectId,true))throw Error('フォルダ階層が不正です。');
-    for(const f of data.files)if(f.format!=='lifetop-mini'||f.version!==1||!['document','sheet','slides','image','pdf','video','audio','diagram','data','compare','text','units','draw','submit'].includes(f.app)||!f.state||typeof f.state!=='object'||Array.isArray(f.state))throw Error('Studioファイルの形式が不正です。');
+    for(const f of data.files)if(!f||typeof f!=='object'||Array.isArray(f)||(f.format!=null&&typeof f.format!=='string')||(f.version!=null&&(typeof f.version==='number'?(!Number.isFinite(f.version)||f.version<0):typeof f.version!=='string'))||(f.app!=null&&typeof f.app!=='string')||(f.kind!=null&&typeof f.kind!=='string')||typeof f.state==='function')throw Error('Studioファイルの形式が不正です。');
     for(const e of data.events)if(typeof e.title!=='string'||!e.title.trim()||!Number.isFinite(Date.parse(e.start))||!Number.isFinite(Date.parse(e.end))||Date.parse(e.end)<Date.parse(e.start)||!['none','daily','weekly','monthly'].includes(e.repeat))throw Error('予定の形式が不正です。');
     for(const f of data.flows)validateFlow(f.blocks);
     for(const run of data.runs)if(!run||typeof run.id!=='string'||typeof run.name!=='string'||typeof run.result!=='string'||!Number.isFinite(run.at))throw Error('実行履歴が不正です。');
@@ -56,7 +56,20 @@ export function canvasDB(){
     if(!connection)connection=new Promise((resolve,reject)=>{const r=indexedDB.open('lifetop-connected-canvas',1);r.onupgradeneeded=()=>{r.result.createObjectStore('state');r.result.createObjectStore('backups');};r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();connection=null;};resolve(r.result);};r.onerror=()=>{connection=null;reject(r.error);};r.onblocked=()=>{connection=null;reject(Error('ほかのタブを閉じて保存を再試行してください。'));};});
     return connection;
 }
-export async function readCanvas(){const db=await canvasDB();return new Promise((resolve,reject)=>{const tx=db.transaction('state');const r=tx.objectStore('state').get('canvas');tx.oncomplete=()=>{try{resolve(r.result?validateCanvas(r.result):emptyCanvas());}catch(e){reject(e);}};tx.onerror=()=>reject(tx.error);});}
+export function normalizeStoredCanvas(raw){
+    if(!raw||typeof raw!=='object'||!Array.isArray(raw.files))return raw;
+    return {...raw,files:raw.files.map(f=>{
+        if(!f||typeof f!=='object'||Array.isArray(f))return f;
+        const next={...f};
+        if(next.format!=null&&typeof next.format!=='string')next.format=String(next.format);
+        if(next.version!=null&&(typeof next.version==='number'?(!Number.isFinite(next.version)||next.version<0):typeof next.version!=='string'))next.version=1;
+        if(next.app!=null&&typeof next.app!=='string')next.app=String(next.app);
+        if(next.kind!=null&&typeof next.kind!=='string')next.kind=String(next.kind);
+        if(typeof next.state==='function')delete next.state;
+        return next;
+    })};
+}
+export async function readCanvas(){const db=await canvasDB();return new Promise((resolve,reject)=>{const tx=db.transaction('state');const r=tx.objectStore('state').get('canvas');tx.oncomplete=()=>{try{resolve(r.result?validateCanvas(normalizeStoredCanvas(r.result)):emptyCanvas());}catch(e){reject(e);}};tx.onerror=()=>reject(tx.error);});}
 export async function commitCanvas(next, expected){validateCanvas(next);const db=await canvasDB();return new Promise((resolve,reject)=>{const tx=db.transaction(['state','backups'],'readwrite'),store=tx.objectStore('state');let conflict=false;const r=store.get('canvas');r.onsuccess=()=>{const old=r.result;if((old?.revision||0)!==expected){conflict=true;tx.abort();return;}if(old)tx.objectStore('backups').put(old,'previous');store.put({...next,revision:expected+1},'canvas');};tx.oncomplete=()=>resolve({...next,revision:expected+1});tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(conflict?Error('別のタブで更新されました。再読込してから操作してください。変更は上書きしていません。'):tx.error||Error('保存できませんでした。'));});}
 export async function backupLegacy(raw){const db=await canvasDB();return new Promise((resolve,reject)=>{const tx=db.transaction('backups','readwrite'),s=tx.objectStore('backups'),r=s.get('legacy-v9');r.onsuccess=()=>{if(r.result===undefined)s.put({raw,createdAt:Date.now()},'legacy-v9');};tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
 export async function previousCanvas(){const db=await canvasDB();return new Promise((resolve,reject)=>{const tx=db.transaction('backups'),r=tx.objectStore('backups').get('previous');tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);});}

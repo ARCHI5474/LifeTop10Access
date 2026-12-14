@@ -190,70 +190,70 @@ document.addEventListener('keydown', event => {
 
 window.addEventListener('DOMContentLoaded', () => {
     const finishLoading = initLoading();
-    if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.getRegistrations()
-            .then(registrations => registrations.forEach(registration => registration.unregister()))
-            .catch(() => {});
-    }
+    try {
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations()
+                .then(registrations => registrations.forEach(registration => registration.unregister()))
+                .catch(() => {});
+        }
 
-    initIcons();
-    initResponsiveUI();
-    initMotion();
-    loadData();
-    initUISystem();
-    void initCanvas();
+        initIcons();
+        initResponsiveUI();
+        initMotion();
+        loadData();
+        initUISystem();
+        void initCanvas();
 
-    applyStyles();
-    renderBookmarks();
-    renderTodoList();
-    initUtilityTabs();
-    initMemoEditor();
-    initClockTools();
-    initGames();
-    renderBgSelector();
-    initPickers();
-    initSyncExplanation();
-    initStabilityCheck();
-    initDataManagement();
-    initProfile();
-    initSearchSuggestions();
-    applyAdvancedSettings();
-    initExtraGames();
-    initCasualGames();
-    initGameBox();
-    void initCloudSync(data => {
-        mergeUserConfig(data);
-        clearTodoUndo();
-        clearBookmarkUndo();
         applyStyles();
-        applyAdvancedSettings();
         renderBookmarks();
         renderTodoList();
-        syncMemoFromConfig();
+        initUtilityTabs();
+        initMemoEditor();
+        initClockTools();
+        initGames();
         renderBgSelector();
-        renderColorCombos();
-        renderBgPresets();
-        renderProfile();
-        document.getElementById('username-input').value = userConfig.username;
-        document.getElementById('clock-12h-toggle').checked = userConfig.clock12h;
-        document.querySelectorAll('#font-styles .font-btn').forEach((button, index) => button.classList.toggle('active', fontStyles[index].family === userConfig.fontFamily));
-        document.getElementById('background-image-url').value = userConfig.bgImage.startsWith('https://') ? userConfig.bgImage : '';
+        initPickers();
+        initSyncExplanation();
+        initStabilityCheck();
+        initDataManagement();
+        initProfile();
+        initSearchSuggestions();
+        applyAdvancedSettings();
+        initExtraGames();
+        initCasualGames();
+        initGameBox();
+        void initCloudSync(data => {
+            mergeUserConfig(data);
+            clearTodoUndo();
+            clearBookmarkUndo();
+            applyStyles();
+            applyAdvancedSettings();
+            renderBookmarks();
+            renderTodoList();
+            syncMemoFromConfig();
+            renderBgSelector();
+            renderColorCombos();
+            renderBgPresets();
+            renderProfile();
+            document.getElementById('username-input').value = userConfig.username;
+            document.getElementById('clock-12h-toggle').checked = userConfig.clock12h;
+            document.querySelectorAll('#font-styles .font-btn').forEach((button, index) => button.classList.toggle('active', fontStyles[index].family === userConfig.fontFamily));
+            document.getElementById('background-image-url').value = userConfig.bgImage.startsWith('https://') ? userConfig.bgImage : '';
+            updateClock();
+            updateGreeting();
+        });
+
+        const bookmarkForm = document.getElementById('bookmark-dialog-form');
+        bookmarkForm?.addEventListener('submit', (event) => {
+            event.preventDefault();
+            addBookmark();
+        });
+
         updateClock();
         updateGreeting();
-    });
-
-    const bookmarkForm = document.getElementById('bookmark-dialog-form');
-    bookmarkForm?.addEventListener('submit', (event) => {
-        event.preventDefault();
-        addBookmark();
-    });
-
-    updateClock();
-    updateGreeting();
-
-    finishLoading();
-
-
+    } finally {
+        finishLoading();
+    }
 
     setInterval(updateClock, 1000);
     setInterval(updateGreeting, 1800000);
@@ -261,7 +261,6 @@ window.addEventListener('DOMContentLoaded', () => {
     fetchWeather();
     setInterval(fetchWeather, 3600000);
     initNews();
-
 });
 
 initModalScroll();

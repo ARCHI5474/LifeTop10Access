@@ -7,13 +7,21 @@ export function initModalScroll() {
         locked = open;
         if (open) {
             y = window.scrollY;
+            const loading = !!document.getElementById('loading-screen');
             previous = ['position','top','width','overflow'].map(key => document.body.style[key]);
+            if (!loading && previous[3] === 'hidden') previous[3] = '';
             Object.assign(document.body.style, {position:'fixed',top:`-${y}px`,width:'100%',overflow:'hidden'});
         } else {
-            ['position','top','width','overflow'].forEach((key,i) => document.body.style[key] = previous[i]);
+            const loading = !!document.getElementById('loading-screen');
+            ['position','top','width','overflow'].forEach((key,i) => {
+                document.body.style[key] = (key === 'overflow' && !loading && previous[i] === 'hidden') ? '' : previous[i];
+            });
+            document.body.classList?.remove('ui-modal-open');
             window.scrollTo({top:y,behavior:'instant'});
         }
     };
-    new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open']});
+    const observer = new MutationObserver(sync);
+    observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','open']});
     sync();
+    return { sync, disconnect: () => observer.disconnect() };
 }

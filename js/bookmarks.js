@@ -222,9 +222,14 @@ export function renderBookmarks() {
     if (tabsContainer && !tabsContainer.dataset?.wheelBound) {
         if (tabsContainer.dataset) tabsContainer.dataset.wheelBound = 'true';
         tabsContainer.addEventListener?.('wheel', (event) => {
-            if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
-                event.preventDefault();
-                tabsContainer.scrollLeft += event.deltaY;
+            const maxScroll = (tabsContainer.scrollWidth || 0) - (tabsContainer.clientWidth || 0);
+            if (maxScroll > 2 && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+                const canScrollRight = event.deltaY > 0 && tabsContainer.scrollLeft < maxScroll - 1;
+                const canScrollLeft = event.deltaY < 0 && tabsContainer.scrollLeft > 1;
+                if (canScrollRight || canScrollLeft) {
+                    event.preventDefault();
+                    tabsContainer.scrollLeft += event.deltaY;
+                }
             }
         }, { passive: false });
         tabsContainer.addEventListener?.('scroll', () => syncTabScrollButtons(tabsContainer), { passive: true });
@@ -645,7 +650,6 @@ export function openBookmarkDialog(mode = 'link') {
     dialog.inert = false;
     overlay.classList.add('active');
     dialog.classList.add('active');
-    if (document.body?.style) document.body.style.overflow = 'hidden';
     setTimeout(() => {
         if (dialog.classList.contains('active')) document.getElementById('bookmark-title-input')?.focus({ preventScroll: true });
     }, 50);
@@ -662,7 +666,6 @@ export function closeBookmarkDialog() {
     overlay.classList.remove('active');
     dialog.classList.remove('active');
     dialog.inert = true;
-    if (document.body?.style) document.body.style.overflow = '';
     const form = document.getElementById('bookmark-dialog-form');
     form?.reset();
     syncDialogModeUI('link');

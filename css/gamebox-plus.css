@@ -134,6 +134,7 @@ body #game-modal.gamebox-plus .gamebox-shell {
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transition: transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
 .gamebox-card-copy {
@@ -214,6 +215,12 @@ body #game-modal.gamebox-plus .gamebox-shell {
     background: var(--pasidea-card-item-hover);
     transform: translateY(-2px);
     box-shadow: var(--pasidea-elevation-soft);
+  }
+  .gamebox-card:hover .gamebox-card-icon {
+    transform: scale(1.06);
+  }
+  :root[data-comfort="calm"] .gamebox-card:hover .gamebox-card-icon {
+    transform: none;
   }
   .gamebox-feature:hover {
     background: var(--pasidea-primary-container);
@@ -622,6 +629,10 @@ body #game-modal.gamebox-plus #shogi-board.shogi-ban {
   color: var(--pasidea-board-koma-promoted);
 }
 
+body #game-modal.gamebox-plus .extra-board button[data-owner="-1"] {
+  transform: none !important;
+}
+
 .shogi-cell[data-owner="-1"] .shogi-koma {
   transform: rotate(180deg);
 }
@@ -742,9 +753,10 @@ body #game-modal.gamebox-plus [data-game-pane="hitblow"].active {
   transform: translateY(-2px);
 }
 
-.hit-form {
-  display: grid;
-  gap: var(--pasidea-space-12);
+body #game-modal.gamebox-plus #hit-form.hit-form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--pasidea-space-12) !important;
   inline-size: 100%;
 }
 

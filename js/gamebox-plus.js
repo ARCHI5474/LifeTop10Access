@@ -110,7 +110,6 @@ export function initGameBox() {
     let currentCategory = '';
     let prevCatIdx = 0;
     let lastCard;
-    let previousOverflow;
 
     const catButtons = filterTabs ? [...filterTabs.querySelectorAll('[data-game-cat]')] : [];
 
@@ -212,8 +211,6 @@ export function initGameBox() {
 
     launch.addEventListener('click', () => {
         if (dialog.open) return;
-        previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
         renderCatalog();
         dialog.classList.add('active');
         dialog.showModal();
@@ -224,7 +221,6 @@ export function initGameBox() {
     dialog.addEventListener('close', () => {
         showCatalog({ restoreFocus: false, animate: false });
         dialog.classList.remove('active');
-        document.body.style.overflow = previousOverflow;
         launch.focus({ preventScroll: true });
     });
 

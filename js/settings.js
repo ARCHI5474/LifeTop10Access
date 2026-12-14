@@ -15,7 +15,6 @@ export function toggleHelp() {
     const isOpen = modal.classList.toggle('active');
     modal.inert = !isOpen;
     overlay?.classList.toggle('active', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
     if (isOpen) {
         helpTrigger = document.activeElement;
         modal.querySelector('button')?.focus();
@@ -216,15 +215,10 @@ export function setColorCombo(index) {
     userConfig.colorCombo = combo.id;
     userConfig.bgType = combo.bgType;
     userConfig.theme = combo.theme;
-    userConfig.bgImage = '';
     applyStyles();
     save();
     renderColorCombos();
     renderBgPresets();
-    const urlInput = document.getElementById('background-image-url');
-    const uploadInput = document.getElementById('background-image-upload');
-    if (urlInput) urlInput.value = '';
-    if (uploadInput) uploadInput.value = '';
     showToast(`カラーコンビ「${combo.name}」を適用しました`);
 }
 
@@ -390,7 +384,6 @@ export function toggleSettings() {
     panel.inert = !isOpen;
     document.querySelector('[aria-label="Quickパネル"]')?.setAttribute('aria-expanded', String(isOpen));
     overlay?.classList.toggle('active', isOpen);
-    document.body.style.overflow = isOpen ? 'hidden' : '';
     if (isOpen) {
         settingsTrigger = document.activeElement;
         panel.querySelector('button')?.focus({ preventScroll: true });
