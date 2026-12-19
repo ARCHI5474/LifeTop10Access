@@ -1,5 +1,5 @@
 /* ==========================================================================
-   LifeTop10 Access — Pasidea DesignSystem 4.0 (PDS4) Integration Layer
+   LifeTop10 LTS Access — Pasidea DesignSystem 4.0 (PDS4) Integration Layer
    All colors strictly reference --pasidea-* tokens (PDS4-COL-001).
    All interactive controls enforce >= 48x48px & >= 8px gap (PDS4-DIM-001).
    ========================================================================== */
@@ -333,10 +333,6 @@ body.ui-system .pasidea-button > .pasidea-button-face {
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system .pasidea-icon-button > .pasidea-button-face {
@@ -354,9 +350,6 @@ body.ui-system .pasidea-icon-button > .pasidea-button-face {
   background: transparent;
   color: inherit;
   box-shadow: none;
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 /* Active toggle state for icon buttons & preset buttons (PDS4-COL-002: color + border) */
@@ -380,12 +373,6 @@ body.ui-system .pasidea-button:is(.active, [aria-pressed="true"]):not(.pasidea-b
     background: var(--pasidea-surface-container-high);
     color: var(--pasidea-on-surface);
   }
-}
-
-body.ui-system .pasidea-button:not(:disabled):not([aria-disabled="true"]):active > .pasidea-button-face,
-body.ui-system .pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):active > .pasidea-button-face {
-  transform: scale(var(--pasidea-scale-b2-press)) !important;
-  transition-duration: var(--pasidea-duration-press) !important;
 }
 
 body.ui-system :is(.pasidea-button, .pasidea-icon-button):is(:disabled, [aria-disabled="true"]) {
@@ -485,13 +472,13 @@ body.ui-system :is(.card-header h2, .card-header h3) > .material-symbols-outline
   font-size: var(--pasidea-icon-size);
 }
 
-/* 6. Weather & Calendar Summary Strip */
+/* 6. Calendar Summary Strip */
 body.ui-system .weather-summary-row {
   width: 100%;
   max-width: none;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
   gap: var(--pasidea-space-16);
   align-items: stretch;
 }
@@ -509,10 +496,6 @@ body.ui-system .home-summary-card {
   gap: var(--pasidea-space-16);
   text-align: start;
   cursor: pointer;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
 @media (hover: hover) {
@@ -520,10 +503,8 @@ body.ui-system .home-summary-card {
   body.ui-system .home-summary-card:hover {
     background: var(--pasidea-card-glass-hover) !important;
     border-color: var(--pasidea-primary) !important;
-    transform: translateY(-2px);
   }
   body.ui-system .home-summary-card:hover .home-summary-chevron {
-    transform: translateX(3px);
     color: var(--pasidea-primary);
   }
 }
@@ -568,9 +549,6 @@ body.ui-system .weather-summary-values strong {
 body.ui-system .home-summary-chevron {
   flex: none;
   color: var(--pasidea-on-surface-variant);
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 /* 7. Hero Section (Floating Clock — No Background Box) */
@@ -790,7 +768,6 @@ body.ui-system input[type="file"]::file-selector-button {
   font-size: var(--pasidea-text-label);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system input[type="checkbox"]:not(.pasidea-switch) {
@@ -810,9 +787,6 @@ body.ui-system input[type="checkbox"]:not(.pasidea-switch) {
   display: inline-grid;
   place-items: center;
   cursor: pointer;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system input[type="checkbox"]:not(.pasidea-switch)::after {
@@ -823,7 +797,6 @@ body.ui-system input[type="checkbox"]:not(.pasidea-switch)::after {
   border-width: 0 2px 2px 0;
   transform: rotate(45deg) scale(0);
   margin-block-end: 2px;
-  transition: transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft);
 }
 
 body.ui-system input[type="checkbox"]:not(.pasidea-switch):checked {
@@ -904,77 +877,7 @@ body.ui-system [aria-invalid="true"] {
   border-color: var(--pasidea-error) !important;
 }
 
-/* Segmented Controls, Tablists & Smooth Sliding Indicator */
-@keyframes pds4-panel-slide {
-  0% {
-    opacity: 0;
-    transform: translate3d(calc(var(--pds4-slide-dir, 1) * 12px), 0, 0) scale(0.992);
-  }
-  68% {
-    opacity: 1;
-    transform: translate3d(calc(var(--pds4-slide-dir, 1) * -2px), 0, 0) scale(1.002);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes pds4-panel-slide-calm {
-  from {
-    opacity: 0;
-    transform: translate3d(calc(var(--pds4-slide-dir, 1) * 8px), 0, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-body.ui-system .pds4-slide-enter {
-  animation: pds4-panel-slide var(--pasidea-duration-morph) var(--pasidea-ease-settle) both !important;
-}
-
-:root[data-comfort="calm"] body.ui-system .pds4-slide-enter {
-  animation-name: pds4-panel-slide-calm !important;
-  animation-duration: var(--pasidea-duration-standard) !important;
-}
-
-body.ui-system .sliding-selection {
-  position: relative;
-  isolation: isolate;
-}
-
-body.ui-system .sliding-selection::before {
-  content: "";
-  display: block !important;
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--selection-width, 0px);
-  block-size: var(--selection-height, 0px);
-  transform: translate3d(var(--selection-x, 0px), var(--selection-y, 0px), 0);
-  border-radius: var(--pasidea-radius-full);
-  background: var(--pasidea-primary);
-  box-shadow: var(--pasidea-elevation-soft);
-  pointer-events: none;
-  opacity: 0;
-  z-index: 0;
-}
-
-body.ui-system .sliding-selection.selection-ready::before {
-  opacity: 1;
-  transition:
-    transform var(--pasidea-duration-morph) var(--pasidea-ease-bounce-soft),
-    inline-size var(--pasidea-duration-expand) var(--pasidea-ease-slide),
-    block-size var(--pasidea-duration-expand) var(--pasidea-ease-slide),
-    opacity var(--pasidea-duration-hover) var(--pasidea-ease-standard);
-}
-
-:root[data-comfort="calm"] body.ui-system .sliding-selection.selection-ready::before {
-  transition-timing-function: var(--pasidea-ease-slide), var(--pasidea-ease-slide), var(--pasidea-ease-slide), var(--pasidea-ease-standard);
-}
-
+/* Segmented Controls & Tablists (Static Selection — Animations Removed) */
 body.ui-system :is(.pasidea-segmented-track, .utility-tabs, .news-tabs, .clock-tool-switch, .bm-dialog-mode-tabs, .settings-category-tabs, .game-segmented, .gamebox-filter-tabs) {
   display: flex;
   flex-wrap: nowrap;
@@ -1013,10 +916,6 @@ body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .ga
   white-space: nowrap;
   box-shadow: none !important;
   cursor: pointer;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    color var(--pasidea-duration-micro) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
 body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:has(input:checked), .active, [aria-selected="true"], [aria-pressed="true"]):is(:hover, :not(:hover)) {
@@ -1068,7 +967,6 @@ body.ui-system .bookmark-tab-item:is(:hover, :not(:hover)) {
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: color var(--pasidea-duration-micro) var(--pasidea-ease-standard);
 }
 
 body.ui-system .bookmark-tab-item:is(.active, [aria-pressed="true"], [aria-selected="true"]):is(:hover, :not(:hover)) {
@@ -1124,11 +1022,6 @@ body.ui-system .pds4-choice-indicator {
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
-  transform: scale(0.92);
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system .pds4-choice-indicator > .material-symbols-outlined {
@@ -1139,7 +1032,6 @@ body.ui-system .pasidea-choice-card:has(input:checked) .pds4-choice-indicator {
   background: var(--pasidea-primary);
   border-color: var(--pasidea-primary);
   color: var(--pasidea-on-primary);
-  transform: scale(1);
 }
 
 body.ui-system .pds4-combo-swatch,
@@ -1196,16 +1088,11 @@ body.ui-system .bg-preset-card {
   border-radius: var(--pasidea-radius-md) !important;
   color: var(--pasidea-on-surface) !important;
   box-shadow: none !important;
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 @media (hover: hover) {
   body.ui-system .bg-preset-card:hover {
     border-color: var(--pasidea-primary) !important;
-    transform: translateY(-2px);
   }
 }
 
@@ -1280,13 +1167,9 @@ body.ui-system .bookmark-item {
   color: var(--pasidea-on-surface) !important;
   min-block-size: 96px;
   box-shadow: none !important;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
-/* Smooth non-jittery bookmark edit state (replaces jerky legacy wiggle) */
+/* Bookmark edit state */
 body.ui-system .bookmark-card.edit-mode .bookmark-item {
   animation: none !important;
   border-style: dashed !important;
@@ -1299,10 +1182,6 @@ body.ui-system .bookmark-item .icon-wrapper {
   border-radius: var(--pasidea-radius-md) !important;
   color: var(--pasidea-primary) !important;
   box-shadow: none !important;
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system .bookmark-item .icon-letter {
@@ -1313,16 +1192,11 @@ body.ui-system .bookmark-item .icon-letter {
   body.ui-system .bookmark-item:hover {
     background: var(--pasidea-card-item-hover) !important;
     border-color: var(--pasidea-primary) !important;
-    transform: translateY(-2px) !important;
   }
   body.ui-system .bookmark-item:hover .icon-wrapper {
     background: var(--pasidea-primary-container) !important;
     border-color: var(--pasidea-primary) !important;
     color: var(--pasidea-on-primary-container) !important;
-    transform: translateY(-1px) scale(1.05) !important;
-  }
-  :root[data-comfort="calm"] body.ui-system .bookmark-item:hover .icon-wrapper {
-    transform: none !important;
   }
   body.ui-system .bookmark-item:hover .icon-letter {
     color: var(--pasidea-on-primary-container) !important;
@@ -1443,9 +1317,6 @@ body.ui-system .todo-item {
   border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
   border-radius: var(--pasidea-radius-md) !important;
   box-shadow: none !important;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 @media (hover: hover) {
@@ -1481,7 +1352,6 @@ body.ui-system .memo-sheet {
   background: var(--pasidea-card-item-hover);
   border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
   overflow: hidden;
-  transition: border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body.ui-system .memo-sheet:focus-within {
@@ -1595,10 +1465,6 @@ body.ui-system .timer-progress-track {
   background: var(--pasidea-surface-container-highest);
 }
 
-body.ui-system .timer-progress-fill {
-  transition: width 240ms linear;
-}
-
 body.ui-system .timer-presets {
   display: grid !important;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1684,17 +1550,12 @@ body.ui-system :is(.news-item, .trend-item) {
   color: var(--pasidea-on-surface) !important;
   text-decoration: none;
   box-shadow: none !important;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
 @media (hover: hover) {
   body.ui-system :is(.news-item, .trend-item):not(.news-skeleton):hover {
     background: var(--pasidea-card-item-hover) !important;
     border-color: var(--pasidea-primary) !important;
-    transform: translateY(-2px) !important;
   }
 }
 
@@ -1810,9 +1671,6 @@ body.ui-system #settings-panel {
   visibility: hidden !important;
   pointer-events: none !important;
   transform: translateX(calc(100% + var(--pasidea-space-24))) !important;
-  transition:
-    transform var(--pasidea-duration-standard) var(--pasidea-ease-exit),
-    visibility 0s linear var(--pasidea-duration-standard) !important;
 }
 
 body.ui-system #settings-panel.active {
@@ -1820,15 +1678,6 @@ body.ui-system #settings-panel.active {
   visibility: visible !important;
   pointer-events: auto !important;
   transform: translateX(0) !important;
-  transition:
-    transform var(--pasidea-duration-morph) var(--pasidea-ease-bounce-soft),
-    visibility 0s !important;
-}
-
-:root[data-comfort="calm"] body.ui-system #settings-panel.active {
-  transition:
-    transform var(--pasidea-duration-standard) var(--pasidea-ease-enter),
-    visibility 0s !important;
 }
 
 body.ui-system #settings-panel .color-combo-grid {
@@ -1934,59 +1783,9 @@ body.ui-system.has-background-image #main-content :is(
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
 }
 
-/* Moderate Spring Modal, Dialog & Toast Landing */
-@keyframes pds4-modal-arrive {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.955);
-  }
-  66% {
-    opacity: 1;
-    transform: translate3d(0, -2px, 0) scale(1.012);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-@keyframes pds4-modal-arrive-calm {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0) scale(0.985);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
-body.ui-system :is(.game-modal[open], .popup-modal.active, .weather-modal.active)
-  :is(.game-modal-card, .popup-modal-card, .weather-modal-content),
-body.ui-system dialog.pasidea-dialog[open],
-body.ui-system dialog.cc-dialog[data-state="open"],
-body.ui-system #game-rules[popover]:popover-open {
-  animation: pds4-modal-arrive var(--pasidea-duration-expand) var(--pasidea-ease-settle) both !important;
-}
-
-:root[data-comfort="calm"] body.ui-system :is(.game-modal[open], .popup-modal.active, .weather-modal.active)
-  :is(.game-modal-card, .popup-modal-card, .weather-modal-content),
-:root[data-comfort="calm"] body.ui-system dialog.pasidea-dialog[open],
-:root[data-comfort="calm"] body.ui-system dialog.cc-dialog[data-state="open"],
-:root[data-comfort="calm"] body.ui-system #game-rules[popover]:popover-open {
-  animation-name: pds4-modal-arrive-calm !important;
-  animation-duration: var(--pasidea-duration-standard) !important;
-}
-
+/* Modal, Dialog & Toast (Static — Animations Removed) */
 body.ui-system .pasidea-toast-region {
-  transform: translate3d(0, 14px, 0) scale(0.95);
-  transition:
-    opacity var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-expand) var(--pasidea-ease-bounce-soft);
-}
-
-body.ui-system .pasidea-toast-region.is-visible {
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 /* Undo Bars & Status Banners */
@@ -2222,24 +2021,11 @@ body.ui-system :is(.search-icon, .search-clear-btn) {
   color: var(--pasidea-on-surface-variant) !important;
 }
 
-/* 12. Reduced Motion Synchronization */
-:root[data-motion="reduced"] body.ui-system *,
-:root[data-motion="reduced"] body.ui-system *::before,
-:root[data-motion="reduced"] body.ui-system *::after,
-:root.reduce-motion body.ui-system *,
-:root.reduce-motion body.ui-system *::before,
-:root.reduce-motion body.ui-system *::after {
+/* 12. Global Zero-Animation Rule */
+body.ui-system *,
+body.ui-system *::before,
+body.ui-system *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.ui-system *,
-  body.ui-system *::before,
-  body.ui-system *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
 }

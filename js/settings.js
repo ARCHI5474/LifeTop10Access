@@ -62,19 +62,20 @@ export function initPickers() {
     const imageUpload = document.getElementById('background-image-upload');
     const applyImageUrl = document.getElementById('background-image-url-apply');
     const clearImage = document.getElementById('background-image-clear');
-    if (!imageUrlInput || !imageUpload || !applyImageUrl || !clearImage) return;
 
-    const isPresetImage = bgPresets.some(preset => preset.url === userConfig.bgImage);
-    imageUrlInput.value = userConfig.bgImage.startsWith('https://') && !isPresetImage ? userConfig.bgImage : '';
-    applyImageUrl.onclick = () => setBackgroundImageUrl(imageUrlInput.value);
-    imageUrlInput.onkeydown = event => {
-        if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
-            event.preventDefault();
-            setBackgroundImageUrl(imageUrlInput.value);
-        }
-    };
-    imageUpload.onchange = event => setBackgroundImageFile(event.target.files?.[0]);
-    clearImage.onclick = clearBackgroundImage;
+    if (imageUrlInput && applyImageUrl) {
+        const isPresetImage = bgPresets.some(preset => preset.url === userConfig.bgImage);
+        imageUrlInput.value = userConfig.bgImage.startsWith('https://') && !isPresetImage ? userConfig.bgImage : '';
+        applyImageUrl.onclick = () => setBackgroundImageUrl(imageUrlInput.value);
+        imageUrlInput.onkeydown = event => {
+            if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
+                event.preventDefault();
+                setBackgroundImageUrl(imageUrlInput.value);
+            }
+        };
+    }
+    if (imageUpload) imageUpload.onchange = event => setBackgroundImageFile(event.target.files?.[0]);
+    if (clearImage) clearImage.onclick = clearBackgroundImage;
 }
 
 function initSettingsCategories() {
@@ -194,8 +195,7 @@ function initSettingsCategories() {
             </select>
         </div>
         ${[
-            ['highContrast', 'コントラストを強める', '境界線と文字を強調'],
-            ['showNews', 'Quickニュースを表示', 'ホームにニュースを表示']
+            ['highContrast', 'コントラストを強める', '境界線と文字を強調']
         ].map(([key, label, caption]) => `
             <label class="pasidea-settings-row" for="advanced-${key}">
                 <span class="pasidea-settings-description">
@@ -341,8 +341,10 @@ function setBackgroundImageFile(file) {
             return;
         }
         if (commitBackgroundImage(reader.result)) {
-            document.getElementById('background-image-url').value = '';
-            document.getElementById('background-image-upload').value = '';
+            const urlInput = document.getElementById('background-image-url');
+            const uploadInput = document.getElementById('background-image-upload');
+            if (urlInput) urlInput.value = '';
+            if (uploadInput) uploadInput.value = '';
         }
     };
     reader.readAsDataURL(file);
@@ -371,9 +373,11 @@ function commitBackgroundImage(image) {
 
 function clearBackgroundImage() {
     if (!commitBackgroundImage('')) return;
-    document.getElementById('background-image-url')?.removeAttribute('aria-invalid');
-    document.getElementById('background-image-url').value = '';
-    document.getElementById('background-image-upload').value = '';
+    const urlInput = document.getElementById('background-image-url');
+    const uploadInput = document.getElementById('background-image-upload');
+    urlInput?.removeAttribute('aria-invalid');
+    if (urlInput) urlInput.value = '';
+    if (uploadInput) uploadInput.value = '';
 }
 
 // 設定パネルトグル

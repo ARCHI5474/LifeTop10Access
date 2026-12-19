@@ -16,15 +16,6 @@ export function openUIDialog(dialog, { onRequestClose = () => true } = {}) {
         if (!await onRequestClose()) return;
         closing = true;
         dialog.dataset.state = 'closing';
-        const root = document.documentElement;
-        const reduced =
-            matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            root.dataset.motion === 'reduced' ||
-            root.classList.contains('reduce-motion');
-        const exitDuration = reduced
-            ? 0
-            : parseFloat(getComputedStyle(dialog).getPropertyValue('--pasidea-duration-hover')) || 0;
-        await new Promise(resolve => setTimeout(resolve, exitDuration));
         dialog.close();
     }
     dialog.addEventListener('keydown', event => {

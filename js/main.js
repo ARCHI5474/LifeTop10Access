@@ -222,26 +222,6 @@ window.addEventListener('DOMContentLoaded', () => {
         initExtraGames();
         initCasualGames();
         initGameBox();
-        void initCloudSync(data => {
-            mergeUserConfig(data);
-            clearTodoUndo();
-            clearBookmarkUndo();
-            applyStyles();
-            applyAdvancedSettings();
-            renderBookmarks();
-            renderTodoList();
-            syncMemoFromConfig();
-            renderBgSelector();
-            renderColorCombos();
-            renderBgPresets();
-            renderProfile();
-            document.getElementById('username-input').value = userConfig.username;
-            document.getElementById('clock-12h-toggle').checked = userConfig.clock12h;
-            document.querySelectorAll('#font-styles .font-btn').forEach((button, index) => button.classList.toggle('active', fontStyles[index].family === userConfig.fontFamily));
-            document.getElementById('background-image-url').value = userConfig.bgImage.startsWith('https://') ? userConfig.bgImage : '';
-            updateClock();
-            updateGreeting();
-        });
 
         const bookmarkForm = document.getElementById('bookmark-dialog-form');
         bookmarkForm?.addEventListener('submit', (event) => {
@@ -257,10 +237,6 @@ window.addEventListener('DOMContentLoaded', () => {
 
     setInterval(updateClock, 1000);
     setInterval(updateGreeting, 1800000);
-
-    fetchWeather();
-    setInterval(fetchWeather, 3600000);
-    initNews();
 });
 
 initModalScroll();

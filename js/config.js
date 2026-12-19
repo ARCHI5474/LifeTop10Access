@@ -1,10 +1,10 @@
 
 /* ========================    
-LifeTop10 Access
+LifeTop10 LTS Access
    ======================== */
 const UPDATE_CONFIG = {
-    notice: "Pasidea DesignSystem 4.0（PDS4）へ刷新しました。",
-    tag: "LifeTop10 Access"
+    notice: "LifeTop10 LTS Access へ移行しました。",
+    tag: "LifeTop10 LTS Access"
 };
 /* ========================================= */
 
@@ -94,80 +94,7 @@ const colorCombos = [
     }
 ];
 
-const bgPresets = [
-    {
-        id: 'starry-alps',
-        name: 'アルプスの星空',
-        url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-midnight',
-        combo: 'slate-modern',
-        theme: '#4A5D75'
-    },
-    {
-        id: 'northern-lights',
-        name: 'オーロラの夜空',
-        url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-aurora',
-        combo: 'forest-calm',
-        theme: '#3B6E52'
-    },
-    {
-        id: 'mirror-lake',
-        name: '静かな湖畔',
-        url: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-blue',
-        combo: 'blue-breeze',
-        theme: '#2B5BB5'
-    },
-    {
-        id: 'misty-forest',
-        name: '朝霧の針葉樹林',
-        url: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-matcha',
-        combo: 'forest-calm',
-        theme: '#3B6E52'
-    },
-    {
-        id: 'sunset-ridge',
-        name: '夕暮れの稜線',
-        url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-sunrise',
-        combo: 'sand-milk',
-        theme: '#8A653E'
-    },
-    {
-        id: 'twilight-coast',
-        name: 'トワイライトの海',
-        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-teal',
-        combo: 'blue-breeze',
-        theme: '#2B5BB5'
-    },
-    {
-        id: 'night-cityscape',
-        name: '夜の摩天楼',
-        url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-neon',
-        combo: 'slate-modern',
-        theme: '#4A5D75'
-    },
-    {
-        id: 'spring-blossom',
-        name: '桜と春の霞',
-        url: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=2400&q=85',
-        thumb: 'https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=360&q=75',
-        bgType: 'gradient-deepsea',
-        combo: 'lavender-mist',
-        theme: '#6B589E'
-    }
-];
+const bgPresets = [];
 
 
 // --- 固定ブックマーク（削除不可・フォルダ分け）の定義 ---
@@ -487,10 +414,9 @@ function mergeUserConfig(parsed) {
                 ...(todo.priority ? { priority: true } : {})
             }))
         : userConfig.todoList;
-    const safeBackgroundImage = typeof parsed.bgImage === 'string' && (
-        /^https:\/\/.+/i.test(parsed.bgImage) ||
+    const safeBackgroundImage = typeof parsed.bgImage === 'string' &&
         /^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(parsed.bgImage)
-    ) ? parsed.bgImage : '';
+        ? parsed.bgImage : '';
 
     const resolvedCombo = inferLegacyCombo(parsed);
     const resolvedReduceMotion = typeof parsed.reduceMotion === 'boolean'

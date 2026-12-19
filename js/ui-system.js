@@ -58,38 +58,9 @@ export function showToast(message, durationMs = 3200) {
     }, durationMs);
 }
 
-export function animateSlideSwitch(panel, direction = 1) {
-    if (!panel?.classList) return;
-    const root = globalThis.document?.documentElement;
-    if (
-        root?.dataset?.motion === 'reduced' ||
-        root?.classList?.contains('reduce-motion') ||
-        globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-    ) {
-        return;
-    }
-    panel.style?.setProperty?.('--pds4-slide-dir', String(direction >= 0 ? 1 : -1));
-    panel.classList.remove('pds4-slide-enter');
-    void panel.offsetWidth;
-    panel.classList.add('pds4-slide-enter');
-}
+export function animateSlideSwitch() {}
 
-export function triggerLuminaSweep(element) {
-    if (!element?.classList) return;
-    const root = globalThis.document?.documentElement;
-    if (
-        root?.dataset?.motion === 'reduced' ||
-        root?.classList?.contains('reduce-motion') ||
-        globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
-    ) {
-        return;
-    }
-    const target = element.querySelector?.('.pasidea-button-face') || element;
-    target.classList.remove('pasidea-lumina-sweep');
-    void target.offsetWidth;
-    target.classList.add('pasidea-lumina-sweep');
-    setTimeout(() => target.classList?.remove('pasidea-lumina-sweep'), 560);
-}
+export function triggerLuminaSweep() {}
 
 export function applyUISystemPreferences(config = userConfig) {
     const root = globalThis.document?.documentElement;
@@ -103,8 +74,7 @@ export function applyUISystemPreferences(config = userConfig) {
         ? config.density
         : (config.compactLayout ? 'compact' : 'comfortable');
     const comfort = ['standard', 'calm'].includes(config.comfort) ? config.comfort : 'standard';
-    const isReduced = Boolean(config.reduceMotion) || config.motionMode === 'reduced';
-    const motion = isReduced ? 'reduced' : (config.motionMode === 'expressive' ? 'expressive' : 'standard');
+    const motion = 'reduced';
 
     root.dataset.theme = mode;
     root.dataset.themeSetting = themeSetting;
@@ -121,7 +91,7 @@ export function applyUISystemPreferences(config = userConfig) {
     const hasCustomBackground = Boolean(config.bgImage);
     body.classList.toggle('has-custom-background', hasCustomBackground);
     body.classList.toggle('has-background-image', hasCustomBackground);
-    root.classList.toggle('reduce-motion', isReduced);
+    root.classList.toggle('reduce-motion', true);
 
     const font = fontStyles.find(item => item.family === config.fontFamily);
     body.style.setProperty(

@@ -77,7 +77,7 @@ body #game-modal .puzzle-tile.is-correct { background-color: var(--md-sys-color-
 }
 @media (prefers-reduced-motion: no-preference) {
     body #game-modal .game-pane.active { animation: game-pane-arrive 260ms var(--gummy-spring); }
-    @keyframes game-pane-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    
 }
 @media (prefers-reduced-motion: reduce) {
     body :is(.primary-btn, .secondary-btn, .tonal-btn, .game-tab-btn, .game-seg-btn, .dpad-btn),

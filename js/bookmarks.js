@@ -17,7 +17,6 @@ export function clearBookmarkUndo() {
     activeFolderId = null;
     document.getElementById('bookmark-undo').hidden = true;
 }
-let bookmarkSwitchAnimations = [];
 const FAVICON_CACHE_KEY = "lifetop_favicon_cache";
 const FAVICON_CACHE_DAYS = 30;
 
@@ -538,25 +537,9 @@ export function removeBookmarkFromFolder(index, event) {
 export function switchBookmarkTab(cat) {
     if (cat !== 'ブックマーク' && !Object.hasOwn(FIXED_BOOKMARKS, cat)) return;
     if (currentBookmarkTab === cat && !activeFolderId) return;
-    bookmarkSwitchAnimations.forEach(animation => animation.cancel());
-    bookmarkSwitchAnimations = [];
-    const categories = ['ブックマーク', ...Object.keys(FIXED_BOOKMARKS)];
-    const direction = categories.indexOf(cat) > categories.indexOf(currentBookmarkTab) ? 1 : -1;
     currentBookmarkTab = cat;
     activeFolderId = null;
     renderBookmarks();
-    const reduceMotion = userConfig.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    const items = document.querySelectorAll('#bookmark-grid > .bookmark-item-wrapper, #bookmark-grid > .bookmark-empty');
-    if (!reduceMotion) {
-        items.forEach((item, index) => {
-            if (!item.animate) return;
-            const animation = item.animate([
-                { opacity: 0, transform: `translate3d(${direction * 14}px, 0, 0)` },
-                { opacity: 1, transform: 'translate3d(0, 0, 0)' }
-            ], { duration: 250, delay: Math.min(index, 6) * 14, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
-            bookmarkSwitchAnimations.push(animation);
-        });
-    }
     const activeTab = document.querySelector('.bookmark-tab-item.active');
     activeTab?.focus({ preventScroll: true });
     const tabs = document.getElementById('bookmark-tabs');
@@ -569,7 +552,7 @@ export function switchBookmarkTab(cat) {
         }
         if (nextScroll !== null) {
             if (typeof tabs.scrollTo === 'function') {
-                tabs.scrollTo({ left: nextScroll, behavior: userConfig.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
+                tabs.scrollTo({ left: nextScroll, behavior: 'auto' });
             } else {
                 tabs.scrollLeft = nextScroll;
             }
@@ -578,13 +561,13 @@ export function switchBookmarkTab(cat) {
     }
 }
 
-// タブを矢印ボタンで左右にスムーズスクロールさせる
+// タブを矢印ボタンで左右にスクロールさせる
 export function scrollTabs(distance) {
     const tabsContainer = document.getElementById('bookmark-tabs');
     if (tabsContainer) {
         tabsContainer.scrollBy({
             left: distance,
-            behavior: userConfig.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth'
+            behavior: 'auto'
         });
     }
 }

@@ -85,11 +85,7 @@
     animation: tabBounceIn var(--duration-switch) var(--ease-out-soft) both;
 }
 
-@keyframes tabBounceIn {
-    0% { opacity: 0; transform: translateY(6px) scale(0.99); }
-    65% { opacity: 1; transform: translateY(-1px) scale(1.003); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-}
+
 
 /* ToDo リスト */
 .todo-input-wrapper {
@@ -217,10 +213,7 @@
     border-color: rgba(var(--p-rgb), 0.28);
 }
 
-@keyframes todoPop {
-    from { opacity: 0; transform: scale(0.97) translateY(5px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
-}
+
 
 .todo-item-left {
     display: flex;

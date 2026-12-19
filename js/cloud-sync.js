@@ -24,12 +24,13 @@ export async function initCloudSync(refreshUI) {
     const useLocal = document.getElementById('cloud-sync-local');
     const useCloud = document.getElementById('cloud-sync-cloud');
     const recovery = document.getElementById('cloud-sync-recovery');
-    const show = (element, visible) => { element.hidden = !visible; };
+    const show = (element, visible) => { if (element) element.hidden = !visible; };
     const config = cloudSyncConfig.firebase;
     if (!cloudSyncConfig.enabled || !['apiKey','authDomain','projectId','appId'].every(key => typeof config[key] === 'string' && config[key].trim())) {
-        status.textContent = 'Googleアカウント同期は準備中です。現在はこの端末に保存されます。';
+        if (status) status.textContent = 'Googleアカウント同期は準備中です。現在はこの端末に保存されます。';
         return;
     }
+    if (!status || !account || !login || !logout || !retry || !useLocal || !useCloud || !recovery) return;
     let adapter;
     let watcher;
     let timer;

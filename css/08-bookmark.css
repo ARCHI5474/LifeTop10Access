@@ -163,20 +163,7 @@
     animation-delay: calc(var(--item-idx, 0) * 0.02s);
 }
 
-@keyframes bookmarkTabIn {
-    0% {
-        opacity: 0;
-        transform: translateY(8px) scale(0.94);
-    }
-    65% {
-        opacity: 1;
-        transform: translateY(-2px) scale(1.015);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+
 
 .bookmark-item-wrapper {
     display: flex;
@@ -299,20 +286,14 @@
     border-color: rgba(var(--p-rgb), 0.38);
 }
 
-@keyframes wiggle {
-    0% { transform: rotate(-1deg) translateY(0); }
-    100% { transform: rotate(1deg) translateY(-1px); }
-}
+
 
 .bookmark-card.edit-mode .bookmark-delete-btn {
     display: grid !important;
     animation: popIn 0.28s var(--ease-spring) both;
 }
 
-@keyframes popIn {
-    from { transform: scale(0); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
-}
+
 
 .bookmark-delete-btn {
     position: absolute;

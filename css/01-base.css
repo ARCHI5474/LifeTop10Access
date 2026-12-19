@@ -118,7 +118,7 @@
 
 html {
     background-color: var(--page-bg);
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
     scroll-padding-top: 24px;
     scrollbar-gutter: stable;
 }

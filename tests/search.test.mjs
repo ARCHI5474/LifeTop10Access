@@ -30,36 +30,33 @@ globalThis.setTimeout = fn => { timers.set(++nextTimer, fn); return nextTimer; }
 globalThis.clearTimeout = id => timers.delete(id);
 globalThis.window = { setTimeout, clearTimeout, matchMedia: () => ({ matches: false }) };
 globalThis.localStorage = { getItem: () => null };
+let scriptsAppended = 0;
 globalThis.document = {
     activeElement: input, getElementById: id => elements[id],
     addEventListener() {}, querySelector: () => null,
-    createElement: () => new Element(), head: { appendChild() {} }
+    createElement: () => new Element(), head: { appendChild() { scriptsAppended++; } }
 };
-const requests = [];
-globalThis.fetch = (url, { signal }) => new Promise(resolve => requests.push({ signal, resolve }));
+let fetchCalls = 0;
+globalThis.fetch = () => { fetchCalls++; throw new Error('External suggest API must not be called'); };
 const runTimers = () => { const pending = [...timers.values()]; timers.clear(); pending.forEach(fn => fn()); };
-const flush = async () => { for (let i = 0; i < 8; i++) await Promise.resolve(); };
+
 initSearchSuggestions();
 input.value = '東京'; input.fire('input'); runTimers();
-assert.equal(requests.length, 1);
-input.value = ''; input.fire('input');
-assert.equal(requests[0].signal.aborted, true, 'clearing text cancels the previous request immediately');
-requests[0].resolve({ ok: true, json: async () => ['', ['古い候補']] }); await flush();
-assert.ok(!list.children.some(item => item.textContent === '古い候補'));
+assert.equal(fetchCalls, 0, 'search input never calls external fetch');
+assert.equal(scriptsAppended, 0, 'search input never injects JSONP script tags');
+assert.equal(list.children[0].textContent, '東京', 'local typed suggestion is available immediately');
 
 input.value = '京都'; input.fire('input', { isComposing: true });
 input.fire('compositionupdate'); runTimers();
-assert.equal(requests.length, 1, 'IME composition does not send incomplete queries');
 input.fire('compositionend'); runTimers();
-assert.equal(requests.length, 2);
+assert.equal(fetchCalls, 0);
+assert.equal(scriptsAppended, 0);
+
 input.fire('keydown', { key: 'ArrowDown' });
 assert.equal(list.children[0].scrolled, true);
-requests[1].resolve({ ok: true, json: async () => ['', ['京都 天気', '京都 観光']] }); await flush();
-assert.equal(list.children[0].textContent, '京都', 'remote results preserve the keyboard selection');
 assert.equal(input.attributes['aria-activedescendant'], 'search-suggestion-0');
-assert.equal(requests[1].signal.aborted, true, 'the losing suggestion provider is cancelled');
 
 document.activeElement = form; input.fire('blur'); runTimers();
 assert.equal(list.classList.contains('active'), false, 'Tab away closes suggestions even with text remaining');
 assert.equal(input.attributes['aria-expanded'], 'false');
-console.log('PASS: search cancellation, stale responses, IME composition, keyboard selection and blur');
+console.log('PASS: offline local search suggestions, zero external API calls, keyboard selection and blur');

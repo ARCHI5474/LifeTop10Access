@@ -6,7 +6,7 @@ export const MAX_BACKUP_BYTES = 10 * 1024 * 1024;
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 export function createBackup(config = userConfig) {
-    return JSON.stringify({ format: 'lifetop-backup', version: 1, appVersion: '10.0-pds4', createdAt: new Date().toISOString(), data: config }, null, 2);
+    return JSON.stringify({ format: 'lifetop-backup', version: 1, appVersion: 'LifeTop10 LTS Access', createdAt: new Date().toISOString(), data: config }, null, 2);
 }
 
 export function resetSettingsSnapshot(config = userConfig) {
@@ -85,58 +85,10 @@ export function storeSnapshot(config, storage) {
 }
 
 export function initDataManagement() {
-    const download = document.getElementById('backup-download');
-    const upload = document.getElementById('backup-upload');
-    const restore = document.getElementById('backup-restore');
-    const cancel = document.getElementById('backup-cancel');
-    const status = document.getElementById('data-management-status');
+    // バックアップ保存・復元機能は停止しています（設定の初期化のみ有効）
     const reset = document.getElementById('settings-reset-all');
     const resetStatus = document.getElementById('settings-reset-status');
-    let pending = null;
-    let selection = 0;
-    const clear = () => {
-        pending = null;
-        restore.hidden = cancel.hidden = true;
-        upload.value = '';
-    };
-    download.addEventListener('click', () => {
-        try {
-            const blob = new Blob([createBackup()], { type: 'application/json' });
-            if (blob.size > MAX_BACKUP_BYTES) throw new Error('データが10MBを超えているため、バックアップを作成できません。');
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = `LifeTop-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
-            document.body.append(link);
-            link.click(); link.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            status.textContent = 'バックアップのダウンロードを開始しました。';
-        } catch (error) { status.textContent = error.message; }
-    });
-    upload.addEventListener('change', async () => {
-        const request = ++selection;
-        const file = upload.files?.[0];
-        clear();
-        if (!file) return;
-        try {
-            if (file.size > MAX_BACKUP_BYTES) throw new Error('10MB以下のファイルを選んでください。');
-            const text = await file.text();
-            if (request !== selection) return;
-            pending = parseBackup(text);
-            status.textContent = `ブックマーク${pending.bookmarks.length}件・タスク${pending.todoList.length}件と、メモ・プロフィール・設定を復元します。現在の内容は置き換わります。必要なら先にバックアップを保存してください。`;
-            restore.hidden = cancel.hidden = false;
-        } catch (error) { if (request === selection) status.textContent = error.message; }
-    });
-    cancel.addEventListener('click', () => {
-        selection++; clear(); status.textContent = '復元をキャンセルしました。';
-    });
-    restore.addEventListener('click', () => {
-        if (!pending) return;
-        try {
-            storeSnapshot(pending);
-            window.location.reload();
-        } catch { status.textContent = '保存できませんでした。現在のデータは変更していません。ブラウザの保存設定や空き容量を確認してください。'; }
-    });
+    if (!reset) return;
     reset.addEventListener('click', async () => {
         const accepted = await confirmDialog({
             title: 'すべての設定を初期化しますか？',
@@ -146,10 +98,10 @@ export function initDataManagement() {
             danger: true
         });
         if (!accepted) return;
-        resetStatus.textContent = '';
+        if (resetStatus) resetStatus.textContent = '';
         try {
             storeSnapshot(resetSettingsSnapshot());
             window.location.reload();
-        } catch { resetStatus.textContent = '設定を保存できませんでした。現在の内容は変更していません。'; }
+        } catch { if (resetStatus) resetStatus.textContent = '設定を保存できませんでした。現在の内容は変更していません。'; }
     });
 }

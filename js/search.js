@@ -1,151 +1,33 @@
-import { userConfig } from './config.js?v=9.0';
+/* LifeTop - local search input & offline suggestions (external suggest APIs disabled) */
 let activeIndex = -1;
 let suggestions = [];
 let lastRenderedSignature = '';
-let searchTimer;
-let requestController;
-const suggestionCache = new Map();
-let jsonpCounter = 0;
 
 const DEFAULT_QUICK_SUGGESTIONS = [
-    '天気予報',
-    '最新ニュース',
-    'YouTube トレンド',
     'Google 翻訳',
     '乗換案内',
+    '地図',
+    '辞書',
+    '電卓',
     '周辺のカフェ'
 ];
 
-function getDefaultStarterSuggestions() {
-    try {
-        const raw = localStorage.getItem('lifetop_trends_cache_v1');
-        if (raw) {
-            const parsed = JSON.parse(raw);
-            const trendItems = parsed?.jp?.items;
-            if (Array.isArray(trendItems) && trendItems.length) {
-                const keywords = trendItems
-                    .map(item => String(item?.keyword || '').trim())
-                    .filter(Boolean)
-                    .slice(0, 6);
-                if (keywords.length >= 3) return keywords;
-            }
-        }
-    } catch {
-        // ignore storage errors
-    }
-    return DEFAULT_QUICK_SUGGESTIONS;
-}
-
-function fetchGoogleSuggestJsonp(query, signal) {
-    return new Promise((resolve, reject) => {
-        if (typeof document === 'undefined' || !document.head) {
-            reject(new Error('No DOM'));
-            return;
-        }
-        const cbName = `__lifetopSuggestCb_${++jsonpCounter}_${Date.now()}`;
-        const script = document.createElement('script');
-        let settled = false;
-
-        const cleanup = () => {
-            settled = true;
-            signal?.removeEventListener('abort', onAbort);
-            try { delete window[cbName]; } catch { window[cbName] = undefined; }
-            script.remove();
-        };
-
-        const timer = setTimeout(() => {
-            if (!settled) {
-                cleanup();
-                reject(new Error('JSONP timeout'));
-            }
-        }, 1200);
-
-        const onAbort = () => {
-            clearTimeout(timer);
-            if (!settled) {
-                cleanup();
-                reject(new DOMException('Aborted', 'AbortError'));
-            }
-        };
-        signal?.addEventListener?.('abort', onAbort, { once: true });
-        if (signal?.aborted) { onAbort(); return; }
-
-        window[cbName] = (data) => {
-            clearTimeout(timer);
-            if (settled) return;
-            cleanup();
-            const list = Array.isArray(data?.[1]) ? data[1].filter(item => typeof item === 'string').slice(0, 6) : [];
-            if (list.length) resolve(list);
-            else reject(new Error('Empty suggestions'));
-        };
-
-        script.onerror = () => {
-            clearTimeout(timer);
-            if (!settled) {
-                cleanup();
-                reject(new Error('JSONP error'));
-            }
-        };
-
-        script.src = `https://suggestqueries.google.com/complete/search?client=firefox&hl=ja&q=${encodeURIComponent(query)}&callback=${cbName}`;
-        document.head.appendChild(script);
-    });
-}
-
-async function fetchWikiOpenSearch(query, signal) {
-    const url = `https://ja.wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=6&search=${encodeURIComponent(query)}`;
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error('Wiki suggest failed');
-    const data = await response.json();
-    const list = Array.isArray(data?.[1]) ? data[1].filter(item => typeof item === 'string').slice(0, 6) : [];
-    if (!list.length) throw new Error('Empty wiki suggestions');
-    return list;
-}
-
-function buildMergedSuggestions(query, remoteItems = []) {
+function buildLocalSuggestions(query) {
     const trimmed = String(query || '').trim();
     if (!trimmed) return [];
-    const seen = new Set();
-    const merged = [];
-
-    const addCandidate = (text) => {
-        const clean = String(text || '').trim();
-        if (!clean) return;
-        const lower = clean.toLowerCase();
-        if (seen.has(lower)) return;
-        seen.add(lower);
-        merged.push(clean);
-    };
-
-    for (const item of remoteItems) {
-        if (merged.length >= 6) break;
-        addCandidate(item);
-    }
-
-    // 入力中のキーワード自体が候補に含まれていない場合でも、入力中は常に最低1件以上の候補を表示し続ける
-    if (merged.length === 0) {
-        addCandidate(trimmed);
-    }
-
-    return merged.slice(0, 6);
-}
-
-function getInstantLocalSuggestions(query) {
-    const lower = query.toLowerCase();
-    if (suggestionCache.has(lower)) {
-        return suggestionCache.get(lower);
-    }
-    const prefixMatches = [];
-    for (const [cachedKey, cachedList] of suggestionCache.entries()) {
-        if (cachedKey.startsWith(lower) || lower.startsWith(cachedKey)) {
-            for (const item of cachedList) {
-                if (item.toLowerCase().includes(lower)) {
-                    prefixMatches.push(item);
-                }
-            }
+    const lower = trimmed.toLowerCase();
+    const seen = new Set([lower]);
+    const results = [trimmed];
+    for (const item of DEFAULT_QUICK_SUGGESTIONS) {
+        const clean = item.trim();
+        const itemLower = clean.toLowerCase();
+        if (itemLower.includes(lower) && !seen.has(itemLower)) {
+            seen.add(itemLower);
+            results.push(clean);
         }
+        if (results.length >= 6) break;
     }
-    return buildMergedSuggestions(query, [query, ...prefixMatches]);
+    return results;
 }
 
 export function initSearchSuggestions() {
@@ -157,7 +39,7 @@ export function initSearchSuggestions() {
 
     form.action = 'https://www.google.com/search';
     input.placeholder = 'Googleで検索';
-    form.querySelector('.search-button').setAttribute('aria-label', 'Googleで検索');
+    form.querySelector('.search-button')?.setAttribute('aria-label', 'Googleで検索');
 
     const syncClearButton = () => {
         if (clearBtn) clearBtn.hidden = input.value.length === 0;
@@ -179,18 +61,15 @@ export function initSearchSuggestions() {
         input.focus();
     });
 
-    const scheduleSuggestions = (event) => {
+    const updateSuggestions = (event) => {
         syncClearButton();
-        window.clearTimeout(searchTimer);
-        requestController?.abort();
         const rawVal = input.value || '';
         const composingData = typeof event?.data === 'string' ? event.data : '';
         const query = (rawVal || composingData).trim();
 
         if (!query) {
-            // スマホ等で検索欄をタップした直後やIME未確定バッファ中も常に候補を表示
             if (document.activeElement === input) {
-                suggestions = getDefaultStarterSuggestions();
+                suggestions = DEFAULT_QUICK_SUGGESTIONS;
                 renderSuggestions(input, list);
             } else {
                 clearSuggestions(input, list);
@@ -198,16 +77,8 @@ export function initSearchSuggestions() {
             return;
         }
 
-        // 入力中は決して候補欄を閉じず、即座にローカル／現在入力中の候補を表示維持したままAPI取得を行う
-        suggestions = getInstantLocalSuggestions(query);
+        suggestions = buildLocalSuggestions(query);
         renderSuggestions(input, list);
-
-        const cacheKey = query.toLowerCase();
-        if (suggestionCache.has(cacheKey)) {
-            return;
-        }
-        if (event?.isComposing || event?.type === 'compositionupdate') return;
-        searchTimer = window.setTimeout(() => fetchSuggestions(query, input, list), 70);
     };
 
     const ensureVisibleOnMobile = () => {
@@ -216,29 +87,23 @@ export function initSearchSuggestions() {
             window.setTimeout(() => {
                 const rect = container?.getBoundingClientRect?.();
                 if (rect && rect.top > 110) {
-                    container.scrollIntoView?.({ block: 'start', behavior: userConfig.reduceMotion || window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' });
+                    container.scrollIntoView?.({ block: 'start', behavior: 'auto' });
                 }
             }, 120);
         }
     };
 
-    input.addEventListener('input', event => {
-        scheduleSuggestions(event);
-    });
-    input.addEventListener('compositionupdate', event => {
-        scheduleSuggestions(event);
-    });
-    input.addEventListener('compositionend', event => {
-        scheduleSuggestions(event);
-    });
+    input.addEventListener('input', event => updateSuggestions(event));
+    input.addEventListener('compositionupdate', event => updateSuggestions(event));
+    input.addEventListener('compositionend', event => updateSuggestions(event));
     input.addEventListener('keyup', event => {
         if (!['ArrowDown', 'ArrowUp', 'Enter', 'Escape'].includes(event.key)) {
-            scheduleSuggestions(event);
+            updateSuggestions(event);
         }
     });
     input.addEventListener('focus', () => {
         ensureVisibleOnMobile();
-        scheduleSuggestions();
+        updateSuggestions();
     });
 
     input.addEventListener('keydown', event => handleKeyboard(event, input, list));
@@ -259,7 +124,6 @@ export function initSearchSuggestions() {
         const dy = Math.abs(event.clientY - pointerStartPos.y);
         const startTarget = pointerStartPos.target;
         pointerStartPos = null;
-        // スクロール操作（指の移動 > 10px）では絶対に候補を閉じない。検索エリア外の明確なタップ時のみ閉じる
         if (dx < 10 && dy < 10 && !startTarget?.closest?.('.search-container') && !event.target?.closest?.('.search-container')) {
             clearSuggestions(input, list);
         }
@@ -269,51 +133,6 @@ export function initSearchSuggestions() {
         if (!input.value.trim()) event.preventDefault();
         else clearSuggestions(input, list);
     });
-}
-
-async function fetchSuggestions(query, input, list) {
-    const cacheKey = query.toLowerCase();
-    if (suggestionCache.has(cacheKey)) {
-        if (input.value.trim() === query) {
-            suggestions = suggestionCache.get(cacheKey);
-            renderSuggestions(input, list);
-        }
-        return;
-    }
-
-    requestController?.abort();
-    requestController = new AbortController();
-    const controller = requestController;
-    const timeoutId = window.setTimeout(() => controller.abort(), 1600);
-
-    try {
-        const result = await Promise.any([
-            fetchGoogleSuggestJsonp(query, controller.signal),
-            fetchWikiOpenSearch(query, controller.signal)
-        ]);
-        if (controller.signal.aborted || input.value.trim() !== query) return;
-        const merged = buildMergedSuggestions(query, result);
-        if (suggestionCache.size > 60) {
-            const firstKey = suggestionCache.keys().next().value;
-            suggestionCache.delete(firstKey);
-        }
-        suggestionCache.set(cacheKey, merged);
-        // Keep the keyboard selection stable while a remote response arrives.
-        if (activeIndex < 0) {
-            suggestions = merged;
-            renderSuggestions(input, list);
-        }
-    } catch (error) {
-        if (!controller.signal.aborted && error.name !== 'AbortError' && input.value.trim() === query && activeIndex < 0) {
-            // APIが0件またはエラーでも、入力中は現在の入力ワード候補を維持して閉じない
-            suggestions = buildMergedSuggestions(query, []);
-            renderSuggestions(input, list);
-        }
-    } finally {
-        window.clearTimeout(timeoutId);
-        controller.abort();
-        if (requestController === controller) requestController = null;
-    }
 }
 
 function renderSuggestions(input, list) {
@@ -376,8 +195,6 @@ function updateActiveSuggestion(input, list) {
 }
 
 function clearSuggestions(input, list) {
-    window.clearTimeout(searchTimer);
-    requestController?.abort();
     suggestions = [];
     lastRenderedSignature = '';
     activeIndex = -1;

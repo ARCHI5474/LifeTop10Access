@@ -93,7 +93,7 @@ body .switch input:checked + .slider::before {
     transform: translateX(20px) scale(1);
 }
 body .switch input:active + .slider::before { scale: none; }
-@keyframes soft-content-in { from { opacity: .65; } to { opacity: 1; } }
+
 /* Choice cards use real radios for keyboard and screen-reader behavior. */
 .setting-choice { display: grid; gap: 12px; min-width: 0; }
 .setting-choice-label { margin: 0; font: inherit; font-weight: 650; color: var(--text-secondary); }

@@ -116,10 +116,7 @@ body :is(.game-modal, .popup-modal, .help-modal, .weather-modal).active
     transition: transform 340ms var(--motion-settle), opacity 220ms ease;
 }
 /* One short reveal per tab change; never a looping decorative animation. */
-@keyframes soft-content-in {
-    from { opacity: .45; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+
 body .utility-card .tab-content.active,
 body .clock-tool-pane.active,
 body .game-pane.active,

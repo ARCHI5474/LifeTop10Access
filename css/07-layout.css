@@ -61,10 +61,7 @@
     animation: newsSpin 0.9s linear infinite;
 }
 
-@keyframes newsSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
+
 
 .news-tabs {
     display: flex;
@@ -227,10 +224,7 @@
     width: 42%;
 }
 
-@keyframes skeletonPulse {
-    0% { background-position: 200% 0; }
-    100% { background-position: -200% 0; }
-}
+
 
 .news-empty {
     grid-column: 1 / -1;

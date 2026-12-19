@@ -280,16 +280,7 @@
     animation: dropdownPop var(--duration-switch) var(--ease-spring) both;
 }
 
-@keyframes dropdownPop {
-    from {
-        opacity: 0;
-        transform: translateY(-8px) scale(0.96);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
+
 
 .search-suggestion {
     width: 100%;

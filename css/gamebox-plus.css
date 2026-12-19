@@ -118,11 +118,6 @@ body #game-modal.gamebox-plus .gamebox-shell {
   font: inherit;
   text-align: start;
   cursor: pointer;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    box-shadow var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 .gamebox-card-icon {
@@ -134,7 +129,6 @@ body #game-modal.gamebox-plus .gamebox-shell {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft);
 }
 
 .gamebox-card-copy {
@@ -213,23 +207,11 @@ body #game-modal.gamebox-plus .gamebox-shell {
   .gamebox-card:hover {
     border-color: var(--pasidea-primary);
     background: var(--pasidea-card-item-hover);
-    transform: translateY(-2px);
     box-shadow: var(--pasidea-elevation-soft);
-  }
-  .gamebox-card:hover .gamebox-card-icon {
-    transform: scale(1.06);
-  }
-  :root[data-comfort="calm"] .gamebox-card:hover .gamebox-card-icon {
-    transform: none;
   }
   .gamebox-feature:hover {
     background: var(--pasidea-primary-container);
   }
-}
-
-.gamebox-card:active {
-  transform: scale(var(--pasidea-scale-b1-press));
-  transition-duration: var(--pasidea-duration-press);
 }
 
 /* Active Play Workspace */
@@ -336,10 +318,6 @@ body #game-modal.gamebox-plus .game-seg-btn:is(:hover, :not(:hover)) {
   color: var(--pasidea-on-surface);
   font: 700 clamp(0.75rem, 1.8vw, 0.9rem)/1.1 var(--pasidea-font-sans);
   cursor: pointer;
-  transition:
-    transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 #orbit-board button[data-station="true"] {
@@ -367,7 +345,6 @@ body #game-modal.gamebox-plus .game-seg-btn:is(:hover, :not(:hover)) {
 #orbit-board button[data-current="true"] {
   background: var(--pasidea-primary);
   color: var(--pasidea-on-primary);
-  transform: scale(1.04);
 }
 
 /* 2. Snake D-Pad */
@@ -387,10 +364,6 @@ body #game-modal.gamebox-plus .snake-dpad .dpad-btn {
   background: var(--pasidea-primary-container);
   color: var(--pasidea-on-primary-container);
   box-shadow: none;
-  transition: transform var(--pasidea-duration-press) var(--pasidea-ease-bounce-soft);
-}
-body #game-modal.gamebox-plus .snake-dpad .dpad-btn:active {
-  transform: scale(var(--pasidea-scale-b2-press));
 }
 
 /* 3. Sliding Puzzle */
@@ -416,9 +389,6 @@ body #game-modal.gamebox-plus .puzzle-tile:not(.is-blank) {
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
   border-radius: var(--pasidea-radius-md);
   box-shadow: var(--pasidea-elevation-soft);
-  transition:
-    transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 body #game-modal.gamebox-plus .puzzle-tile.is-correct {
@@ -582,7 +552,6 @@ body #game-modal.gamebox-plus #shogi-board.shogi-ban {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 .shogi-cell.last-move {
@@ -737,9 +706,6 @@ body #game-modal.gamebox-plus [data-game-pane="hitblow"].active {
   font-size: clamp(1.5rem, 4vw, 2.25rem);
   font-weight: 800;
   color: var(--pasidea-on-surface-variant);
-  transition:
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft);
 }
 
 .hit-slot[data-filled="true"] {
@@ -750,7 +716,6 @@ body #game-modal.gamebox-plus [data-game-pane="hitblow"].active {
 
 .hit-slot[data-active="true"] {
   border-color: var(--pasidea-primary);
-  transform: translateY(-2px);
 }
 
 body #game-modal.gamebox-plus #hit-form.hit-form {
@@ -783,13 +748,6 @@ body #game-modal.gamebox-plus #hit-form.hit-form {
   font-size: var(--pasidea-text-title);
   font-weight: 700;
   cursor: pointer;
-  transition:
-    transform var(--pasidea-duration-press) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
-}
-
-.hit-key:active:not(:disabled) {
-  transform: scale(var(--pasidea-scale-b2-press));
 }
 
 .hit-key:disabled {
@@ -903,14 +861,6 @@ body #game-modal.gamebox-plus .casual-board button {
   font-family: var(--pasidea-font-expressive);
   font-weight: 800;
   box-shadow: var(--pasidea-elevation-soft);
-  transition:
-    transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
-}
-
-body #game-modal.gamebox-plus .casual-board button:active:not(:disabled) {
-  transform: scale(var(--pasidea-scale-b2-press));
 }
 
 /* Tic-Tac-Toe */
@@ -927,7 +877,6 @@ body #game-modal.gamebox-plus .casual-board-tictactoe button.is-x {
 body #game-modal.gamebox-plus .casual-board-tictactoe button.is-win-cell {
   background: var(--pasidea-primary) !important;
   color: var(--pasidea-on-primary) !important;
-  transform: scale(1.04);
 }
 
 /* Memory Match */
@@ -965,9 +914,6 @@ body #game-modal.gamebox-plus .casual-board-lights button::after {
   background: var(--pasidea-outline-variant);
   margin: auto;
   display: block;
-  transition:
-    transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 body #game-modal.gamebox-plus .casual-board-lights button.is-lit {
   background: var(--pasidea-primary);
@@ -976,7 +922,6 @@ body #game-modal.gamebox-plus .casual-board-lights button.is-lit {
 }
 body #game-modal.gamebox-plus .casual-board-lights button.is-lit::after {
   background: var(--pasidea-on-primary);
-  transform: scale(1.25);
 }
 
 /* Responsive Breakpoints */

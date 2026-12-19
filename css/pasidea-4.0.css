@@ -66,7 +66,7 @@
   /* Lumina (流光) Tokens */
   --pasidea-lumina-color: rgba(255, 255, 255, 0.52);
   --pasidea-lumina-aura: rgba(36, 87, 184, 0.22);
-  --pasidea-lumina-duration: 2.2s;
+  --pasidea-lumina-duration: 0s;
 
   /* 2. Typography */
   --pasidea-font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
@@ -145,38 +145,38 @@
   --pasidea-z-modal: 1000;
   --pasidea-z-toast: 2000;
 
-  /* 8. Motion & Bounce */
+  /* 8. Motion & Bounce (All Animations Disabled) */
   --pasidea-duration-none: 0ms;
-  --pasidea-duration-press: 80ms;
-  --pasidea-duration-hover: 150ms;
-  --pasidea-duration-micro: 180ms;
-  --pasidea-duration-release: 220ms;
-  --pasidea-duration-standard: 240ms;
-  --pasidea-duration-expand: 280ms;
-  --pasidea-duration-morph: 300ms;
-  --pasidea-duration-page: 320ms;
-  --pasidea-duration-expressive: 350ms;
-  --pasidea-duration-shared: 400ms;
-  --pasidea-duration-celebrate: 500ms;
-  --pasidea-duration-signature: 700ms;
+  --pasidea-duration-press: 0ms;
+  --pasidea-duration-hover: 0ms;
+  --pasidea-duration-micro: 0ms;
+  --pasidea-duration-release: 0ms;
+  --pasidea-duration-standard: 0ms;
+  --pasidea-duration-expand: 0ms;
+  --pasidea-duration-morph: 0ms;
+  --pasidea-duration-page: 0ms;
+  --pasidea-duration-expressive: 0ms;
+  --pasidea-duration-shared: 0ms;
+  --pasidea-duration-celebrate: 0ms;
+  --pasidea-duration-signature: 0ms;
 
-  --pasidea-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --pasidea-ease-enter: cubic-bezier(0, 0, 0.2, 1);
-  --pasidea-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --pasidea-ease-bounce-soft: cubic-bezier(0.2, 0.9, 0.3, 1.1);
-  --pasidea-ease-bounce-expressive: cubic-bezier(0.25, 1.2, 0.4, 1);
-  --pasidea-ease-slide: cubic-bezier(0.22, 1, 0.36, 1);
-  --pasidea-ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --pasidea-ease-standard: linear;
+  --pasidea-ease-enter: linear;
+  --pasidea-ease-exit: linear;
+  --pasidea-ease-bounce-soft: linear;
+  --pasidea-ease-bounce-expressive: linear;
+  --pasidea-ease-slide: linear;
+  --pasidea-ease-settle: linear;
 
   --pasidea-scale-rest: 1;
-  --pasidea-scale-b1-press: 0.98;
-  --pasidea-scale-b1-peak: 1.01;
-  --pasidea-scale-b2-press: 0.96;
-  --pasidea-scale-b2-peak: 1.02;
-  --pasidea-scale-b3-press: 0.94;
-  --pasidea-scale-b3-peak: 1.04;
-  --pasidea-scale-b4-press: 0.92;
-  --pasidea-scale-b4-peak: 1.06;
+  --pasidea-scale-b1-press: 1;
+  --pasidea-scale-b1-peak: 1;
+  --pasidea-scale-b2-press: 1;
+  --pasidea-scale-b2-peak: 1;
+  --pasidea-scale-b3-press: 1;
+  --pasidea-scale-b3-peak: 1;
+  --pasidea-scale-b4-press: 1;
+  --pasidea-scale-b4-peak: 1;
 
   --pasidea-slide-micro: 4px;
   --pasidea-slide-small: 8px;
@@ -346,8 +346,8 @@
   --pasidea-ambient-glow: none;
   --pasidea-card-glass: color-mix(in srgb, var(--pasidea-surface-container-low) 90%, transparent);
   --pasidea-card-glass-wallpaper: color-mix(in srgb, var(--pasidea-surface-container-low) 84%, transparent);
-  --pasidea-scale-b2-press: 0.985;
-  --pasidea-scale-b2-peak: 1.005;
+  --pasidea-scale-b2-press: 1;
+  --pasidea-scale-b2-peak: 1;
 }
 
 /* Base Reset & Accessibility */
@@ -438,7 +438,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   color: var(--pasidea-on-surface);
   text-decoration: none;
   font-weight: 600;
-  transition: background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 .pasidea-nav-item[aria-current="page"] {
@@ -544,9 +543,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   border-radius: inherit;
   background: var(--button-bg);
   box-shadow: var(--button-shadow);
-  transition:
-    transform var(--pasidea-duration-release) var(--pasidea-ease-bounce-soft),
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 .pasidea-button-secondary {
@@ -601,12 +597,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   .pasidea-icon-button:not(:disabled):hover .pasidea-button-face {
     background: var(--pasidea-surface-container-high);
   }
-}
-
-.pasidea-button:not(:disabled):not([aria-disabled="true"]):active .pasidea-button-face,
-.pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):active .pasidea-button-face {
-  transform: scale(var(--pasidea-scale-b2-press));
-  transition-duration: var(--pasidea-duration-press);
 }
 
 .pasidea-button:disabled,
@@ -673,7 +663,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   block-size: 100%;
   border-radius: inherit;
   background: var(--pasidea-primary);
-  transition: inline-size var(--pasidea-duration-standard) var(--pasidea-ease-standard);
 }
 
 /* Inputs, Selection, Switch & Disclosure */
@@ -759,9 +748,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
   border-radius: var(--pasidea-radius-lg);
   cursor: pointer;
-  transition:
-    background-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
-    border-radius var(--pasidea-duration-morph) var(--pasidea-ease-standard);
 }
 
 .pasidea-choice-card:has(input:checked) {
@@ -804,7 +790,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   position: relative;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color var(--pasidea-duration-micro) var(--pasidea-ease-standard);
 }
 
 .pasidea-switch::before {
@@ -816,7 +801,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   block-size: 20px;
   border-radius: 50%;
   background: var(--pasidea-outline);
-  transition: transform var(--pasidea-duration-micro) var(--pasidea-ease-bounce-soft);
 }
 
 .pasidea-switch:checked {
@@ -856,7 +840,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   stroke-linecap: round;
   stroke-linejoin: round;
   fill: none;
-  transition: transform var(--pasidea-duration-expand) var(--pasidea-ease-standard);
 }
 
 .pasidea-disclosure[open] .pasidea-chevron {
@@ -896,7 +879,6 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   box-shadow: var(--pasidea-elevation-floating);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--pasidea-duration-hover) var(--pasidea-ease-standard);
 }
 
 .pasidea-toast-region.is-visible {
@@ -909,71 +891,24 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
   background: var(--pasidea-surface-container);
 }
 
-/* Lumina (流光) Animations */
-@keyframes pasidea-lumina-shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
-@keyframes pasidea-lumina-sweep {
-  0% { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
-  35% { opacity: 1; }
-  100% { transform: translateX(220%) skewX(-18deg); opacity: 0; }
-}
-
-@keyframes pasidea-lumina-aura-pulse {
-  0%, 100% { box-shadow: 0 0 0 2px var(--pasidea-lumina-aura); }
-  50% { box-shadow: 0 0 0 5px transparent; }
-}
-
+/* Lumina Utility Classes (Static — Animations Removed) */
 .pasidea-lumina-shimmer,
-.pasidea-lumina-guide {
-  position: relative;
-  overflow: hidden;
-}
-
-.pasidea-lumina-shimmer::after,
-.pasidea-lumina-guide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, var(--pasidea-lumina-color) 50%, transparent 100%);
-  animation: pasidea-lumina-shimmer var(--pasidea-lumina-duration) var(--pasidea-ease-standard) infinite;
-}
-
-.pasidea-lumina-sweep {
-  position: relative;
-  overflow: hidden;
-}
-
-.pasidea-lumina-sweep::after {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: 45%;
-  background: linear-gradient(90deg, transparent, var(--pasidea-lumina-color), transparent);
-  pointer-events: none;
-  animation: pasidea-lumina-sweep var(--pasidea-duration-celebrate) var(--pasidea-ease-standard) 1 both;
-}
-
+.pasidea-lumina-guide,
+.pasidea-lumina-sweep,
 .pasidea-lumina-aura {
-  animation: pasidea-lumina-aura-pulse var(--pasidea-lumina-duration) var(--pasidea-ease-standard) infinite;
+  position: relative;
 }
 
-/* Reduced Motion & Forced Colors */
+/* Global Zero-Animation Rule & Forced Colors */
+*,
+*::before,
+*::after,
 :root[data-motion="reduced"] *,
 :root[data-motion="reduced"] *::before,
 :root[data-motion="reduced"] *::after {
   animation: none !important;
   transition: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+  scroll-behavior: auto !important;
 }
 
 @media (forced-colors: active) {

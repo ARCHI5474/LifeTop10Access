@@ -164,17 +164,10 @@ body .dashboard-header :is(a, button):not(:disabled):active { scale: .97 .95; tr
 :root.reduce-motion body .dashboard-header :is(a, button) { transition: none !important; }
 :root.reduce-motion body :is(.glass-card, .hero-section):active { scale: none !important; }
 /* Content lands softly without moving surrounding layout. */
-@keyframes soft-content-in {
-    0% { opacity: .35; transform: translateY(6px); }
-    70% { opacity: 1; transform: translateY(-1px); }
-    100% { opacity: 1; transform: translateY(0); }
-}
+
 body .switch .slider { transition: scale 340ms var(--gummy-spring), background-color 180ms ease; }
 /* A fitted game workspace cannot translate beyond its clipping boundary. */
-@keyframes game-content-settle {
-    from { opacity: .35; scale: .992; }
-    to { opacity: 1; scale: 1; }
-}
+
 body .game-pane.active { animation: game-content-settle 240ms ease-out both !important; }
 :root.reduce-motion body .game-pane.active { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {

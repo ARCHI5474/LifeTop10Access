@@ -448,11 +448,7 @@
     box-shadow: 0 0 8px #38bdf8;
 }
 
-@keyframes discFlip {
-    0% { transform: scaleX(0.1) scaleY(0.9); }
-    60% { transform: scaleX(1.08) scaleY(1.04); }
-    100% { transform: scaleX(1) scaleY(1); }
-}
+
 
 .othello-valid-hint {
     width: 56%;
