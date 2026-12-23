@@ -34,8 +34,16 @@ export function switchClockToolTab(tool) {
     if (swBtn) swBtn.tabIndex = tool === 'stopwatch' ? 0 : -1;
     const activePane = tool === 'timer' ? timerPane : swPane;
     const inactivePane = tool === 'timer' ? swPane : timerPane;
-    inactivePane?.classList.remove('active', 'pds4-slide-enter');
-    activePane?.classList.add('active');
+    if (inactivePane) {
+        inactivePane.classList?.remove?.('active', 'pds4-slide-enter');
+        inactivePane.inert = true;
+        inactivePane.setAttribute?.('aria-hidden', 'true');
+    }
+    if (activePane) {
+        activePane.classList?.add?.('active');
+        activePane.inert = false;
+        activePane.setAttribute?.('aria-hidden', 'false');
+    }
     if (tool === 'timer') {
         timerBtn?.classList.add('active');
         swBtn?.classList.remove('active');

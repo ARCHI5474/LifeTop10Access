@@ -1,8 +1,20 @@
-/* All animations disabled in LifeTop10 LTS Access */
-*,
-*::before,
-*::after {
-    animation: none !important;
-    transition: none !important;
+/* Pasidea Loom 1.0 (Gen-6) — Reduced Motion Guard (LOOM-MOT-002) */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

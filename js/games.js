@@ -1,4 +1,5 @@
 /* LifeTop - GameBox */
+import { suspendFeaturedGames, activateFeaturedGame } from './featured-games.js?v=1.0';
 
 const GAME_STATS_KEY = 'lifetop_v4_game_stats';
 
@@ -30,15 +31,18 @@ let activeGame = 'snake'; // 'snake' | 'puzzle' | 'othello'
 export function suspendGames() {
     pauseSnakeGame();
     stopPuzzleTimer();
+    suspendFeaturedGames();
 }
 
 export function switchGameTab(gameId) {
-    if (!['orbit', 'snake', 'puzzle', 'othello', 'go', 'shogi', 'hitblow', 'tictactoe', 'memory', 'lights'].includes(gameId)) return;
+    if (!['chess', 'sudoku', 'orbit', 'snake', 'puzzle', 'othello', 'go', 'shogi', 'hitblow', 'tictactoe', 'memory', 'lights'].includes(gameId)) return;
     activeGame = gameId;
     const rules = {
+        chess: '8×8の国際標準ルール対局。駒をクリックして緑の印へ移動します。キャスリング・アンパッサン・プロモーション（昇格選択）・王手/詰み/ステイルメイトを完全判定。3段階AIまたは2人対局を選べます。',
+        sudoku: '縦・横・3×3ブロックすべてに1〜9を重複なく入れます。全問一意解を保証。「候補メモ」をON（またはNキー）にするとマス内に候補数字をメモでき、確定入力時は同じ行・列・ブロックのメモを自動消去します。',
         orbit: '\u4e0a\u4e0b\u5de6\u53f3\u306b1\u30de\u30b9\u305a\u3064\u9032\u307f\u3001\u4e2d\u7d991\u3001\u4e2d\u7d992\u3001\u51fa\u53e3\u306e\u9806\u306b\u901a\u308a\u307e\u3059\u3002\u969c\u5bb3\u7269\u3068\u901a\u904e\u6e08\u307f\u306e\u30de\u30b9\u306b\u306f\u9032\u3081\u307e\u305b\u3093\u3002\u30ad\u30fc\u30dc\u30fc\u30c9\u306f\u77e2\u5370\u3067\u9078\u3073Enter\u3067\u9032\u307f\u307e\u3059\u3002',
-        tictactoe: '2人対戦。交互に○と×を置き、縦・横・斜めに3つ並べると勝ち。全マスが埋まると引き分けです。',
-        memory: '2枚ずつカードを開き、同じ記号をそろえます。異なるペアは0.9秒後に閉じます。すべてそろえるとクリアです。',
+        tictactoe: '2人またはAI対戦。交互に○と×を置き、縦・横・斜めに3つ並べると勝ち。全マスが埋まると引き分けです。',
+        memory: '2枚ずつカードを開き、同じ記号をそろえます。異なるペアは自動で閉じます。すべてそろえるとクリアです。',
         lights: '押したマスと上下左右が反転します。明るいマスをすべて消すとクリア。必ず解ける配置で出題します。',
         snake: '方向キー・WASDまたは画面の方向ボタンで操作します。エサを集め、壁や自分の体を避けましょう。スペースで一時停止。',
         puzzle: '数字を左上から順に並べます。空白と同じ行・列のタイルを押すとまとめてスライドできます。',
@@ -51,6 +55,8 @@ export function switchGameTab(gameId) {
     if (ruleText) ruleText.textContent = rules[gameId];
 
     if (gameId !== 'snake') pauseSnakeGame();
+    if (gameId !== 'puzzle') stopPuzzleTimer();
+    if (gameId !== 'chess' && gameId !== 'sudoku') suspendFeaturedGames();
 
     document.querySelectorAll?.('[data-game-pane]')?.forEach?.(pane => {
         const isTarget = pane.dataset.gamePane === gameId;
@@ -70,6 +76,8 @@ export function switchGameTab(gameId) {
     } else if (gameId === 'othello') {
         if (!othelloState.initialized) initOthelloGame();
         else renderOthelloBoard();
+    } else if (gameId === 'chess' || gameId === 'sudoku') {
+        activateFeaturedGame(gameId);
     }
 }
 

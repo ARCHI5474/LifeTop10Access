@@ -257,25 +257,28 @@ export function renderBookmarks() {
         const card = document.querySelector('.bookmark-card');
         card?.classList?.remove?.('edit-mode');
         syncEditButtonState(editBtn, false);
-        
-        if (addBtn?.style) addBtn.style.display = 'none';
-        if (addFolderBtn?.style) addFolderBtn.style.display = 'none';
-        if (actionsRow?.style) actionsRow.style.display = 'none';
-        if (editBtn?.style) editBtn.style.display = 'none';
+
+        actionsRow?.classList?.add?.('is-inactive-tab');
+        if (actionsRow) actionsRow.inert = true;
+        actionsRow?.setAttribute?.('aria-hidden', 'true');
         if (folderBar) {
             folderBar.hidden = true;
             folderBar.innerHTML = '';
         }
     } else {
+        actionsRow?.classList?.remove?.('is-inactive-tab');
+        if (actionsRow) actionsRow.inert = false;
+        actionsRow?.setAttribute?.('aria-hidden', 'false');
         if (addBtn?.style) addBtn.style.display = '';
-        if (actionsRow?.style) actionsRow.style.display = '';
         if (editBtn?.style) editBtn.style.display = '';
         syncEditButtonState(editBtn, bookmarkEditMode);
     }
 
     const activeFolder = currentBookmarkTab === "ブックマーク" ? getActiveFolder() : null;
-    if (addFolderBtn?.style) {
-        addFolderBtn.style.display = (currentBookmarkTab === "ブックマーク" && !activeFolder) ? '' : 'none';
+    if (addFolderBtn) {
+        const hideFolderCreate = currentBookmarkTab === "ブックマーク" && Boolean(activeFolder);
+        addFolderBtn.classList?.toggle?.('is-hidden-control', hideFolderCreate);
+        addFolderBtn.disabled = hideFolderCreate;
     }
 
     if (folderBar) {
@@ -572,15 +575,32 @@ export function scrollTabs(distance) {
     }
 }
 
+function syncFolderLivePreview() {
+    const titleInput = document.getElementById('bookmark-title-input');
+    const liveName = document.getElementById('bm-folder-live-name');
+    if (!liveName) return;
+    const val = (titleInput?.value || '').trim();
+    liveName.textContent = val || '新しいフォルダ';
+}
+
 function syncDialogModeUI(mode) {
     dialogMode = mode === 'folder' ? 'folder' : 'link';
     const titleEl = document.getElementById('bookmark-dialog-title');
+    const linkPane = document.getElementById('bm-mode-pane-link');
+    const folderPane = document.getElementById('bm-mode-pane-folder');
     const urlFieldWrap = document.getElementById('bookmark-url-field-wrap');
     const folderSelectWrap = document.getElementById('bookmark-folder-select-wrap');
     const urlInput = document.getElementById('bookmark-url-input');
     const titleLabel = document.getElementById('bookmark-title-label');
     const titleInput = document.getElementById('bookmark-title-input');
     const folderSelect = document.getElementById('bookmark-folder-select');
+    const submitLabel = document.getElementById('bookmark-dialog-submit-label');
+    const errorEl = document.getElementById('bookmark-dialog-error');
+
+    if (titleInput && !titleInput.dataset?.previewBound) {
+        if (titleInput.dataset) titleInput.dataset.previewBound = 'true';
+        titleInput.addEventListener?.('input', syncFolderLivePreview);
+    }
 
     document.querySelectorAll?.('[data-bm-dialog-mode]')?.forEach?.(btn => {
         const active = btn.dataset.bmDialogMode === dialogMode;
@@ -588,30 +608,48 @@ function syncDialogModeUI(mode) {
         btn.setAttribute?.('aria-selected', String(active));
     });
 
-    if (dialogMode === 'folder') {
+    if (errorEl) errorEl.textContent = '';
+    urlInput?.removeAttribute?.('aria-invalid');
+
+    const isFolder = dialogMode === 'folder';
+    if (linkPane) {
+        linkPane.classList?.toggle?.('active', !isFolder);
+        linkPane.inert = isFolder;
+        linkPane.setAttribute?.('aria-hidden', String(isFolder));
+    }
+    if (folderPane) {
+        folderPane.classList?.toggle?.('active', isFolder);
+        folderPane.inert = !isFolder;
+        folderPane.setAttribute?.('aria-hidden', String(!isFolder));
+    }
+
+    if (isFolder) {
         if (titleEl) titleEl.textContent = 'フォルダを作成';
         if (titleLabel) titleLabel.textContent = 'フォルダ名';
         if (titleInput) titleInput.placeholder = '例: 仕事・よく使うツール';
-        if (urlFieldWrap) urlFieldWrap.hidden = true;
-        if (folderSelectWrap) folderSelectWrap.hidden = true;
         if (urlInput) urlInput.required = false;
+        if (submitLabel) submitLabel.textContent = 'フォルダを作成';
+        syncFolderLivePreview();
     } else {
         if (titleEl) titleEl.textContent = 'Quickアクセスを追加';
         if (titleLabel) titleLabel.textContent = 'サイト名';
         if (titleInput) titleInput.placeholder = '例: Notion';
         if (urlFieldWrap) urlFieldWrap.hidden = false;
+        if (folderSelectWrap) folderSelectWrap.hidden = false;
         if (urlInput) urlInput.required = true;
+        if (submitLabel) submitLabel.textContent = 'サイトを追加';
 
         const folders = getUserFolders();
-        if (folderSelect && folderSelectWrap) {
+        if (folderSelect) {
             if (folders.length > 0) {
-                folderSelectWrap.hidden = false;
+                folderSelect.disabled = false;
                 folderSelect.innerHTML = `<option value="">なし（メイン一覧）</option>` +
                     folders.map(f => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.title)}</option>`).join('');
                 folderSelect.value = activeFolderId || '';
             } else {
-                folderSelectWrap.hidden = true;
-                folderSelect.innerHTML = '<option value="">なし</option>';
+                folderSelect.disabled = false;
+                folderSelect.innerHTML = '<option value="">なし（メイン一覧 · フォルダ未作成）</option>';
+                folderSelect.value = '';
             }
         }
     }

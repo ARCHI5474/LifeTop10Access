@@ -60,24 +60,24 @@ export function confirmDialog({
         const id = ++dialogSeq;
         const trigger = document.activeElement;
         const dialog = document.createElement('dialog');
-        dialog.className = 'pasidea-dialog pds4-modal-dialog';
+        dialog.className = 'pasidea-dialog loom-float pds4-modal-dialog';
         dialog.setAttribute('aria-labelledby', `pds4-confirm-title-${id}`);
         if (message) dialog.setAttribute('aria-describedby', `pds4-confirm-desc-${id}`);
 
         const confirmClass = danger
-            ? 'pasidea-button pasidea-button-danger'
-            : 'pasidea-button pasidea-button-primary';
+            ? 'loom-button pasidea-button pasidea-button-danger'
+            : 'loom-button pasidea-button pasidea-button-primary';
 
         dialog.innerHTML = `
             <div class="pasidea-stack">
                 <h2 id="pds4-confirm-title-${id}" class="pasidea-title">${escapeHtml(title)}</h2>
                 ${message ? `<p id="pds4-confirm-desc-${id}" class="pasidea-body">${escapeHtml(message)}</p>` : ''}
                 <form method="dialog" class="pasidea-actions pds4-dialog-actions">
-                    <button type="submit" value="cancel" class="pasidea-button pasidea-button-text">
-                        <span class="pasidea-button-face">${escapeHtml(cancelLabel)}</span>
+                    <button type="submit" value="cancel" class="loom-button pasidea-button pasidea-button-text">
+                        <span class="loom-button-face pasidea-button-face">${escapeHtml(cancelLabel)}</span>
                     </button>
                     <button type="submit" value="confirm" class="${confirmClass}">
-                        <span class="pasidea-button-face">${escapeHtml(confirmLabel)}</span>
+                        <span class="loom-button-face pasidea-button-face">${escapeHtml(confirmLabel)}</span>
                     </button>
                 </form>
             </div>
@@ -121,7 +121,7 @@ export function promptDialog({
         const id = ++dialogSeq;
         const trigger = document.activeElement;
         const dialog = document.createElement('dialog');
-        dialog.className = 'pasidea-dialog pds4-modal-dialog';
+        dialog.className = 'pasidea-dialog loom-float pds4-modal-dialog';
         dialog.setAttribute('aria-labelledby', `pds4-prompt-title-${id}`);
         if (message) dialog.setAttribute('aria-describedby', `pds4-prompt-desc-${id}`);
 
@@ -143,11 +143,11 @@ export function promptDialog({
                 ${message ? `<p id="pds4-prompt-desc-${id}" class="pasidea-body">${escapeHtml(message)}</p>` : ''}
                 ${fieldHtml}
                 <div class="pasidea-actions pds4-dialog-actions">
-                    <button type="button" data-prompt-cancel class="pasidea-button pasidea-button-text">
-                        <span class="pasidea-button-face">${escapeHtml(cancelLabel)}</span>
+                    <button type="button" data-prompt-cancel class="loom-button pasidea-button pasidea-button-text">
+                        <span class="loom-button-face pasidea-button-face">${escapeHtml(cancelLabel)}</span>
                     </button>
-                    <button type="submit" class="pasidea-button pasidea-button-primary">
-                        <span class="pasidea-button-face">${escapeHtml(confirmLabel)}</span>
+                    <button type="submit" class="loom-button pasidea-button pasidea-button-primary">
+                        <span class="loom-button-face pasidea-button-face">${escapeHtml(confirmLabel)}</span>
                     </button>
                 </div>
             </form>

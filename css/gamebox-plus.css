@@ -1,25 +1,36 @@
-/* GameBox + — Pasidea DesignSystem 4.0 (PDS4) Full Mini-Game Suite
-   Strictly adheres to PDS4-COL-001 (only --pasidea-* tokens, zero raw hex/rgb). */
+/* GameBox + — Pasidea Loom 1.0 (Gen-6) Full Mini-Game Suite
+   Strictly adheres to LOOM-COL-001 (100% --loom-* OKLCH tokens, zero raw hex/rgb/hsl)
+   and LOOM-LAY-001 / LOOM-LAY-002 (@container driven, zero numeric z-index). */
 
 body #game-modal.gamebox-plus {
-  --gamebox-gap: var(--pasidea-space-16);
+  --gamebox-gap: var(--loom-space-16);
+  --loom-chess-frame: oklch(32% 0.036 62);
+  --loom-chess-sq-light: oklch(91.5% 0.028 84);
+  --loom-chess-sq-dark: oklch(56% 0.058 66);
+  --loom-chess-sq-last-light: oklch(88% 0.095 92);
+  --loom-chess-sq-last-dark: oklch(64% 0.095 86);
+  --loom-chess-piece-w: oklch(99% 0.008 86);
+  --loom-chess-piece-w-shadow: oklch(16% 0.02 250 / 88%);
+  --loom-chess-piece-b: oklch(18% 0.02 255);
+  --loom-chess-piece-b-halo: oklch(98% 0.008 86 / 82%);
   inset: 0 !important;
   top: 0 !important;
   bottom: 0 !important;
   position: fixed !important;
+  z-index: var(--loom-z-float);
   margin: auto !important;
   padding: 0 !important;
-  width: min(1100px, calc(100vw - 2 * var(--gamebox-gap))) !important;
+  width: min(1160px, calc(100vw - 2 * var(--gamebox-gap))) !important;
   max-width: none !important;
-  height: min(840px, calc(var(--visual-height, 100dvh) - 2 * var(--gamebox-gap))) !important;
+  height: min(860px, calc(var(--visual-height, 100dvh) - 2 * var(--gamebox-gap))) !important;
   max-height: none !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
-  border-radius: var(--pasidea-radius-xl);
-  background: var(--pasidea-overlay-glass);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  border-radius: var(--loom-radius-xl);
+  background: var(--loom-float);
   backdrop-filter: blur(24px) saturate(135%);
   -webkit-backdrop-filter: blur(24px) saturate(135%);
-  color: var(--pasidea-on-surface);
-  box-shadow: var(--pasidea-elevation-overlay);
+  color: var(--loom-ink);
+  box-shadow: var(--loom-shadow-float);
   overflow: hidden;
 }
 
@@ -56,76 +67,202 @@ body #game-modal.gamebox-plus .gamebox-shell {
 .gamebox-bar-actions {
   display: flex;
   align-items: center;
-  gap: var(--pasidea-space-12);
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+}
+
+.gamebox-brand-mark {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: var(--loom-sheen);
+}
+
+.gamebox-brand-mark[hidden] {
+  display: none !important;
+}
+
+.gamebox-title-stack {
   min-inline-size: 0;
 }
 
 .gamebox-bar h2 {
   margin: 0;
-  font-family: var(--pasidea-font-expressive);
-  font-size: clamp(1.25rem, 3.2vw, 1.625rem);
+  font-family: var(--loom-font-display);
+  font-size: clamp(1.25rem, 3vw, 1.55rem);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.gamebox-bar h2 span { color: var(--pasidea-primary); }
+.gamebox-bar h2 span { color: var(--loom-accent); }
+
+.gamebox-summary-badge {
+  white-space: nowrap;
+}
 
 .gamebox-back-btn > .pasidea-button-face,
 .gamebox-rules-btn > .pasidea-button-face {
-  padding-inline: var(--pasidea-space-16) !important;
+  padding-inline: var(--loom-space-16) !important;
 }
 
-/* Catalog Screen & Sliding Genre Tabs */
+/* Catalog Screen & Container-Driven Grid (LOOM-LAY-001) */
 .gamebox-catalog {
+  container-type: inline-size;
+  container-name: gamebox-catalog;
   display: flex;
   flex-direction: column;
-  gap: var(--pasidea-space-16);
+  gap: var(--loom-space-20);
   min-height: 0;
   flex: 1 1 0;
   overflow: auto;
-  padding: var(--pasidea-space-4);
+  padding: var(--loom-space-4);
 }
 
-.gamebox-intro {
+.gamebox-hero-banner {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: var(--pasidea-space-12);
+  gap: var(--loom-space-16);
+  padding: var(--loom-space-16) var(--loom-space-20);
+  border-radius: var(--loom-radius-lg);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  background:
+    radial-gradient(ellipse 70% 90% at 0% 0%, oklch(from var(--loom-accent) l c h / 14%), transparent 68%),
+    var(--loom-weave-subtle);
+}
+
+.gamebox-hero-copy {
+  display: grid;
+  gap: var(--loom-space-4);
+  flex: 1 1 300px;
+  min-inline-size: 0;
+}
+
+.gamebox-eyebrow {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--loom-accent);
+}
+
+.gamebox-hero-heading {
+  margin: 0;
+  font-family: var(--loom-font-display);
+  font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+  font-weight: 700;
+  color: var(--loom-ink);
+  line-height: 1.3;
+}
+
+.gamebox-hero-sub {
+  margin: 0;
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.5;
 }
 
 .gamebox-filter-tabs {
-  inline-size: min(100%, 480px);
+  inline-size: min(100%, 460px);
+  flex: 0 1 460px;
+}
+
+.gamebox-section {
+  display: grid;
+  gap: var(--loom-space-12);
+}
+
+.gamebox-section[hidden] {
+  display: none !important;
+}
+
+.gamebox-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+  padding-inline: var(--loom-space-4);
+}
+
+.gamebox-section-title {
+  margin: 0;
+  font-size: var(--loom-text-heading);
+  font-weight: 700;
+  color: var(--loom-ink);
+}
+
+.gamebox-section-caption {
+  font-size: var(--loom-text-caption);
+  font-weight: 600;
+  color: var(--loom-ink-muted);
+}
+
+.gamebox-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--loom-space-16);
 }
 
 .gamebox-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--pasidea-space-12);
+  gap: var(--loom-space-12);
+}
+
+@container gamebox-catalog (max-width: 780px) {
+  .gamebox-featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gamebox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container gamebox-catalog (max-width: 500px) {
+  .gamebox-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .gamebox-card {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: flex-start;
-  gap: var(--pasidea-space-16);
-  min-block-size: 112px;
-  padding: var(--pasidea-space-16);
-  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
-  border-radius: var(--pasidea-radius-lg);
-  background: var(--pasidea-card-item-glass);
-  color: var(--pasidea-on-surface);
+  align-items: stretch;
+  gap: var(--loom-space-16);
+  min-block-size: 120px;
+  padding: var(--loom-space-16);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  border-radius: var(--loom-radius-lg);
+  background: var(--loom-item-glass);
+  color: var(--loom-ink);
   font: inherit;
   text-align: start;
   cursor: pointer;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease,
+    box-shadow var(--loom-duration-hover) ease;
+}
+
+.gamebox-card:active {
+  transform: scale(0.985);
 }
 
 .gamebox-card-icon {
   inline-size: 48px;
   block-size: 48px;
-  border-radius: var(--pasidea-radius-md);
-  background: var(--pasidea-primary-container);
-  color: var(--pasidea-on-primary-container);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -134,7 +271,7 @@ body #game-modal.gamebox-plus .gamebox-shell {
 .gamebox-card-copy {
   display: flex;
   flex-direction: column;
-  gap: var(--pasidea-space-4);
+  gap: var(--loom-space-8);
   min-inline-size: 0;
 }
 
@@ -142,75 +279,124 @@ body #game-modal.gamebox-plus .gamebox-shell {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--pasidea-space-8);
+  gap: var(--loom-space-8);
 }
 
 .gamebox-card-head strong {
-  font-size: var(--pasidea-text-heading);
+  font-size: var(--loom-text-heading);
   font-weight: 700;
+  line-height: 1.25;
 }
 
 .gamebox-card-tag {
-  padding: 2px var(--pasidea-space-8);
-  border-radius: var(--pasidea-radius-full);
-  background: var(--pasidea-surface-container-high);
-  color: var(--pasidea-on-surface-variant);
-  font-size: var(--pasidea-text-caption);
+  padding: 2px var(--loom-space-8);
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink-muted);
+  font-size: var(--loom-text-caption);
   font-weight: 600;
   white-space: nowrap;
 }
 
 .gamebox-card-desc {
-  color: var(--pasidea-on-surface-variant);
-  font-size: var(--pasidea-text-caption);
-  line-height: 1.45;
+  color: var(--loom-ink-muted);
+  font-size: var(--loom-text-caption);
+  line-height: 1.5;
+  flex: 1 1 auto;
+}
+
+.gamebox-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+  padding-block-start: var(--loom-space-4);
+  border-block-start: var(--loom-border-width) solid oklch(from var(--loom-line) l c h / 45%);
 }
 
 .gamebox-card-record {
-  margin-block-start: var(--pasidea-space-4);
-  font-family: var(--pasidea-font-mono);
-  font-size: var(--pasidea-text-caption);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
   font-weight: 600;
-  color: var(--pasidea-primary);
+  color: var(--loom-ink-muted);
 }
 
-.gamebox-feature {
-  grid-column: 1 / -1;
+.gamebox-card-record.is-achieved {
+  color: var(--loom-accent);
+  font-weight: 700;
+}
+
+.gamebox-card-cta {
+  display: inline-flex;
   align-items: center;
-  background: var(--pasidea-primary-container);
-  color: var(--pasidea-on-primary-container);
-  border-color: var(--pasidea-primary);
+  gap: 4px;
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  color: var(--loom-accent);
+  white-space: nowrap;
 }
 
-.gamebox-feature .gamebox-card-icon {
+.gamebox-card-cta > .material-symbols-outlined {
+  font-size: 16px;
+  transition: transform var(--loom-duration-tactile) var(--loom-spring-tactile);
+}
+
+/* Flagship Showcase Cards for Grand Chess & Sudoku Master */
+.gamebox-showcase {
+  min-block-size: 152px;
+  padding: var(--loom-space-20);
+  background:
+    radial-gradient(ellipse 80% 80% at 100% 0%, oklch(from var(--loom-accent) l c h / 18%), transparent 68%),
+    var(--loom-weave);
+  border: 1.5px solid oklch(from var(--loom-accent) l c h / 45%);
+  box-shadow: var(--loom-shadow-weave);
+}
+
+.gamebox-showcase .gamebox-card-icon {
   inline-size: 56px;
   block-size: 56px;
-  background: var(--pasidea-primary);
-  color: var(--pasidea-on-primary);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  box-shadow: var(--loom-sheen);
 }
 
-.gamebox-feature .gamebox-card-head strong {
-  font-size: var(--pasidea-text-title);
+.gamebox-showcase-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--loom-space-8);
 }
 
-.gamebox-feature .gamebox-card-desc,
-.gamebox-feature .gamebox-card-record {
-  color: var(--pasidea-on-primary-container);
+.gamebox-crown-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--loom-space-8);
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
 }
 
-.gamebox-feature .gamebox-card-tag {
-  background: var(--pasidea-primary);
-  color: var(--pasidea-on-primary);
+.gamebox-showcase .gamebox-card-head strong {
+  font-family: var(--loom-font-display);
+  font-size: var(--loom-text-title);
 }
 
 @media (hover: hover) {
   .gamebox-card:hover {
-    border-color: var(--pasidea-primary);
-    background: var(--pasidea-card-item-hover);
-    box-shadow: var(--pasidea-elevation-soft);
+    border-color: var(--loom-accent);
+    background: var(--loom-item-hover);
+    box-shadow: var(--loom-shadow-raised);
   }
-  .gamebox-feature:hover {
-    background: var(--pasidea-primary-container);
+  .gamebox-showcase:hover {
+    background:
+      radial-gradient(ellipse 85% 85% at 100% 0%, oklch(from var(--loom-accent) l c h / 24%), transparent 70%),
+      var(--loom-weave);
+  }
+  .gamebox-card:hover .gamebox-card-cta > .material-symbols-outlined {
+    transform: translateX(3px);
   }
 }
 
@@ -476,7 +662,8 @@ body #game-modal.gamebox-plus #go-board.go-goban {
 .go-cell::after {
   content: "";
   position: absolute;
-  background: var(--pasidea-board-wood-line);
+  z-index: var(--loom-z-canvas);
+  background: var(--loom-board-wood-line);
   pointer-events: none;
 }
 
@@ -502,20 +689,20 @@ body #game-modal.gamebox-plus #go-board.go-goban {
 
 .go-star {
   position: relative;
-  z-index: 1;
+  z-index: var(--loom-z-weave);
   inline-size: 7px;
   block-size: 7px;
-  border-radius: var(--pasidea-radius-full);
-  background: var(--pasidea-board-wood-line);
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-board-wood-line);
 }
 
 .go-stone {
   position: relative;
-  z-index: 2;
+  z-index: var(--loom-z-weave);
   inline-size: 82%;
   block-size: 82%;
-  border-radius: var(--pasidea-radius-full);
-  box-shadow: var(--pasidea-stone-shadow);
+  border-radius: var(--loom-radius-full);
+  box-shadow: var(--loom-stone-shadow);
   display: grid;
   place-items: center;
 }
@@ -924,8 +1111,461 @@ body #game-modal.gamebox-plus .casual-board-lights button.is-lit::after {
   background: var(--pasidea-on-primary);
 }
 
+/* 9. Authentic Game 1: Grand Chess (本格チェス 8×8) */
+body #game-modal.gamebox-plus .chess-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--loom-space-8);
+}
+
+.chess-player-strip {
+  inline-size: min(100%, 468px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+  padding: var(--loom-space-8) var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-line);
+  transition: border-color var(--loom-duration-hover) ease, background-color var(--loom-duration-hover) ease;
+}
+
+.chess-player-strip.is-active-turn {
+  border-color: var(--loom-accent);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+}
+
+.chess-player-badge {
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.chess-captured-tray {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  text-align: end;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chess-material-diff {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  color: var(--loom-accent);
+}
+
+.chess-board-frame {
+  position: relative;
+  inline-size: min(100%, 468px);
+  aspect-ratio: 1;
+  padding: 6px;
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-chess-frame);
+  box-shadow: var(--loom-shadow-raised);
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: var(--loom-radius-xs);
+  overflow: hidden;
+}
+
+.chess-cell {
+  position: relative;
+  border: 0;
+  padding: 0;
+  min-inline-size: 0;
+  min-block-size: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chess-cell.is-light {
+  background: var(--loom-chess-sq-light);
+}
+
+.chess-cell.is-dark {
+  background: var(--loom-chess-sq-dark);
+}
+
+.chess-cell.is-light.is-last-move {
+  background: var(--loom-chess-sq-last-light);
+}
+
+.chess-cell.is-dark.is-last-move {
+  background: var(--loom-chess-sq-last-dark);
+}
+
+.chess-cell.is-selected {
+  background: var(--loom-accent) !important;
+}
+
+.chess-cell.is-in-check {
+  background: var(--loom-danger) !important;
+}
+
+.chess-cell.is-legal-move::after {
+  content: "";
+  position: absolute;
+  z-index: var(--loom-z-weave);
+  inline-size: 30%;
+  block-size: 30%;
+  border-radius: var(--loom-radius-full);
+  background: oklch(24% 0.04 var(--loom-hue) / 48%);
+  pointer-events: none;
+}
+
+.chess-cell.is-legal-capture::after {
+  content: "";
+  position: absolute;
+  z-index: var(--loom-z-weave);
+  inset: 7%;
+  border-radius: var(--loom-radius-full);
+  border: 3.5px solid var(--loom-accent);
+  pointer-events: none;
+}
+
+.chess-piece {
+  position: relative;
+  z-index: var(--loom-z-canvas);
+  font-size: clamp(1.5rem, 4.3vw, 2.35rem);
+  line-height: 1;
+  transition: transform var(--loom-duration-tactile) var(--loom-spring-tactile);
+}
+
+.chess-piece-w {
+  color: var(--loom-chess-piece-w);
+  filter:
+    drop-shadow(0 1px 0 var(--loom-chess-piece-w-shadow))
+    drop-shadow(0 -1px 0 var(--loom-chess-piece-w-shadow))
+    drop-shadow(1px 0 0 var(--loom-chess-piece-w-shadow))
+    drop-shadow(-1px 0 0 var(--loom-chess-piece-w-shadow))
+    drop-shadow(0 2px 3px oklch(0% 0 0 / 32%));
+}
+
+.chess-piece-b {
+  color: var(--loom-chess-piece-b);
+  filter:
+    drop-shadow(0 1px 0 var(--loom-chess-piece-b-halo))
+    drop-shadow(0 -1px 0 var(--loom-chess-piece-b-halo))
+    drop-shadow(1px 0 0 var(--loom-chess-piece-b-halo))
+    drop-shadow(-1px 0 0 var(--loom-chess-piece-b-halo))
+    drop-shadow(0 2px 3px oklch(0% 0 0 / 28%));
+}
+
+.chess-coord {
+  position: absolute;
+  font-family: var(--loom-font-mono);
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.chess-cell.is-light .chess-coord { color: var(--loom-chess-sq-dark); }
+.chess-cell.is-dark .chess-coord { color: var(--loom-chess-sq-light); }
+.chess-cell.is-selected .chess-coord { color: var(--loom-on-accent); }
+
+.chess-coord-rank {
+  inset-block-start: 3px;
+  inset-inline-start: 4px;
+}
+
+.chess-coord-file {
+  inset-block-end: 2px;
+  inset-inline-end: 4px;
+}
+
+.chess-promo-picker {
+  position: absolute;
+  z-index: var(--loom-z-float);
+  inset: auto var(--loom-space-12) var(--loom-space-12) var(--loom-space-12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--loom-space-8);
+  padding: var(--loom-space-12);
+  border-radius: var(--loom-radius-lg);
+  background: var(--loom-float-solid);
+  border: 2px solid var(--loom-accent);
+  box-shadow: var(--loom-shadow-float);
+}
+
+.chess-promo-picker[hidden] {
+  display: none !important;
+}
+
+.chess-promo-btn,
+.chess-promo-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--loom-space-4);
+  min-block-size: 42px;
+  padding: var(--loom-space-8) var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.chess-promo-btn .chess-piece {
+  font-size: 1.35rem;
+}
+
+.chess-promo-btn:hover {
+  border-color: var(--loom-accent);
+  background: var(--loom-accent-soft);
+}
+
+.chess-history-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-4);
+  padding: var(--loom-space-8) var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-line);
+  min-block-size: 108px;
+  max-block-size: 156px;
+}
+
+.chess-history-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chess-move-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  display: grid;
+  gap: 2px;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+}
+
+.chess-move-pair {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--loom-space-8);
+  padding: 2px var(--loom-space-4);
+  border-radius: var(--loom-radius-xs);
+}
+
+.chess-move-pair:nth-child(odd) {
+  background: var(--loom-weave-subtle);
+}
+
+.chess-move-num {
+  color: var(--loom-ink-muted);
+}
+
+.chess-move-san {
+  font-weight: 600;
+  color: var(--loom-ink);
+}
+
+.chess-move-empty {
+  color: var(--loom-ink-muted);
+  padding: var(--loom-space-8) 0;
+  text-align: center;
+  font-family: var(--loom-font-sans);
+}
+
+/* 10. Authentic Game 2: Sudoku Master (本格数独 9×9) */
+body #game-modal.gamebox-plus .sudoku-stage-wrap {
+  display: grid;
+  place-items: center;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  inline-size: min(100%, 468px);
+  aspect-ratio: 1;
+  border: 2.5px solid var(--loom-ink);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  box-shadow: var(--loom-shadow-raised);
+  overflow: hidden;
+}
+
+.sudoku-cell {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-inline-end: 1px solid var(--loom-line);
+  border-block-end: 1px solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-accent);
+  font-family: var(--loom-font-mono);
+  font-size: clamp(1rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sudoku-cell:nth-child(9n) {
+  border-inline-end: 0;
+}
+
+.sudoku-cell:nth-child(n + 73) {
+  border-block-end: 0;
+}
+
+.sudoku-cell[data-box-right="true"] {
+  border-inline-end: 2.5px solid var(--loom-ink);
+}
+
+.sudoku-cell[data-box-bottom="true"] {
+  border-block-end: 2.5px solid var(--loom-ink);
+}
+
+.sudoku-cell[data-given="true"] {
+  color: var(--loom-ink);
+  background: oklch(from var(--loom-weave-subtle) l c h / 65%);
+  font-weight: 800;
+}
+
+.sudoku-cell[data-peer="true"] {
+  background: var(--loom-weave-subtle);
+}
+
+.sudoku-cell[data-same="true"] {
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+}
+
+.sudoku-cell[data-conflict="true"],
+.sudoku-cell.is-conflict {
+  background: var(--loom-danger-soft) !important;
+  color: var(--loom-danger) !important;
+}
+
+.sudoku-cell[data-selected="true"] {
+  background: var(--loom-accent) !important;
+  color: var(--loom-on-accent) !important;
+}
+
+.sudoku-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 2px;
+  place-items: center;
+  font-family: var(--loom-font-mono);
+  font-size: clamp(0.5rem, 1.05vw, 0.65rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--loom-ink-muted);
+  pointer-events: none;
+}
+
+.sudoku-cell[data-selected="true"] .sudoku-notes {
+  color: var(--loom-on-accent);
+}
+
+.sudoku-pad-wrap {
+  display: grid;
+  gap: var(--loom-space-8);
+}
+
+.sudoku-mode-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--loom-space-8);
+}
+
+body #game-modal.gamebox-plus .sudoku-note-toggle.is-note-on {
+  --button-bg: var(--loom-accent) !important;
+  --button-fg: var(--loom-on-accent) !important;
+}
+
+.sudoku-numpad {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sudoku-num-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 52px;
+  padding: 4px 2px;
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink);
+  cursor: pointer;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    border-color var(--loom-duration-hover) ease,
+    background-color var(--loom-duration-hover) ease;
+}
+
+.sudoku-num-btn:active {
+  transform: scale(0.95);
+}
+
+.sudoku-num-btn.is-active {
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  border-color: var(--loom-accent);
+}
+
+.sudoku-num-btn.is-done {
+  opacity: 0.48;
+  background: var(--loom-weave-subtle);
+}
+
+.sudoku-num-digit {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-heading);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sudoku-num-rem {
+  font-size: 0.65rem;
+  color: var(--loom-ink-muted);
+  line-height: 1;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 820px) {
+  .gamebox-featured-grid { grid-template-columns: minmax(0, 1fr); }
   .gamebox-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -936,6 +1576,8 @@ body #game-modal.gamebox-plus .casual-board-lights button.is-lit::after {
   }
   .gamebox-grid { grid-template-columns: minmax(0, 1fr); }
   .gamebox-card { min-block-size: 88px; }
-  .gamebox-active-badge { display: none !important; }
+  .gamebox-active-badge,
+  .gamebox-summary-badge { display: none !important; }
   .gamebox-launch > .pasidea-button-face { padding-inline: var(--pasidea-space-12); }
+  .sudoku-numpad { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }

@@ -1,4 +1,4 @@
-import { userConfig } from './config.js?v=9.0';
+import { userConfig, resolveComfortMode } from './config.js?v=9.0';
 import { save } from './storage.js?v=9.0';
 import { updateClock } from './clock.js?v=9.0';
 import { applyUISystemPreferences, showToast } from './ui-system.js?v=10-access-plus';
@@ -19,19 +19,15 @@ const defaults = {
     highContrast: false,
     compactLayout: false,
     density: 'comfortable',
-    comfort: 'standard',
+    comfort: 'flow',
     colorMode: 'system',
     showNews: true
 };
 
 export function applyAdvancedSettings() {
     const root = document.documentElement;
-    const shapeMap = {
-        pill: 'var(--pasidea-radius-full)',
-        rounded: 'var(--pasidea-radius-md)',
-        square: 'var(--pasidea-radius-sm)'
-    };
-    root.style.setProperty('--search-radius', shapeMap[userConfig.searchShape] || shapeMap.pill);
+    userConfig.searchShape = 'pill';
+    root.style.setProperty('--search-radius', 'var(--loom-radius-full)');
     root.dataset.textSize = userConfig.textSize;
     root.classList.toggle('high-contrast', userConfig.highContrast);
     root.classList.toggle('compact-layout', userConfig.density === 'compact' || userConfig.compactLayout);
@@ -48,16 +44,17 @@ export function applyAdvancedSettings() {
             else control.value = userConfig[key];
         }
     }
-    for (const key of ['searchShape', 'reduceMotion', 'searchEngine', 'colorMode', 'comfort', 'density', 'motionMode']) {
+    for (const key of ['reduceMotion', 'searchEngine', 'colorMode', 'comfort', 'density', 'textSize', 'motionMode']) {
         const control = document.getElementById('advanced-' + key);
         if (!control) continue;
+        const currentValue = key === 'comfort' ? resolveComfortMode(userConfig.comfort) : userConfig[key];
         if (control.type === 'checkbox') {
-            control.checked = Boolean(userConfig[key]);
+            control.checked = Boolean(currentValue);
         } else if (control.tagName === 'SELECT') {
-            control.value = userConfig[key];
+            control.value = currentValue;
         } else {
             control.querySelectorAll('input[type="radio"]').forEach(option => {
-                option.checked = option.value === userConfig[key];
+                option.checked = option.value === currentValue;
             });
         }
     }
@@ -82,7 +79,7 @@ export function setAdvancedSetting(key, value) {
     } else if (key === 'textSize') {
         if (!['standard', 'large', 'larger'].includes(value)) return;
     } else if (key === 'searchShape') {
-        if (!['pill', 'rounded', 'square'].includes(value)) return;
+        value = 'pill';
     } else if (key === 'searchEngine') {
         if (!Object.hasOwn(engines, value)) return;
     } else if (key === 'colorMode') {
@@ -91,7 +88,8 @@ export function setAdvancedSetting(key, value) {
         if (!['comfortable', 'spacious', 'compact', 'focus'].includes(value)) return;
         userConfig.compactLayout = value === 'compact';
     } else if (key === 'comfort') {
-        if (!['standard', 'calm'].includes(value)) return;
+        if (!['flow', 'focus', 'quiet', 'standard', 'calm'].includes(value)) return;
+        value = resolveComfortMode(value);
     } else if (key === 'motionMode') {
         if (!['standard', 'reduced', 'expressive'].includes(value)) return;
         userConfig.reduceMotion = value === 'reduced';

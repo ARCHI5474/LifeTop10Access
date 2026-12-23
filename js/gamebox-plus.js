@@ -1,12 +1,15 @@
 import { createMaterialIcon } from './icons.js?v=9.0';
-import { animateSlideSwitch, triggerLuminaSweep } from './ui-system.js?v=10-access-plus';
+import { animateSlideSwitch, runViewTransition, triggerLuminaSweep } from './ui-system.js?v=10-access-plus';
 import { switchGameTab, suspendGames } from './games.js?v=10-access-plus';
+import { FEATURED_RECORDS_KEY, formatFeaturedTime } from './featured-games.js?v=1.0';
 
 const ORBIT_SAVE_KEY = 'lifetop_orbit_progress_v2';
 const EXTRA_RECORDS_KEY = 'lifetop_extra_game_records_v1';
 const MAIN_STATS_KEY = 'lifetop_v4_game_stats';
 
-const games = [
+export const GAMEBOX_TITLES = [
+    ['chess', '本格チェス', '本格', 'AI 3段階 · 棋譜', 'account_balance', 'キャスリング・アンパッサン・昇格・王手/詰みを完全実装したフルルール対局。'],
+    ['sudoku', '本格数独 9×9', '本格', '一意解保証 · 候補メモ', 'grid_on', '3段階の一意解自動生成と候補メモ・重複検出・論理ヒントを備えた本格ナンプレ。'],
     ['orbit', '軌道リレー', 'パズル', 'STAGE · 5面', 'conversion_path', '中継点を順につなぎ、最短ルートで出口へ導く一筆パズル。'],
     ['snake', 'ヘビゲーム', 'アクション', '60FPS · COMBO', 'conversion_path', '連続捕食コンボでハイスコアを狙う滑らかなアーケード。'],
     ['puzzle', 'スライドパズル', 'パズル', '3×3 – 5×5', 'grid_view', '複数枚まとめスライド対応のスピードナンバーパズル。'],
@@ -59,6 +62,7 @@ const ORBIT_STAGES = [
 
 function readJson(key, fallback) {
     try {
+        if (typeof localStorage === 'undefined') return fallback;
         const parsed = JSON.parse(localStorage.getItem(key) || 'null');
         return parsed && typeof parsed === 'object' ? parsed : fallback;
     } catch {
@@ -66,47 +70,94 @@ function readJson(key, fallback) {
     }
 }
 
-function getRecordBadge(id) {
+function getRecordInfo(id) {
     const mainStats = readJson(MAIN_STATS_KEY, {});
     const orbitSave = readJson(ORBIT_SAVE_KEY, { cleared: {} });
     const extra = readJson(EXTRA_RECORDS_KEY, {});
+    const featured = readJson(FEATURED_RECORDS_KEY, {});
+
+    if (id === 'chess') {
+        const wins = featured.chess?.wins || 0;
+        const draws = featured.chess?.draws || 0;
+        if (wins > 0) return { label: `AI戦 ${wins}勝${draws ? ` · ${draws}分` : ''}`, achieved: true };
+        return { label: 'フルルール対局', achieved: false };
+    }
+    if (id === 'sudoku') {
+        const bests = featured.sudokuBest || {};
+        const pick = bests.hard
+            ? ['上級', bests.hard]
+            : bests.medium
+                ? ['中級', bests.medium]
+                : bests.easy
+                    ? ['初級', bests.easy]
+                    : null;
+        if (pick) return { label: `${pick[0]}最短 ${formatFeaturedTime(pick[1])}`, achieved: true };
+        return { label: '初級 / 中級 / 上級', achieved: false };
+    }
     if (id === 'orbit') {
         const clearedCount = Object.keys(orbitSave.cleared || {}).length;
-        return clearedCount > 0 ? `クリア ${clearedCount}/${ORBIT_STAGES.length}` : '全5ステージ';
+        return clearedCount > 0
+            ? { label: `クリア ${clearedCount}/${ORBIT_STAGES.length}`, achieved: true }
+            : { label: '全5ステージ', achieved: false };
     }
     if (id === 'snake') {
         const best = Math.max(0, mainStats.snakeBest?.normal || 0, mainStats.snakeBest?.fast || 0, mainStats.snakeBest?.portal || 0);
-        return best > 0 ? `BEST ${best}点` : '記録なし';
+        return best > 0 ? { label: `BEST ${best}点`, achieved: true } : { label: 'ハイスコア挑戦', achieved: false };
     }
     if (id === 'puzzle') {
         const b4 = mainStats.puzzleBest?.['4'] || mainStats.puzzleBest?.[4];
-        return b4 ? `4×4最短 ${b4.moves}手` : '記録なし';
+        return b4 ? { label: `4×4最短 ${b4.moves}手`, achieved: true } : { label: '3×3〜5×5対応', achieved: false };
     }
     if (id === 'othello') {
         const w = mainStats.othelloRecord?.win || 0;
-        return w > 0 ? `AI戦 ${w}勝` : 'AI / 2人';
+        return w > 0 ? { label: `AI戦 ${w}勝`, achieved: true } : { label: 'AI / 2人対局', achieved: false };
     }
-    if (id === 'hitblow') return extra.hitblowBest ? `最短 ${extra.hitblowBest}回` : '10回制限';
-    if (id === 'lights') return extra.lightsBest ? `最短 ${extra.lightsBest}手` : '全消灯パズル';
-    if (id === 'memory') return extra.memoryBest ? `最短 ${extra.memoryBest}回` : '8ペア';
-    if (id === 'tictactoe') return extra.tttWins ? `AI戦 ${extra.tttWins}勝` : 'AI / 2人';
-    return 'ローカル対局';
+    if (id === 'hitblow') {
+        return extra.hitblowBest
+            ? { label: `最短 ${extra.hitblowBest}回`, achieved: true }
+            : { label: '10回制限', achieved: false };
+    }
+    if (id === 'lights') {
+        return extra.lightsBest
+            ? { label: `最短 ${extra.lightsBest}手`, achieved: true }
+            : { label: '全消灯パズル', achieved: false };
+    }
+    if (id === 'memory') {
+        return extra.memoryBest
+            ? { label: `最短 ${extra.memoryBest}回`, achieved: true }
+            : { label: '8ペア記憶', achieved: false };
+    }
+    if (id === 'tictactoe') {
+        return extra.tttWins
+            ? { label: `AI戦 ${extra.tttWins}勝`, achieved: true }
+            : { label: 'AI / 2人対戦', achieved: false };
+    }
+    return { label: 'ローカル2人対局', achieved: false };
 }
 
 export function initGameBox() {
     const dialog = document.getElementById('game-modal');
     const launch = document.getElementById('gamebox-launch');
     const catalog = document.getElementById('gamebox-catalog');
+    const featuredSection = document.getElementById('gamebox-featured-section');
+    const featuredGrid = document.getElementById('gamebox-featured-grid');
+    const miniSection = document.getElementById('gamebox-mini-section');
+    const miniHeading = document.getElementById('gamebox-mini-heading');
+    const miniCount = document.getElementById('gamebox-mini-count');
     const grid = document.getElementById('gamebox-grid');
     const filterTabs = document.getElementById('gamebox-category-tabs');
     const play = document.getElementById('gamebox-play');
     const titleEl = document.getElementById('game-modal-title');
+    const brandMark = document.getElementById('gamebox-brand-mark');
     const activeBadge = document.getElementById('gamebox-active-badge');
+    const summaryBadge = document.getElementById('gamebox-summary-badge');
     const name = document.getElementById('gamebox-game-name');
     const back = document.getElementById('gamebox-back');
     const rulesBtn = document.getElementById('gamebox-rules-btn');
     const rules = document.getElementById('game-rules');
     const close = document.getElementById('gamebox-close');
+    if (!dialog || !launch || !catalog || !grid) return;
+
     let currentCategory = '';
     let prevCatIdx = 0;
     let lastCard;
@@ -114,78 +165,156 @@ export function initGameBox() {
     const catButtons = filterTabs ? [...filterTabs.querySelectorAll('[data-game-cat]')] : [];
 
     function showCatalog({ restoreFocus = true, animate = true } = {}) {
-        suspendGames();
-        if (rules.matches(':popover-open')) rules.hidePopover();
-        dialog.classList.remove('is-playing');
-        play.hidden = true;
-        back.hidden = true;
-        if (rulesBtn) rulesBtn.hidden = true;
-        if (activeBadge) activeBadge.hidden = true;
-        if (titleEl) titleEl.innerHTML = 'GameBox <span>+</span>';
-        catalog.hidden = false;
-        renderCatalog();
-        if (animate) animateSlideSwitch(catalog, -1);
-        if (restoreFocus) {
-            const focusTarget = lastCard?.isConnected ? lastCard : (catButtons[0] || close);
-            focusTarget?.focus({ preventScroll: true });
-        }
+        const apply = () => {
+            suspendGames();
+            if (rules?.matches?.(':popover-open')) rules.hidePopover();
+            dialog.classList.remove('is-playing');
+            play.hidden = true;
+            back.hidden = true;
+            if (brandMark) brandMark.hidden = false;
+            if (rulesBtn) rulesBtn.hidden = true;
+            if (activeBadge) activeBadge.hidden = true;
+            if (summaryBadge) summaryBadge.hidden = false;
+            if (titleEl) titleEl.innerHTML = 'GameBox <span>+</span>';
+            catalog.hidden = false;
+            renderCatalog();
+            if (animate) animateSlideSwitch(catalog, -1);
+            if (restoreFocus) {
+                const focusTarget = lastCard?.isConnected ? lastCard : (catButtons[0] || close);
+                focusTarget?.focus({ preventScroll: true });
+            }
+        };
+        if (animate) runViewTransition(apply);
+        else apply();
     }
 
     function openGame(id, title, category, card) {
         lastCard = card;
-        name.textContent = title;
-        if (titleEl) titleEl.textContent = title;
-        if (activeBadge) {
-            activeBadge.textContent = category;
-            activeBadge.hidden = false;
-        }
-        catalog.hidden = true;
-        play.hidden = false;
-        back.hidden = false;
-        if (rulesBtn) rulesBtn.hidden = false;
-        dialog.classList.add('is-playing');
-        switchGameTab(id);
-        animateSlideSwitch(play, 1);
-        name.focus({ preventScroll: true });
+        runViewTransition(() => {
+            name.textContent = title;
+            if (titleEl) titleEl.textContent = title;
+            if (brandMark) brandMark.hidden = true;
+            if (summaryBadge) summaryBadge.hidden = true;
+            if (activeBadge) {
+                activeBadge.textContent = category === '本格' ? '本格ゲーム' : category;
+                activeBadge.hidden = false;
+            }
+            catalog.hidden = true;
+            play.hidden = false;
+            back.hidden = false;
+            if (rulesBtn) rulesBtn.hidden = false;
+            dialog.classList.add('is-playing');
+            switchGameTab(id);
+            animateSlideSwitch(play, 1);
+            name.focus({ preventScroll: true });
+        });
     }
 
-    function renderCatalog() {
-        grid.replaceChildren();
-        for (const [id, title, category, tag, glyph, description] of games) {
-            if (currentCategory && category !== currentCategory) continue;
-            const card = document.createElement('button');
-            card.type = 'button';
-            card.className = (!currentCategory && id === 'orbit') ? 'gamebox-card gamebox-feature' : 'gamebox-card';
-            card.dataset.gameId = id;
+    function buildGameCard([id, title, category, tag, glyph, description], isShowcase = false) {
+        const { label: recordLabel, achieved } = getRecordInfo(id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = isShowcase ? 'gamebox-card gamebox-showcase' : 'gamebox-card';
+        card.dataset.gameId = id;
+        card.dataset.gameCat = category;
 
-            const iconWrap = document.createElement('span');
-            iconWrap.className = 'gamebox-card-icon';
-            iconWrap.append(createMaterialIcon(glyph));
+        const iconWrap = document.createElement('span');
+        iconWrap.className = 'gamebox-card-icon';
+        iconWrap.append(createMaterialIcon(glyph));
 
-            const copy = document.createElement('span');
-            copy.className = 'gamebox-card-copy';
+        const copy = document.createElement('span');
+        copy.className = 'gamebox-card-copy';
 
-            const topRow = document.createElement('span');
-            topRow.className = 'gamebox-card-head';
-            const heading = document.createElement('strong');
-            heading.textContent = title;
+        if (isShowcase) {
+            const ribbonRow = document.createElement('span');
+            ribbonRow.className = 'gamebox-showcase-ribbon';
+            const crown = document.createElement('span');
+            crown.className = 'gamebox-crown-pill';
+            crown.textContent = '★ 本格ゲーム';
+            const spec = document.createElement('span');
+            spec.className = 'gamebox-card-tag';
+            spec.textContent = tag;
+            ribbonRow.append(crown, spec);
+            copy.append(ribbonRow);
+        }
+
+        const topRow = document.createElement('span');
+        topRow.className = 'gamebox-card-head';
+        const heading = document.createElement('strong');
+        heading.textContent = title;
+        topRow.append(heading);
+
+        if (!isShowcase) {
             const metaTag = document.createElement('span');
             metaTag.className = 'gamebox-card-tag';
             metaTag.textContent = tag;
-            topRow.append(heading, metaTag);
+            topRow.append(metaTag);
+        }
 
-            const detail = document.createElement('span');
-            detail.className = 'gamebox-card-desc';
-            detail.textContent = description;
+        const detail = document.createElement('span');
+        detail.className = 'gamebox-card-desc';
+        detail.textContent = description;
 
-            const record = document.createElement('span');
-            record.className = 'gamebox-card-record';
-            record.textContent = getRecordBadge(id);
+        const footerRow = document.createElement('span');
+        footerRow.className = 'gamebox-card-foot';
+        const record = document.createElement('span');
+        record.className = `gamebox-card-record ${achieved ? 'is-achieved' : ''}`;
+        record.textContent = recordLabel;
+        const playCue = document.createElement('span');
+        playCue.className = 'gamebox-card-cta';
+        playCue.append(
+            document.createTextNode(isShowcase ? 'プレイ開始' : category),
+            createMaterialIcon('arrow_forward')
+        );
+        footerRow.append(record, playCue);
 
-            copy.append(topRow, detail, record);
-            card.append(iconWrap, copy);
-            card.addEventListener('click', () => openGame(id, title, category, card));
-            grid.append(card);
+        copy.append(topRow, detail, footerRow);
+        card.append(iconWrap, copy);
+        card.addEventListener('click', () => openGame(id, title, category, card));
+        return card;
+    }
+
+    function renderCatalog() {
+        let achievedTotal = 0;
+        for (const [id] of GAMEBOX_TITLES) {
+            if (getRecordInfo(id).achieved) achievedTotal++;
+        }
+        if (summaryBadge) {
+            summaryBadge.textContent = achievedTotal > 0
+                ? `全${GAMEBOX_TITLES.length}種 · 記録達成 ${achievedTotal}`
+                : `全${GAMEBOX_TITLES.length}タイトル収録`;
+        }
+
+        const featuredItems = GAMEBOX_TITLES.filter(([, , cat]) => cat === '本格');
+        const miniItems = GAMEBOX_TITLES.filter(([, , cat]) => cat !== '本格' && (!currentCategory || cat === currentCategory));
+
+        const showFeatured = !currentCategory || currentCategory === '本格';
+        const showMini = currentCategory !== '本格';
+
+        if (featuredSection && featuredGrid) {
+            featuredSection.hidden = !showFeatured;
+            featuredGrid.replaceChildren();
+            if (showFeatured) {
+                for (const item of featuredItems) {
+                    featuredGrid.append(buildGameCard(item, true));
+                }
+            }
+        }
+
+        if (miniSection) miniSection.hidden = !showMini;
+        grid.replaceChildren();
+        if (showMini) {
+            if (miniHeading) {
+                miniHeading.textContent = currentCategory
+                    ? `${currentCategory}ミニゲーム`
+                    : 'ミニゲームコレクション';
+            }
+            if (miniCount) {
+                miniCount.textContent = `${miniItems.length}タイトル`;
+            }
+            for (const item of miniItems) {
+                grid.append(buildGameCard(item, false));
+            }
         }
     }
 
@@ -201,7 +330,7 @@ export function initGameBox() {
                 b.setAttribute('aria-selected', String(i === idx));
             });
             renderCatalog();
-            animateSlideSwitch(grid, dir);
+            animateSlideSwitch(nextCat === '本格' && featuredGrid ? featuredGrid : grid, dir);
         });
     });
 
@@ -216,8 +345,8 @@ export function initGameBox() {
         dialog.showModal();
         (catButtons[0] || close)?.focus({ preventScroll: true });
     });
-    close.addEventListener('click', () => dialog.close());
-    back.addEventListener('click', () => showCatalog());
+    close?.addEventListener('click', () => dialog.close());
+    back?.addEventListener('click', () => showCatalog());
     dialog.addEventListener('close', () => {
         showCatalog({ restoreFocus: false, animate: false });
         dialog.classList.remove('active');
@@ -238,6 +367,7 @@ function initOrbitRelay() {
     const stepsEl = document.getElementById('orbit-steps');
     const parEl = document.getElementById('orbit-par');
     const stageTabs = document.getElementById('orbit-stage-tabs');
+    if (!board) return;
 
     let progress = readJson(ORBIT_SAVE_KEY, { cleared: {} });
     if (!progress.cleared || typeof progress.cleared !== 'object') progress = { cleared: {} };

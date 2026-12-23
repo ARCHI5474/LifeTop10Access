@@ -1,0 +1,1419 @@
+/* ==========================================================================
+   Pasidea Loom 1.0 (Gen-6) — Adaptive Spatial Design System
+   Version: 1.0.0 | Concept: 「意図を織り、気配で伝える。」(Weave Intent, Speak in Presence.)
+   Core Standards: oklch() / linear() / @layer / @container / View Transitions
+   ========================================================================== */
+
+@layer loom.tokens, loom.base, loom.layout, loom.components, loom.agency, loom.motion;
+
+/* ==========================================================================
+   1. Tokens & OKLCH Perceptual Color Engine (Chroma Weave)
+   ========================================================================== */
+@layer loom.tokens {
+  :root {
+    color-scheme: light;
+
+    /* Seed Hue & Chroma (既定: Cobalt Silk — data-seed="cobalt") */
+    --loom-hue: 248;
+    --loom-chroma: 0.16;
+
+    /* 4次元空間モデル: Canvas / Weave / Float / Ambient (Light) */
+    --loom-canvas: oklch(98.2% calc(var(--loom-chroma) * 0.08) var(--loom-hue));
+    --loom-weave: oklch(100% 0 0);
+    --loom-weave-subtle: oklch(95.5% calc(var(--loom-chroma) * 0.12) var(--loom-hue));
+    --loom-weave-elevated: oklch(92.8% calc(var(--loom-chroma) * 0.15) var(--loom-hue));
+    --loom-float: oklch(99.5% calc(var(--loom-chroma) * 0.05) var(--loom-hue) / 92%);
+    --loom-float-solid: oklch(99% calc(var(--loom-chroma) * 0.06) var(--loom-hue));
+    --loom-ambient: oklch(94% calc(var(--loom-chroma) * 0.16) var(--loom-hue));
+
+    /* 半透明空間レイヤー（壁紙・ガラス織り目用） */
+    --loom-topbar-glass: oklch(99.2% calc(var(--loom-chroma) * 0.06) var(--loom-hue) / 76%);
+    --loom-weave-glass: oklch(99.5% calc(var(--loom-chroma) * 0.05) var(--loom-hue) / 78%);
+    --loom-weave-glass-wallpaper: oklch(99.5% calc(var(--loom-chroma) * 0.05) var(--loom-hue) / 64%);
+    --loom-weave-glass-hover: oklch(99.5% calc(var(--loom-chroma) * 0.06) var(--loom-hue) / 88%);
+    --loom-item-glass: oklch(97.5% calc(var(--loom-chroma) * 0.08) var(--loom-hue) / 68%);
+    --loom-item-hover: oklch(99% calc(var(--loom-chroma) * 0.09) var(--loom-hue) / 90%);
+    --loom-border-glass: oklch(85% calc(var(--loom-chroma) * 0.14) var(--loom-hue) / 72%);
+    --loom-scrim: oklch(16% 0.02 var(--loom-hue) / 44%);
+    --loom-wallpaper-scrim: linear-gradient(
+      180deg,
+      oklch(14% 0.03 var(--loom-hue) / 26%) 0%,
+      oklch(14% 0.03 var(--loom-hue) / 12%) 44%,
+      oklch(14% 0.03 var(--loom-hue) / 24%) 100%
+    );
+    --loom-ambient-field: radial-gradient(
+      ellipse 86% 54% at 50% -8%,
+      oklch(from var(--loom-accent) l c h / 14%),
+      transparent 72%
+    );
+    --loom-hero-wallpaper-fg: oklch(99.5% 0 0);
+    --loom-hero-wallpaper-sub: oklch(98% 0.01 var(--loom-hue) / 92%);
+    --loom-hero-wallpaper-shadow: 0 2px 20px oklch(12% 0.02 var(--loom-hue) / 48%), 0 1px 3px oklch(12% 0.02 var(--loom-hue) / 36%);
+
+    /* テキスト・境界線 (WCAG 2.2 AA 準拠) */
+    --loom-ink: oklch(22% calc(var(--loom-chroma) * 0.15) var(--loom-hue));
+    --loom-ink-muted: oklch(45% calc(var(--loom-chroma) * 0.12) var(--loom-hue));
+    --loom-line: oklch(86% calc(var(--loom-chroma) * 0.14) var(--loom-hue));
+    --loom-line-strong: oklch(56% calc(var(--loom-chroma) * 0.16) var(--loom-hue));
+
+    /* アクセント・補助トーン */
+    --loom-accent: oklch(50% var(--loom-chroma) var(--loom-hue));
+    --loom-on-accent: oklch(99% 0.01 var(--loom-hue));
+    --loom-accent-soft: oklch(92% calc(var(--loom-chroma) * 0.28) var(--loom-hue));
+    --loom-on-accent-soft: oklch(25% calc(var(--loom-chroma) * 0.55) var(--loom-hue));
+
+    /* 独立意味色 (LOOM-COL-002: Seed Hue に影響されない固定色相) */
+    --loom-success: oklch(52% 0.14 148);
+    --loom-on-success: oklch(99% 0.01 148);
+    --loom-success-soft: oklch(93% 0.045 148);
+    --loom-on-success-soft: oklch(25% 0.08 148);
+
+    --loom-warning: oklch(62% 0.15 75);
+    --loom-on-warning: oklch(18% 0.03 75);
+    --loom-warning-soft: oklch(93% 0.055 75);
+    --loom-on-warning-soft: oklch(27% 0.08 75);
+
+    --loom-danger: oklch(53% 0.19 25);
+    --loom-on-danger: oklch(99% 0.01 25);
+    --loom-danger-soft: oklch(93% 0.045 25);
+    --loom-on-danger-soft: oklch(26% 0.10 25);
+
+    /* Seed プレビュースウォッチ (8種新カラーコンビ — OKLCH) */
+    --loom-swatch-cobalt-bg: oklch(91.5% 0.048 248);
+    --loom-swatch-cobalt-fg: oklch(50% 0.16 248);
+    --loom-swatch-emerald-bg: oklch(92% 0.040 168);
+    --loom-swatch-emerald-fg: oklch(50% 0.125 168);
+    --loom-swatch-coral-bg: oklch(92% 0.042 32);
+    --loom-swatch-coral-fg: oklch(50% 0.135 32);
+    --loom-swatch-iris-bg: oklch(91.5% 0.044 284);
+    --loom-swatch-iris-fg: oklch(50% 0.14 284);
+    --loom-swatch-amber-bg: oklch(92.5% 0.036 82);
+    --loom-swatch-amber-fg: oklch(50% 0.105 82);
+    --loom-swatch-sakura-bg: oklch(92% 0.040 348);
+    --loom-swatch-sakura-fg: oklch(50% 0.125 348);
+    --loom-swatch-glacier-bg: oklch(92% 0.038 212);
+    --loom-swatch-glacier-fg: oklch(50% 0.12 212);
+    --loom-swatch-graphite-bg: oklch(92% 0.012 255);
+    --loom-swatch-graphite-fg: oklch(48% 0.035 255);
+
+    /* 旧互換スウォッチエイリアス */
+    --loom-swatch-blue-bg: var(--loom-swatch-cobalt-bg);
+    --loom-swatch-blue-fg: var(--loom-swatch-cobalt-fg);
+    --loom-swatch-forest-bg: var(--loom-swatch-emerald-bg);
+    --loom-swatch-forest-fg: var(--loom-swatch-emerald-fg);
+    --loom-swatch-sand-bg: var(--loom-swatch-amber-bg);
+    --loom-swatch-sand-fg: var(--loom-swatch-amber-fg);
+    --loom-swatch-lavender-bg: var(--loom-swatch-iris-bg);
+    --loom-swatch-lavender-fg: var(--loom-swatch-iris-fg);
+    --loom-swatch-slate-bg: var(--loom-swatch-graphite-bg);
+    --loom-swatch-slate-fg: var(--loom-swatch-graphite-fg);
+
+    /* 内蔵壁紙バリエーション 12種 (Light OKLCH アトモスフィア) */
+    --loom-wp-clean: var(--loom-ambient-field), var(--loom-canvas);
+    --loom-wp-aurora:
+      radial-gradient(ellipse 75% 58% at 16% 12%, oklch(88% 0.09 168 / 65%), transparent 68%),
+      radial-gradient(ellipse 72% 56% at 86% 18%, oklch(87% 0.09 242 / 60%), transparent 66%),
+      radial-gradient(ellipse 80% 60% at 52% 96%, oklch(90% 0.07 200 / 50%), transparent 72%),
+      oklch(96.8% 0.018 205);
+    --loom-wp-dawn:
+      radial-gradient(ellipse 82% 58% at 22% 8%, oklch(89% 0.095 32 / 64%), transparent 68%),
+      radial-gradient(ellipse 74% 55% at 84% 24%, oklch(91% 0.085 76 / 62%), transparent 66%),
+      linear-gradient(165deg, oklch(96.5% 0.024 44) 0%, oklch(95.5% 0.022 295) 100%);
+    --loom-wp-twilight:
+      radial-gradient(ellipse 78% 58% at 18% 14%, oklch(87% 0.09 284 / 62%), transparent 68%),
+      radial-gradient(ellipse 76% 60% at 84% 22%, oklch(88% 0.08 336 / 54%), transparent 68%),
+      linear-gradient(168deg, oklch(96% 0.022 276) 0%, oklch(94.5% 0.028 252) 100%);
+    --loom-wp-fjord:
+      radial-gradient(ellipse 80% 56% at 15% 10%, oklch(88% 0.085 212 / 66%), transparent 66%),
+      radial-gradient(ellipse 75% 58% at 88% 76%, oklch(87% 0.075 246 / 56%), transparent 68%),
+      linear-gradient(175deg, oklch(97% 0.018 218) 0%, oklch(94.8% 0.026 234) 100%);
+    --loom-wp-komorebi:
+      radial-gradient(ellipse 74% 55% at 20% 10%, oklch(90% 0.085 138 / 60%), transparent 66%),
+      radial-gradient(ellipse 70% 54% at 82% 20%, oklch(92% 0.075 94 / 58%), transparent 64%),
+      linear-gradient(170deg, oklch(97% 0.02 146) 0%, oklch(95.2% 0.024 162) 100%);
+    --loom-wp-sakura:
+      radial-gradient(ellipse 78% 56% at 20% 12%, oklch(90% 0.08 348 / 62%), transparent 66%),
+      radial-gradient(ellipse 72% 56% at 85% 28%, oklch(91% 0.065 24 / 52%), transparent 68%),
+      linear-gradient(165deg, oklch(97.5% 0.018 350) 0%, oklch(95.8% 0.02 315) 100%);
+    --loom-wp-dune:
+      radial-gradient(ellipse 82% 56% at 78% 12%, oklch(90% 0.075 78 / 64%), transparent 68%),
+      radial-gradient(ellipse 76% 58% at 16% 84%, oklch(88% 0.065 52 / 54%), transparent 68%),
+      linear-gradient(168deg, oklch(97.2% 0.02 80) 0%, oklch(94.8% 0.028 64) 100%);
+    --loom-wp-cosmos:
+      radial-gradient(ellipse 76% 56% at 24% 16%, oklch(86% 0.095 266 / 62%), transparent 66%),
+      radial-gradient(ellipse 70% 54% at 82% 74%, oklch(87% 0.085 304 / 56%), transparent 68%),
+      linear-gradient(165deg, oklch(95.8% 0.024 264) 0%, oklch(93.8% 0.032 286) 100%);
+    --loom-wp-prism:
+      radial-gradient(ellipse 66% 52% at 14% 16%, oklch(89% 0.085 232 / 58%), transparent 64%),
+      radial-gradient(ellipse 64% 52% at 86% 18%, oklch(90% 0.085 342 / 54%), transparent 64%),
+      radial-gradient(ellipse 70% 54% at 52% 90%, oklch(91% 0.08 158 / 52%), transparent 66%),
+      oklch(97.2% 0.01 250);
+    --loom-wp-monolith:
+      radial-gradient(ellipse 84% 56% at 50% 0%, oklch(91% 0.014 255 / 72%), transparent 70%),
+      linear-gradient(165deg, oklch(97.2% 0.006 255) 0%, oklch(93.6% 0.012 255) 100%);
+    --loom-wp-paper:
+      radial-gradient(ellipse 80% 56% at 25% 10%, oklch(95% 0.028 86 / 70%), transparent 68%),
+      radial-gradient(ellipse 76% 58% at 82% 86%, oklch(92% 0.026 68 / 58%), transparent 70%),
+      linear-gradient(175deg, oklch(97.8% 0.014 84) 0%, oklch(95.4% 0.02 74) 100%);
+
+    /* Lumina 3.0 光量・質感陰影 */
+    --loom-glow: oklch(from var(--loom-accent) l c h / 24%);
+    --loom-beam: oklch(100% 0 0 / 42%);
+    --loom-sheen: inset 0 1px 0 oklch(100% 0 0 / 32%);
+    --loom-shadow-weave: 0 2px 10px oklch(15% 0.02 var(--loom-hue) / 5%);
+    --loom-shadow-raised: 0 6px 18px oklch(15% 0.02 var(--loom-hue) / 8%);
+    --loom-shadow-float: 0 12px 32px oklch(0% 0 0 / 10%);
+    --loom-shadow-ambient: 0 10px 26px oklch(12% 0.03 var(--loom-hue) / 14%);
+
+    /* 流体タイポグラフィ (Section 4.1 Fluid Type Scale) */
+    --loom-font-sans: Inter, "Noto Sans JP", system-ui, sans-serif;
+    --loom-font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --loom-font-display: Outfit, "Noto Sans JP", sans-serif;
+    --loom-font-serif: "Noto Serif JP", Georgia, serif;
+
+    --loom-text-display: clamp(1.875rem, 3vw, 2.5rem);
+    --loom-text-headline: clamp(1.5rem, 2.2vw, 1.875rem);
+    --loom-text-title: 1.25rem;
+    --loom-text-heading: 1.0625rem;
+    --loom-text-body-lg: 1.0625rem;
+    --loom-text-body: 0.9375rem;
+    --loom-text-label: 0.875rem;
+    --loom-text-caption: 0.75rem;
+
+    /* 光学的角丸の入れ子規約 (Section 4.2 Optical Nested Radius) */
+    --loom-radius-none: 0px;
+    --loom-radius-xs: 4px;
+    --loom-radius-sm: 8px;
+    --loom-radius-md: 14px;
+    --loom-radius-lg: 22px;
+    --loom-radius-xl: 30px;
+    --loom-radius-2xl: 44px;
+    --loom-radius-full: 9999px;
+
+    /* 余白・最小操作領域 (Section 4.3 LOOM-DIM-001: 4px単位、最小48x48px、間隔8px以上) */
+    --loom-space-0: 0px;
+    --loom-space-4: 4px;
+    --loom-space-8: 8px;
+    --loom-space-12: 12px;
+    --loom-space-16: 16px;
+    --loom-space-20: 20px;
+    --loom-space-24: 24px;
+    --loom-space-32: 32px;
+    --loom-space-48: 48px;
+    --loom-space-64: 64px;
+
+    --loom-hit-min: 48px;
+    --loom-hit-lg: 56px;
+    --loom-gap-min: 8px;
+    --loom-content-gap: var(--loom-space-16);
+
+    --loom-container-max: 960px;
+    --loom-reading-max: 720px;
+    --loom-wide-max: 1280px;
+    --loom-workspace-max: 1600px;
+    --loom-card-min-width: 280px;
+    --loom-dialog-max-width: 480px;
+    --loom-header-height: 64px;
+    --loom-icon-size: 24px;
+    --loom-icon-size-sm: 20px;
+    --loom-icon-stroke: 2;
+    --loom-border-width: 1px;
+    --loom-focus-width: 2px;
+    --loom-focus-offset: 2px;
+    --loom-disabled-opacity: 0.38;
+    --loom-hover-mix: 8%;
+
+    /* 重なり順トークン (Section 2.2 LOOM-LAY-002: 数値直書き禁止) */
+    --loom-z-canvas: 0;
+    --loom-z-weave: 10;
+    --loom-z-sticky: 100;
+    --loom-z-float: 200;
+    --loom-z-ambient: 300;
+    --loom-z-skip: 500;
+
+    /* 物理スプリング & 連続性モーション (過減衰寄りに微調整した高品位レスポンス) */
+    --loom-spring-tactile: linear(
+      0, 0.022 2.4%, 0.095 5.6%, 0.342 12.2%, 0.684 20.4%, 0.916 28.6%,
+      1.012 36.2%, 1.032 42.8%, 1.024 50.4%, 1.008 61.2%, 1.001 74.8%, 1
+    );
+    --loom-spring-pop: linear(
+      0, 0.018 2.2%, 0.082 5.4%, 0.312 12.4%, 0.662 21.2%, 0.898 29.8%,
+      1.002 38.4%, 1.018 45.6%, 1.011 55.2%, 1.002 69.6%, 1
+    );
+    --loom-ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --loom-duration-tactile: 200ms;
+    --loom-duration-pop: 260ms;
+    --loom-duration-glide: 180ms;
+    --loom-duration-hover: 140ms;
+
+    /* GameBox+ 盤面・石トークン (OKLCH 定義 — LOOM-COL-001 準拠) */
+    --loom-board-wood: oklch(83% 0.075 78);
+    --loom-board-wood-surface: oklch(88% 0.068 80);
+    --loom-board-wood-border: oklch(65% 0.085 74);
+    --loom-board-wood-line: oklch(39% 0.055 68);
+    --loom-board-koma: oklch(95% 0.035 84);
+    --loom-board-koma-border: oklch(60% 0.082 72);
+    --loom-board-koma-ink: oklch(21% 0.025 65);
+    --loom-board-koma-promoted: oklch(50% 0.185 27);
+    --loom-board-felt-frame: oklch(31% 0.058 168);
+    --loom-board-felt-cell: oklch(44% 0.082 166);
+    --loom-board-felt-playable: oklch(51% 0.095 165);
+    --loom-board-felt-line: oklch(100% 0 0 / 15%);
+    --loom-stone-black-bg: radial-gradient(circle at 32% 28%, oklch(46% 0.02 258), oklch(20% 0.015 258) 68%, oklch(13% 0.01 258));
+    --loom-stone-white-bg: radial-gradient(circle at 32% 28%, oklch(100% 0 0), oklch(94% 0.012 258) 70%, oklch(85% 0.02 258));
+    --loom-stone-shadow: 0 3px 7px oklch(14% 0.02 258 / 36%);
+
+    /* 旧トークン互換エイリアス (既存モジュールからの参照をすべて Loom トークンへ透過接続) */
+    --pasidea-primary: var(--loom-accent);
+    --pasidea-on-primary: var(--loom-on-accent);
+    --pasidea-primary-container: var(--loom-accent-soft);
+    --pasidea-on-primary-container: var(--loom-on-accent-soft);
+    --pasidea-secondary: var(--loom-ink-muted);
+    --pasidea-on-secondary: var(--loom-on-accent);
+    --pasidea-secondary-container: var(--loom-weave-subtle);
+    --pasidea-on-secondary-container: var(--loom-ink);
+
+    --pasidea-surface: var(--loom-canvas);
+    --pasidea-surface-container-lowest: var(--loom-weave);
+    --pasidea-surface-container-low: var(--loom-weave);
+    --pasidea-surface-container: var(--loom-weave-subtle);
+    --pasidea-surface-container-high: var(--loom-weave-elevated);
+    --pasidea-surface-container-highest: var(--loom-float-solid);
+
+    --pasidea-on-surface: var(--loom-ink);
+    --pasidea-on-surface-variant: var(--loom-ink-muted);
+    --pasidea-outline: var(--loom-line-strong);
+    --pasidea-outline-variant: var(--loom-line);
+
+    --pasidea-success: var(--loom-success);
+    --pasidea-on-success: var(--loom-on-success);
+    --pasidea-success-container: var(--loom-success-soft);
+    --pasidea-on-success-container: var(--loom-on-success-soft);
+    --pasidea-warning: var(--loom-warning);
+    --pasidea-on-warning: var(--loom-on-warning);
+    --pasidea-warning-container: var(--loom-warning-soft);
+    --pasidea-on-warning-container: var(--loom-on-warning-soft);
+    --pasidea-error: var(--loom-danger);
+    --pasidea-on-error: var(--loom-on-danger);
+    --pasidea-error-container: var(--loom-danger-soft);
+    --pasidea-on-error-container: var(--loom-on-danger-soft);
+
+    --pasidea-scrim: var(--loom-scrim);
+    --pasidea-wallpaper-scrim: var(--loom-wallpaper-scrim);
+    --pasidea-ambient-glow: var(--loom-ambient-field);
+    --pasidea-topbar-glass: var(--loom-topbar-glass);
+    --pasidea-card-glass: var(--loom-weave-glass);
+    --pasidea-card-glass-wallpaper: var(--loom-weave-glass-wallpaper);
+    --pasidea-card-glass-hover: var(--loom-weave-glass-hover);
+    --pasidea-card-item-glass: var(--loom-item-glass);
+    --pasidea-card-item-hover: var(--loom-item-hover);
+    --pasidea-card-border-glass: var(--loom-border-glass);
+    --pasidea-overlay-glass: var(--loom-float);
+    --pasidea-hero-wallpaper-fg: var(--loom-hero-wallpaper-fg);
+    --pasidea-hero-wallpaper-sub: var(--loom-hero-wallpaper-sub);
+    --pasidea-hero-wallpaper-shadow: var(--loom-hero-wallpaper-shadow);
+    --pasidea-lumina-color: var(--loom-beam);
+    --pasidea-lumina-aura: var(--loom-glow);
+
+    --pasidea-font-sans: var(--loom-font-sans);
+    --pasidea-font-serif: var(--loom-font-serif);
+    --pasidea-font-mono: var(--loom-font-mono);
+    --pasidea-font-expressive: var(--loom-font-display);
+
+    --pasidea-text-display-large: clamp(2.25rem, 4vw, 3rem);
+    --pasidea-text-display: var(--loom-text-display);
+    --pasidea-text-headline: var(--loom-text-headline);
+    --pasidea-text-title: var(--loom-text-title);
+    --pasidea-text-heading: var(--loom-text-heading);
+    --pasidea-text-body-large: var(--loom-text-body-lg);
+    --pasidea-text-body: var(--loom-text-body);
+    --pasidea-text-label: var(--loom-text-label);
+    --pasidea-text-caption: var(--loom-text-caption);
+
+    --pasidea-space-0: var(--loom-space-0);
+    --pasidea-space-4: var(--loom-space-4);
+    --pasidea-space-8: var(--loom-space-8);
+    --pasidea-space-12: var(--loom-space-12);
+    --pasidea-space-16: var(--loom-space-16);
+    --pasidea-space-24: var(--loom-space-24);
+    --pasidea-space-32: var(--loom-space-32);
+    --pasidea-space-48: var(--loom-space-48);
+    --pasidea-space-64: var(--loom-space-64);
+
+    --pasidea-radius-none: var(--loom-radius-none);
+    --pasidea-radius-xs: var(--loom-radius-xs);
+    --pasidea-radius-sm: var(--loom-radius-sm);
+    --pasidea-radius-md: var(--loom-radius-md);
+    --pasidea-radius-lg: var(--loom-radius-lg);
+    --pasidea-radius-xl: var(--loom-radius-xl);
+    --pasidea-radius-2xl: var(--loom-radius-2xl);
+    --pasidea-radius-full: var(--loom-radius-full);
+
+    --pasidea-container-max: var(--loom-container-max);
+    --pasidea-reading-max: var(--loom-reading-max);
+    --pasidea-wide-max: var(--loom-wide-max);
+    --pasidea-workspace-max: var(--loom-workspace-max);
+    --pasidea-control-height: var(--loom-hit-min);
+    --pasidea-control-height-large: var(--loom-hit-lg);
+    --pasidea-card-min-width: var(--loom-card-min-width);
+    --pasidea-dialog-max-width: var(--loom-dialog-max-width);
+    --pasidea-header-height: var(--loom-header-height);
+    --pasidea-icon-size: var(--loom-icon-size);
+    --pasidea-icon-size-small: var(--loom-icon-size-sm);
+    --pasidea-icon-stroke: var(--loom-icon-stroke);
+    --pasidea-border-width: var(--loom-border-width);
+    --pasidea-focus-width: var(--loom-focus-width);
+    --pasidea-focus-offset: var(--loom-focus-offset);
+    --pasidea-focus-color: var(--loom-accent);
+    --pasidea-content-gap: var(--loom-content-gap);
+
+    --pasidea-disabled-opacity: var(--loom-disabled-opacity);
+    --pasidea-hover-mix: var(--loom-hover-mix);
+    --pasidea-sheen: var(--loom-sheen);
+    --pasidea-elevation-flat: none;
+    --pasidea-elevation-soft: var(--loom-shadow-weave);
+    --pasidea-elevation-raised: var(--loom-shadow-raised);
+    --pasidea-elevation-floating: var(--loom-shadow-float);
+    --pasidea-elevation-overlay: var(--loom-shadow-float);
+
+    --pasidea-z-base: var(--loom-z-weave);
+    --pasidea-z-sticky: var(--loom-z-sticky);
+    --pasidea-z-navigation: var(--loom-z-sticky);
+    --pasidea-z-popover: var(--loom-z-float);
+    --pasidea-z-modal: var(--loom-z-float);
+    --pasidea-z-toast: var(--loom-z-ambient);
+
+    --pasidea-duration-press: var(--loom-duration-tactile);
+    --pasidea-duration-hover: var(--loom-duration-hover);
+    --pasidea-duration-micro: var(--loom-duration-hover);
+    --pasidea-duration-release: var(--loom-duration-tactile);
+    --pasidea-duration-standard: var(--loom-duration-glide);
+    --pasidea-duration-page: var(--loom-duration-pop);
+    --pasidea-ease-standard: var(--loom-ease-glide);
+    --pasidea-ease-enter: var(--loom-spring-pop);
+    --pasidea-ease-exit: var(--loom-ease-glide);
+    --pasidea-ease-bounce-soft: var(--loom-spring-tactile);
+  }
+
+  /* 3.1 Seed Hue プリセット (一新された8種カラーコンビ + 旧互換シード) */
+  html[data-seed="cobalt"],
+  html[data-combo="cobalt-silk"]:not([data-seed]) {
+    --loom-hue: 248;
+    --loom-chroma: 0.16;
+  }
+  html[data-seed="emerald"],
+  html[data-combo="emerald-dew"]:not([data-seed]) {
+    --loom-hue: 168;
+    --loom-chroma: 0.125;
+  }
+  html[data-seed="coral"],
+  html[data-combo="coral-bloom"]:not([data-seed]) {
+    --loom-hue: 32;
+    --loom-chroma: 0.135;
+  }
+  html[data-seed="iris"],
+  html[data-combo="iris-velvet"]:not([data-seed]) {
+    --loom-hue: 284;
+    --loom-chroma: 0.14;
+  }
+  html[data-seed="amber"],
+  html[data-combo="amber-honey"]:not([data-seed]) {
+    --loom-hue: 82;
+    --loom-chroma: 0.105;
+  }
+  html[data-seed="sakura"],
+  html[data-combo="sakura-quartz"]:not([data-seed]) {
+    --loom-hue: 348;
+    --loom-chroma: 0.125;
+  }
+  html[data-seed="glacier"],
+  html[data-combo="glacier-cyan"]:not([data-seed]) {
+    --loom-hue: 212;
+    --loom-chroma: 0.12;
+  }
+  html[data-seed="graphite"],
+  html[data-combo="graphite-ink"]:not([data-seed]) {
+    --loom-hue: 255;
+    --loom-chroma: 0.035;
+  }
+
+  /* 旧シード識別子の後方互換サポート */
+  html[data-seed="blue"]     { --loom-hue: 248; --loom-chroma: 0.16; }
+  html[data-seed="forest"]   { --loom-hue: 168; --loom-chroma: 0.125; }
+  html[data-seed="sand"]     { --loom-hue: 82;  --loom-chroma: 0.105; }
+  html[data-seed="lavender"] { --loom-hue: 284; --loom-chroma: 0.14; }
+  html[data-seed="slate"]    { --loom-hue: 255; --loom-chroma: 0.035; }
+
+  /* Dark Theme (知覚均等ダーク空間) */
+  html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --loom-canvas: oklch(15% calc(var(--loom-chroma) * 0.10) var(--loom-hue));
+    --loom-weave: oklch(20% calc(var(--loom-chroma) * 0.12) var(--loom-hue));
+    --loom-weave-subtle: oklch(24% calc(var(--loom-chroma) * 0.14) var(--loom-hue));
+    --loom-weave-elevated: oklch(28.5% calc(var(--loom-chroma) * 0.15) var(--loom-hue));
+    --loom-float: oklch(23% calc(var(--loom-chroma) * 0.12) var(--loom-hue) / 88%);
+    --loom-float-solid: oklch(25% calc(var(--loom-chroma) * 0.13) var(--loom-hue));
+    --loom-ambient: oklch(27% calc(var(--loom-chroma) * 0.16) var(--loom-hue));
+
+    --loom-topbar-glass: oklch(19% calc(var(--loom-chroma) * 0.11) var(--loom-hue) / 72%);
+    --loom-weave-glass: oklch(20% calc(var(--loom-chroma) * 0.12) var(--loom-hue) / 76%);
+    --loom-weave-glass-wallpaper: oklch(19% calc(var(--loom-chroma) * 0.11) var(--loom-hue) / 60%);
+    --loom-weave-glass-hover: oklch(24% calc(var(--loom-chroma) * 0.13) var(--loom-hue) / 84%);
+    --loom-item-glass: oklch(24% calc(var(--loom-chroma) * 0.13) var(--loom-hue) / 64%);
+    --loom-item-hover: oklch(28% calc(var(--loom-chroma) * 0.14) var(--loom-hue) / 82%);
+    --loom-border-glass: oklch(38% calc(var(--loom-chroma) * 0.13) var(--loom-hue) / 72%);
+    --loom-scrim: oklch(8% 0.015 var(--loom-hue) / 58%);
+    --loom-wallpaper-scrim: linear-gradient(
+      180deg,
+      oklch(10% 0.02 var(--loom-hue) / 36%) 0%,
+      oklch(10% 0.02 var(--loom-hue) / 22%) 45%,
+      oklch(10% 0.02 var(--loom-hue) / 38%) 100%
+    );
+
+    --loom-ink: oklch(93% calc(var(--loom-chroma) * 0.06) var(--loom-hue));
+    --loom-ink-muted: oklch(74% calc(var(--loom-chroma) * 0.08) var(--loom-hue));
+    --loom-line: oklch(34% calc(var(--loom-chroma) * 0.12) var(--loom-hue));
+    --loom-line-strong: oklch(62% calc(var(--loom-chroma) * 0.12) var(--loom-hue));
+
+    --loom-accent: oklch(78% calc(var(--loom-chroma) * 0.95) var(--loom-hue));
+    --loom-on-accent: oklch(18% calc(var(--loom-chroma) * 0.25) var(--loom-hue));
+    --loom-accent-soft: oklch(30% calc(var(--loom-chroma) * 0.38) var(--loom-hue));
+    --loom-on-accent-soft: oklch(92% calc(var(--loom-chroma) * 0.18) var(--loom-hue));
+
+    --loom-success: oklch(78% 0.13 148);
+    --loom-on-success: oklch(20% 0.05 148);
+    --loom-success-soft: oklch(29% 0.07 148);
+    --loom-on-success-soft: oklch(92% 0.04 148);
+
+    --loom-warning: oklch(80% 0.14 75);
+    --loom-on-warning: oklch(22% 0.05 75);
+    --loom-warning-soft: oklch(31% 0.07 75);
+    --loom-on-warning-soft: oklch(92% 0.05 75);
+
+    --loom-danger: oklch(78% 0.14 25);
+    --loom-on-danger: oklch(22% 0.07 25);
+    --loom-danger-soft: oklch(30% 0.09 25);
+    --loom-on-danger-soft: oklch(93% 0.04 25);
+
+    --loom-swatch-cobalt-bg: oklch(31% 0.085 248);
+    --loom-swatch-cobalt-fg: oklch(78% 0.15 248);
+    --loom-swatch-emerald-bg: oklch(31% 0.068 168);
+    --loom-swatch-emerald-fg: oklch(78% 0.12 168);
+    --loom-swatch-coral-bg: oklch(32% 0.074 32);
+    --loom-swatch-coral-fg: oklch(78% 0.13 32);
+    --loom-swatch-iris-bg: oklch(31% 0.078 284);
+    --loom-swatch-iris-fg: oklch(78% 0.13 284);
+    --loom-swatch-amber-bg: oklch(32% 0.058 82);
+    --loom-swatch-amber-fg: oklch(79% 0.10 82);
+    --loom-swatch-sakura-bg: oklch(31% 0.07 348);
+    --loom-swatch-sakura-fg: oklch(78% 0.12 348);
+    --loom-swatch-glacier-bg: oklch(31% 0.065 212);
+    --loom-swatch-glacier-fg: oklch(78% 0.115 212);
+    --loom-swatch-graphite-bg: oklch(31% 0.02 255);
+    --loom-swatch-graphite-fg: oklch(78% 0.035 255);
+
+    /* 内蔵壁紙バリエーション 12種 (Dark OKLCH アトモスフィア) */
+    --loom-wp-clean: var(--loom-ambient-field), var(--loom-canvas);
+    --loom-wp-aurora:
+      radial-gradient(ellipse 75% 56% at 16% 12%, oklch(32% 0.095 168 / 62%), transparent 68%),
+      radial-gradient(ellipse 72% 55% at 86% 18%, oklch(30% 0.095 242 / 58%), transparent 66%),
+      radial-gradient(ellipse 80% 60% at 52% 96%, oklch(26% 0.07 200 / 50%), transparent 72%),
+      oklch(14.5% 0.022 210);
+    --loom-wp-dawn:
+      radial-gradient(ellipse 80% 56% at 22% 10%, oklch(32% 0.095 30 / 58%), transparent 68%),
+      radial-gradient(ellipse 72% 54% at 84% 24%, oklch(31% 0.08 72 / 48%), transparent 66%),
+      linear-gradient(165deg, oklch(16% 0.028 36) 0%, oklch(14% 0.025 292) 100%);
+    --loom-wp-twilight:
+      radial-gradient(ellipse 78% 58% at 18% 14%, oklch(31% 0.095 284 / 62%), transparent 68%),
+      radial-gradient(ellipse 74% 58% at 84% 22%, oklch(30% 0.085 334 / 48%), transparent 68%),
+      linear-gradient(168deg, oklch(15.5% 0.028 278) 0%, oklch(13.5% 0.03 250) 100%);
+    --loom-wp-fjord:
+      radial-gradient(ellipse 80% 56% at 15% 10%, oklch(31% 0.085 212 / 60%), transparent 66%),
+      radial-gradient(ellipse 75% 58% at 88% 76%, oklch(28% 0.075 246 / 54%), transparent 68%),
+      linear-gradient(175deg, oklch(15.5% 0.024 220) 0%, oklch(13.5% 0.026 238) 100%);
+    --loom-wp-komorebi:
+      radial-gradient(ellipse 74% 55% at 20% 10%, oklch(30% 0.08 144 / 58%), transparent 66%),
+      radial-gradient(ellipse 70% 54% at 82% 20%, oklch(29% 0.065 98 / 46%), transparent 64%),
+      linear-gradient(170deg, oklch(15.5% 0.024 150) 0%, oklch(13.5% 0.022 166) 100%);
+    --loom-wp-sakura:
+      radial-gradient(ellipse 78% 56% at 20% 12%, oklch(31% 0.085 348 / 56%), transparent 66%),
+      radial-gradient(ellipse 72% 56% at 85% 28%, oklch(29% 0.065 24 / 46%), transparent 68%),
+      linear-gradient(165deg, oklch(16% 0.024 348) 0%, oklch(14% 0.022 312) 100%);
+    --loom-wp-dune:
+      radial-gradient(ellipse 82% 56% at 78% 12%, oklch(31% 0.07 76 / 56%), transparent 68%),
+      radial-gradient(ellipse 76% 58% at 16% 84%, oklch(28% 0.06 52 / 48%), transparent 68%),
+      linear-gradient(168deg, oklch(16% 0.022 76) 0%, oklch(13.8% 0.024 60) 100%);
+    --loom-wp-cosmos:
+      radial-gradient(ellipse 76% 56% at 24% 16%, oklch(30% 0.105 266 / 64%), transparent 66%),
+      radial-gradient(ellipse 70% 54% at 82% 74%, oklch(28% 0.095 304 / 56%), transparent 68%),
+      linear-gradient(165deg, oklch(14% 0.032 266) 0%, oklch(11.8% 0.034 288) 100%);
+    --loom-wp-prism:
+      radial-gradient(ellipse 66% 52% at 14% 16%, oklch(31% 0.085 232 / 54%), transparent 64%),
+      radial-gradient(ellipse 64% 52% at 86% 18%, oklch(30% 0.085 342 / 50%), transparent 64%),
+      radial-gradient(ellipse 70% 54% at 52% 90%, oklch(29% 0.08 158 / 48%), transparent 66%),
+      oklch(14.5% 0.016 252);
+    --loom-wp-monolith:
+      radial-gradient(ellipse 84% 56% at 50% 0%, oklch(26% 0.014 255 / 65%), transparent 70%),
+      linear-gradient(165deg, oklch(16.5% 0.008 255) 0%, oklch(12.5% 0.01 255) 100%);
+    --loom-wp-paper:
+      radial-gradient(ellipse 80% 56% at 25% 10%, oklch(27% 0.028 82 / 58%), transparent 68%),
+      radial-gradient(ellipse 76% 58% at 82% 86%, oklch(25% 0.024 66 / 52%), transparent 70%),
+      linear-gradient(175deg, oklch(16.8% 0.016 80) 0%, oklch(14.2% 0.018 70) 100%);
+
+    --loom-beam: oklch(100% 0 0 / 22%);
+    --loom-sheen: inset 0 1px 0 oklch(100% 0 0 / 12%);
+    --loom-shadow-float: 0 14px 36px oklch(0% 0 0 / 34%);
+
+    --loom-board-wood: oklch(73% 0.075 76);
+    --loom-board-wood-surface: oklch(78% 0.072 78);
+    --loom-board-wood-border: oklch(54% 0.078 72);
+    --loom-board-wood-line: oklch(30% 0.045 66);
+    --loom-board-koma: oklch(91% 0.042 82);
+    --loom-board-koma-border: oklch(54% 0.076 70);
+    --loom-board-koma-ink: oklch(19% 0.025 65);
+    --loom-board-koma-promoted: oklch(49% 0.18 26);
+    --loom-board-felt-frame: oklch(26% 0.048 168);
+    --loom-board-felt-cell: oklch(39% 0.074 166);
+    --loom-board-felt-playable: oklch(47% 0.088 165);
+  }
+
+  /* 情報密度プリセット */
+  html[data-density="spacious"] { --loom-content-gap: var(--loom-space-24); }
+  html[data-density="compact"]  { --loom-content-gap: var(--loom-space-8); }
+  html[data-density="focus"]    { --loom-content-gap: var(--loom-space-16); }
+
+  /* Section 7: Quiet Mode (静寂 — 彩度抑制・バネ排除・光量半減) */
+  html[data-comfort="quiet"],
+  html[data-comfort="calm"] {
+    --loom-chroma: 0.06;
+    --loom-spring-tactile: var(--loom-ease-glide);
+    --loom-spring-pop: var(--loom-ease-glide);
+    --loom-glow: oklch(from var(--loom-accent) l c h / 12%);
+    --loom-beam: oklch(100% 0 0 / 16%);
+    --loom-sheen: none;
+    --loom-ambient-field: none;
+  }
+}
+
+/* ==========================================================================
+   2. Base & Accessibility (WCAG 2.2 AA / Keyboard / Skip Link / Tabular)
+   ========================================================================== */
+@layer loom.base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-padding-block-start: calc(var(--loom-header-height) + var(--loom-space-16));
+  }
+
+  body {
+    margin: 0;
+    background: var(--loom-canvas);
+    color: var(--loom-ink);
+    font-family: var(--loom-font-sans);
+    font-size: var(--loom-text-body);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+  }
+
+  img, video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  button, a, input, select, textarea, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: var(--loom-focus-width) solid var(--loom-accent);
+    outline-offset: var(--loom-focus-offset);
+  }
+
+  :where(button, input, select, textarea):disabled,
+  [aria-disabled="true"] {
+    opacity: var(--loom-disabled-opacity);
+    cursor: not-allowed;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .loom-skip-link:not(:focus),
+  .pasidea-skip-link:not(:focus),
+  .loom-sr-only,
+  .pasidea-sr-only {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .loom-skip-link:focus,
+  .pasidea-skip-link:focus {
+    position: fixed;
+    inset-block-start: var(--loom-space-12);
+    inset-inline-start: var(--loom-space-16);
+    z-index: var(--loom-z-skip);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--loom-hit-min);
+    padding: var(--loom-space-12) var(--loom-space-24);
+    border-radius: var(--loom-radius-full);
+    background: var(--loom-accent);
+    color: var(--loom-on-accent);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--loom-shadow-float);
+  }
+
+  /* Fluid Type Scale Utility Classes */
+  .loom-display, .pasidea-display {
+    margin: 0;
+    font-family: var(--loom-font-display);
+    font-size: var(--loom-text-display);
+    font-weight: 700;
+    line-height: 1.22;
+  }
+  .loom-headline, .pasidea-headline {
+    margin: 0;
+    font-size: var(--loom-text-headline);
+    font-weight: 700;
+    line-height: 1.30;
+  }
+  .loom-title, .pasidea-title {
+    margin: 0;
+    font-size: var(--loom-text-title);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .loom-heading, .pasidea-heading {
+    margin: 0;
+    font-size: var(--loom-text-heading);
+    font-weight: 700;
+    line-height: 1.40;
+  }
+  .loom-body, .pasidea-body {
+    margin: 0;
+    font-size: var(--loom-text-body);
+    font-weight: 400;
+    line-height: 1.65;
+  }
+  .loom-label, .pasidea-label {
+    font-size: var(--loom-text-label);
+    font-weight: 600;
+    line-height: 1.40;
+  }
+  .loom-caption, .pasidea-caption {
+    margin: 0;
+    font-size: var(--loom-text-caption);
+    font-weight: 500;
+    line-height: 1.40;
+    color: var(--loom-ink-muted);
+  }
+  .loom-tabular, .pasidea-number {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ==========================================================================
+   3. Spatial Layout & Container Queries (LOOM-LAY-001 / LOOM-LAY-002)
+   ========================================================================== */
+@layer loom.layout {
+  .loom-field,
+  .pasidea-page-container {
+    inline-size: 100%;
+    max-inline-size: var(--loom-wide-max);
+    margin-inline: auto;
+    padding: var(--loom-space-24);
+  }
+
+  .loom-stack,
+  .pasidea-stack {
+    display: grid;
+    gap: var(--loom-content-gap);
+  }
+
+  .loom-grid,
+  .pasidea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--loom-card-min-width)), 1fr));
+    gap: var(--loom-space-16);
+  }
+
+  .loom-actions,
+  .pasidea-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--loom-gap-min);
+  }
+
+  .loom-topbar,
+  .pasidea-topbar {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--loom-z-sticky);
+    background: var(--loom-topbar-glass);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    border-block-end: var(--loom-border-width) solid var(--loom-line);
+  }
+
+  .loom-topbar-inner,
+  .pasidea-topbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--loom-space-16);
+    max-inline-size: var(--loom-wide-max);
+    min-block-size: var(--loom-header-height);
+    margin-inline: auto;
+    padding-inline: var(--loom-space-24);
+  }
+}
+
+/* ==========================================================================
+   4. Components (Weave, Float, Ambient, Tactile Button)
+   ========================================================================== */
+@layer loom.components {
+  /* Layer 2: Weave (主作業面 — コンテナクエリ駆動) */
+  .loom-weave,
+  .pasidea-card {
+    container-type: inline-size;
+    container-name: loom-weave;
+    display: grid;
+    gap: var(--loom-space-16);
+    min-inline-size: 0;
+    background: var(--loom-weave);
+    border: var(--loom-border-width) solid var(--loom-line);
+    border-radius: var(--loom-radius-lg);
+    padding: var(--loom-space-20);
+    box-shadow: var(--loom-shadow-weave);
+  }
+
+  .loom-card-header,
+  .pasidea-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--loom-space-8);
+  }
+
+  @container loom-weave (max-width: 420px) {
+    .loom-card-header,
+    .pasidea-card-header {
+      gap: var(--loom-space-8);
+    }
+  }
+
+  /* Layer 3: Float (浮遊補助面 — ダイアログ・シート・ポップオーバー) */
+  .loom-float,
+  .pasidea-dialog {
+    background: var(--loom-float);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--loom-border-width) solid var(--loom-line);
+    border-radius: var(--loom-radius-xl);
+    box-shadow: var(--loom-shadow-float);
+    color: var(--loom-ink);
+    z-index: var(--loom-z-float);
+  }
+
+  .pasidea-dialog {
+    inline-size: min(var(--loom-dialog-max-width), calc(100% - var(--loom-space-32)));
+    max-block-size: calc(100dvh - var(--loom-space-32));
+    padding: var(--loom-space-24);
+  }
+
+  .pasidea-dialog::backdrop,
+  .loom-float::backdrop {
+    background: var(--loom-scrim);
+  }
+
+  /* Layer 4: Ambient (気配 — トースト・進行ステータス・状態通知) */
+  .loom-ambient,
+  [data-role="ambient"],
+  .pasidea-toast-region {
+    z-index: var(--loom-z-ambient);
+  }
+
+  .pasidea-toast-region {
+    position: fixed;
+    inset-inline-end: var(--loom-space-16);
+    inset-block-end: var(--loom-space-24);
+    max-inline-size: min(440px, calc(100% - var(--loom-space-32)));
+    z-index: var(--loom-z-ambient);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--loom-space-12);
+    padding: var(--loom-space-12) var(--loom-space-16);
+    border-radius: var(--loom-radius-lg);
+    border: var(--loom-border-width) solid var(--loom-line);
+    background: var(--loom-ambient);
+    color: var(--loom-ink);
+    box-shadow: var(--loom-shadow-ambient);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition:
+      opacity var(--loom-duration-glide) var(--loom-ease-glide),
+      transform var(--loom-duration-pop) var(--loom-spring-pop);
+  }
+
+  .pasidea-toast-region.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  /* 当たり判定(外側 >= 48x48px)と視覚面(内側 scale(0.96))の分離 */
+  .loom-button,
+  .pasidea-button {
+    --button-bg: var(--loom-accent);
+    --button-fg: var(--loom-on-accent);
+    --button-border: transparent;
+    --button-shadow: var(--loom-sheen);
+
+    display: inline-grid;
+    min-inline-size: var(--loom-hit-min);
+    min-block-size: var(--loom-hit-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--loom-radius-full);
+    background: transparent;
+    color: var(--button-fg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .loom-button-face,
+  .pasidea-button-face {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--loom-space-8);
+    min-block-size: var(--loom-hit-min);
+    padding: 0 22px;
+    border: var(--loom-border-width) solid var(--button-border);
+    border-radius: var(--loom-radius-full);
+    background: var(--button-bg);
+    color: var(--button-fg);
+    box-shadow: var(--button-shadow);
+    transition:
+      transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+      filter var(--loom-duration-hover) ease,
+      background-color var(--loom-duration-hover) ease;
+  }
+
+  .loom-button:hover:not(:disabled) .loom-button-face,
+  .loom-button:hover:not(:disabled) .pasidea-button-face,
+  .pasidea-button:hover:not(:disabled) .pasidea-button-face {
+    filter: brightness(1.06);
+  }
+
+  .loom-button:active:not(:disabled) .loom-button-face,
+  .loom-button:active:not(:disabled) .pasidea-button-face,
+  .pasidea-button:active:not(:disabled) .pasidea-button-face,
+  .loom-icon-button:active:not(:disabled) .loom-button-face,
+  .pasidea-icon-button:active:not(:disabled) .pasidea-button-face {
+    transform: scale(0.97);
+  }
+
+  .loom-button[data-variant="subtle"],
+  .pasidea-button-secondary {
+    --button-bg: var(--loom-weave-subtle);
+    --button-fg: var(--loom-ink);
+    --button-shadow: none;
+  }
+
+  .loom-button[data-variant="tonal"] {
+    --button-bg: var(--loom-accent-soft);
+    --button-fg: var(--loom-on-accent-soft);
+    --button-shadow: none;
+  }
+
+  .loom-button[data-variant="outline"],
+  .pasidea-button-outline {
+    --button-bg: transparent;
+    --button-fg: var(--loom-ink);
+    --button-border: var(--loom-line-strong);
+    --button-shadow: none;
+  }
+
+  .loom-button[data-variant="ghost"],
+  .pasidea-button-text {
+    --button-bg: transparent;
+    --button-fg: var(--loom-accent);
+    --button-shadow: none;
+  }
+
+  .loom-button[data-variant="danger"],
+  .pasidea-button-danger {
+    --button-bg: var(--loom-danger);
+    --button-fg: var(--loom-on-danger);
+    --button-shadow: none;
+  }
+
+  .loom-icon-button,
+  .pasidea-icon-button {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--loom-hit-min);
+    block-size: var(--loom-hit-min);
+    min-inline-size: var(--loom-hit-min);
+    min-block-size: var(--loom-hit-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--loom-radius-full);
+    background: transparent;
+    color: var(--loom-ink-muted);
+    cursor: pointer;
+  }
+
+  .loom-icon-button :is(.loom-button-face, .pasidea-button-face),
+  .pasidea-icon-button :is(.loom-button-face, .pasidea-button-face) {
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    box-shadow: none;
+  }
+
+  /* Badges, Progress, Inputs, Segmented Controls, Switches & Disclosures */
+  .loom-badge,
+  .pasidea-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--loom-space-4);
+    padding: var(--loom-space-4) var(--loom-space-8);
+    border-radius: var(--loom-radius-sm);
+    font-size: var(--loom-text-caption);
+    font-weight: 600;
+    background: var(--loom-weave-subtle);
+    color: var(--loom-ink-muted);
+  }
+
+  .loom-badge-accent,
+  .pasidea-badge-primary {
+    background: var(--loom-accent-soft);
+    color: var(--loom-on-accent-soft);
+  }
+
+  .loom-progress,
+  .pasidea-progress {
+    inline-size: 100%;
+    block-size: 8px;
+    border-radius: var(--loom-radius-full);
+    background: var(--loom-weave-subtle);
+    overflow: hidden;
+  }
+
+  .loom-progress-bar,
+  .pasidea-progress-bar {
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--loom-accent);
+    transition: inline-size var(--loom-duration-glide) var(--loom-ease-glide), width var(--loom-duration-glide) var(--loom-ease-glide);
+  }
+
+  .loom-field-group,
+  .pasidea-field {
+    display: grid;
+    gap: var(--loom-space-8);
+  }
+
+  .loom-field-group label,
+  .pasidea-field label {
+    font-weight: 600;
+  }
+
+  .loom-input,
+  .loom-textarea,
+  .loom-select,
+  .pasidea-input,
+  .pasidea-textarea,
+  .pasidea-select {
+    inline-size: 100%;
+    min-block-size: var(--loom-hit-min);
+    padding: var(--loom-space-12) var(--loom-space-16);
+    border: var(--loom-border-width) solid var(--loom-line-strong);
+    border-radius: var(--loom-radius-md);
+    background: var(--loom-weave);
+    color: var(--loom-ink);
+  }
+
+  .pasidea-segmented {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .loom-segmented-track,
+  .pasidea-segmented-track {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--loom-space-4);
+    padding: var(--loom-space-4);
+    background: var(--loom-weave-subtle);
+    border-radius: var(--loom-radius-full);
+  }
+
+  .loom-segment,
+  .pasidea-segment {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: var(--loom-space-8);
+    min-block-size: var(--loom-hit-min);
+    padding-inline: var(--loom-space-16);
+    border-radius: var(--loom-radius-full);
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--loom-duration-hover) var(--loom-ease-glide),
+      color var(--loom-duration-hover) var(--loom-ease-glide);
+  }
+
+  .loom-segment input,
+  .pasidea-segment input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .loom-segment:has(input:checked),
+  .pasidea-segment:has(input:checked) {
+    background: var(--loom-accent);
+    color: var(--loom-on-accent);
+  }
+
+  .pasidea-choice-group {
+    display: grid;
+    gap: var(--loom-space-8);
+    padding: 0;
+    border: 0;
+    margin: 0;
+  }
+
+  .pasidea-choice-card {
+    display: flex;
+    align-items: center;
+    gap: var(--loom-space-16);
+    min-block-size: var(--loom-hit-lg);
+    padding: var(--loom-space-16);
+    background: var(--loom-weave-subtle);
+    border: var(--loom-border-width) solid var(--loom-line);
+    border-radius: var(--loom-radius-lg);
+    cursor: pointer;
+    transition:
+      background-color var(--loom-duration-hover) var(--loom-ease-glide),
+      border-color var(--loom-duration-hover) var(--loom-ease-glide);
+  }
+
+  .pasidea-choice-card:has(input:checked) {
+    background: var(--loom-accent-soft);
+    color: var(--loom-on-accent-soft);
+    border-color: var(--loom-accent);
+  }
+
+  .pasidea-choice-content {
+    display: grid;
+    gap: var(--loom-space-4);
+  }
+
+  .pasidea-settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--loom-hit-lg);
+    gap: var(--loom-space-16);
+    padding: var(--loom-space-16);
+    background: var(--loom-weave-subtle);
+    border-radius: var(--loom-radius-lg);
+    cursor: pointer;
+  }
+
+  .pasidea-settings-description {
+    display: grid;
+    gap: var(--loom-space-4);
+    min-inline-size: 0;
+  }
+
+  .loom-switch,
+  .pasidea-switch {
+    appearance: none;
+    inline-size: 52px;
+    block-size: 32px;
+    border-radius: var(--loom-radius-full);
+    background: var(--loom-weave-elevated);
+    border: 2px solid var(--loom-line-strong);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--loom-duration-hover) var(--loom-ease-glide),
+      border-color var(--loom-duration-hover) var(--loom-ease-glide);
+  }
+
+  .loom-switch::before,
+  .pasidea-switch::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-start: 4px;
+    inline-size: 20px;
+    block-size: 20px;
+    border-radius: 50%;
+    background: var(--loom-line-strong);
+    transition: transform var(--loom-duration-tactile) var(--loom-spring-tactile), background-color var(--loom-duration-hover) ease;
+  }
+
+  .loom-switch:checked,
+  .pasidea-switch:checked {
+    background: var(--loom-accent);
+    border-color: var(--loom-accent);
+  }
+
+  .loom-switch:checked::before,
+  .pasidea-switch:checked::before {
+    background: var(--loom-on-accent);
+    transform: translateX(20px);
+  }
+
+  .loom-disclosure,
+  .pasidea-disclosure {
+    background: var(--loom-weave-subtle);
+    border: var(--loom-border-width) solid var(--loom-line);
+    border-radius: var(--loom-radius-lg);
+  }
+
+  .loom-disclosure summary,
+  .pasidea-disclosure summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--loom-hit-min);
+    gap: var(--loom-space-16);
+    padding: var(--loom-space-16);
+    list-style: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .loom-disclosure summary::-webkit-details-marker,
+  .pasidea-disclosure summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pasidea-chevron {
+    inline-size: var(--loom-icon-size-sm);
+    block-size: var(--loom-icon-size-sm);
+    stroke: currentColor;
+    stroke-width: var(--loom-icon-stroke);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    transition: transform var(--loom-duration-glide) var(--loom-ease-glide);
+  }
+
+  .loom-disclosure[open] .pasidea-chevron,
+  .pasidea-disclosure[open] .pasidea-chevron {
+    transform: rotate(180deg);
+  }
+
+  .loom-disclosure-content,
+  .pasidea-disclosure-content {
+    padding: 0 var(--loom-space-16) var(--loom-space-16);
+  }
+}
+
+/* ==========================================================================
+   5. Co-Agency Patterns & Lumina 3.0 (AI共生UI — Section 5 & 6.3)
+   ========================================================================== */
+@layer loom.agency {
+  /* 1. Observing (観測 — 静かな待機状態) */
+  [data-agency="observing"] {
+    border-style: solid;
+  }
+
+  /* 2. Thinking (推論 — Lumina Breath 淡い光の呼吸) */
+  [data-agency="thinking"],
+  .loom-lumina-breath {
+    animation: loomBreath 2.2s ease-in-out infinite;
+  }
+
+  /* 3. Drafting (仮提案 — LOOM-AI-001: 透過背景 + 破線枠で確定データと明確に分離) */
+  [data-agency="drafting"] {
+    background: oklch(from var(--loom-weave) l c h / 72%);
+    border: 1.5px dashed var(--loom-accent);
+    position: relative;
+  }
+
+  .loom-agency-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--loom-space-4);
+    padding: 2px var(--loom-space-8);
+    border-radius: var(--loom-radius-sm);
+    border: 1px dashed var(--loom-accent);
+    background: var(--loom-accent-soft);
+    color: var(--loom-on-accent-soft);
+    font-size: var(--loom-text-caption);
+    font-weight: 700;
+  }
+
+  /* 4. Acting (代行中 — Lumina Flow 進行方向へ流れる光) */
+  [data-agency="acting"],
+  .loom-lumina-flow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-agency="acting"]::after,
+  .loom-lumina-flow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 15%, var(--loom-beam) 50%, transparent 85%);
+    transform: translateX(-110%);
+    animation: loomFlow 1.5s var(--loom-ease-glide) infinite;
+    pointer-events: none;
+  }
+
+  /* 5. Settled (確定 — 実線へ戻り Lumina Sweep が1回だけ通過して静止) */
+  [data-agency="settled"],
+  .loom-lumina-sweep {
+    position: relative;
+    overflow: hidden;
+    border-style: solid;
+  }
+
+  [data-agency="settled"]::after,
+  .loom-lumina-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, var(--loom-beam) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: loomSweep 480ms var(--loom-ease-glide) 1 forwards;
+    pointer-events: none;
+  }
+
+  /* Lumina Shimmer (読み込み待機スケルトン) */
+  .loom-lumina-shimmer,
+  .pasidea-skeleton {
+    position: relative;
+    overflow: hidden;
+    background: var(--loom-weave-subtle);
+    border-radius: var(--loom-radius-md);
+  }
+
+  .loom-lumina-shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 20%, var(--loom-beam) 50%, transparent 80%);
+    transform: translateX(-110%);
+    animation: loomFlow 1.8s var(--loom-ease-glide) infinite;
+    pointer-events: none;
+  }
+
+  /* Lumina 同時稼働上限（最大2箇所）を超えた要素は静止 */
+  [data-lumina-capped="true"],
+  [data-lumina-capped="true"]::after {
+    animation: none !important;
+  }
+
+  @keyframes loomBreath {
+    0%, 100% { box-shadow: 0 0 0 0 transparent; }
+    50%      { box-shadow: 0 0 0 4px var(--loom-glow); }
+  }
+
+  @keyframes loomFlow {
+    to { transform: translateX(110%); }
+  }
+
+  @keyframes loomSweep {
+    to { transform: translateX(120%); }
+  }
+}
+
+/* ==========================================================================
+   6. View Transitions, Focus Mode & Reduced Motion (LOOM-MOT-001 / LOOM-MOT-002)
+   ========================================================================== */
+@layer loom.motion {
+  /* View Transitions による空間の連続性 */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--loom-duration-glide);
+    animation-timing-function: var(--loom-ease-glide);
+  }
+
+  /* Focus Mode (集中 — ナビゲーションや補助情報 Ambient のコントラストを抑制) */
+  html[data-comfort="focus"] [data-role="ambient"],
+  html[data-comfort="focus"] nav,
+  html[data-comfort="focus"] .pasidea-topbar,
+  html[data-comfort="focus"] .app-footer,
+  html[data-comfort="focus"] .weather-summary-row {
+    opacity: 0.45;
+    transition: opacity 240ms var(--loom-ease-glide);
+  }
+
+  html[data-comfort="focus"] [data-role="ambient"]:is(:hover, :focus-within),
+  html[data-comfort="focus"] nav:is(:hover, :focus-within),
+  html[data-comfort="focus"] .pasidea-topbar:is(:hover, :focus-within),
+  html[data-comfort="focus"] .app-footer:is(:hover, :focus-within),
+  html[data-comfort="focus"] .weather-summary-row:is(:hover, :focus-within) {
+    opacity: 1;
+  }
+
+  /* LOOM-MOT-002 [MUST]: 省モーション時は移動・弾性・流光・View Transitionを即座に無力化 */
+  html[data-motion="reduced"] *,
+  html[data-motion="reduced"] *::before,
+  html[data-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    view-transition-name: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      view-transition-name: none !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .loom-button-face,
+    .pasidea-button-face,
+    .pasidea-choice-card {
+      border: 1px solid ButtonText;
+    }
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

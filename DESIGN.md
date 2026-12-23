@@ -1,12 +1,16 @@
-# 現行UI方針（Pasidea DesignSystem 4.0 / PDS4）
+# 現行UI方針（Pasidea Loom 1.0 / Gen-6）
 
-現行デザイン規格は **Pasidea DesignSystem 4.0（PDS4）—「迷わない UI。」**（`DesignSystem/PASIDEA_DESIGN_SYSTEM_4.0.md` および `css/pasidea-4.0.css`）。以下は旧仕様の記述より優先する。
+現行デザイン規格は **Pasidea Loom 1.0（Gen-6）—「意図を織り、気配で伝える。」**（`DesignSystem/PASIDEA_LOOM_1.0.md`、`LOOM_RULES.md`、および `css/pasidea-loom-1.0.css`）。以下は旧仕様の記述より優先する。
 
-- **ベースCSSと色管理**：`css/pasidea-4.0.css` を唯一の正本とし、すべての色は `--pasidea-*` トークンで指定する（`PDS4-COL-001`）。Material 3 準拠の 5 段階 Surface 階層（Lowest / Base / Low / Mid / High / Highest）で情報の重なりを表現する。
-- **テーマと厳選5種カラーコンビ**：Light / Dark / System の3モード（`data-theme`）および WCAG 2.2 AA 準拠の厳選5種カラーコンビ（`blue-breeze` / `forest-calm` / `sand-milk` / `lavender-mist` / `slate-modern`、`data-combo`）を提供する。
-- **快適性・情報密度・省モーション**：`data-comfort="standard" | "calm"`、`data-density="comfortable" | "spacious" | "compact" | "focus"`、`data-motion="standard" | "reduced"` および `prefers-reduced-motion` に完全連動する。
-- **操作領域と標準コンポーネント**：すべての操作部品は最小 48×48px・隣接間隔 8px 以上を確保する（`PDS4-DIM-001`）。ボタンは外枠と `.pasidea-button-face` を分離し、`scale(0.96)` と `220ms` ソフトバウンスで弾性フィードバックを返す。
-- **ネイティブダイアログ禁止と流光（Lumina）演出**：`alert()` / `confirm()` / `prompt()` は使用せず、`.pasidea-dialog` または `#pasidea-toast-region` を使用する。機能的な状態変化として `.pasidea-lumina-shimmer`（スケルトン読込）、`.pasidea-lumina-guide`（進捗バー）、`.pasidea-lumina-sweep`（保存・完了）、`.pasidea-lumina-aura`（計測・生成中）を適用する。
+- **4次元空間モデルと重なり順（Spatial Presence）**：Material 3 由来の6段階Surfaceを廃止し、`Canvas`（`--loom-canvas`）/ `Weave`（`--loom-weave`）/ `Float`（`--loom-float`）/ `Ambient`（`--loom-ambient`）の4層で空間を構成する。`z-index` の数値直書きを禁止し、`--loom-z-*` トークンのみを使用する（`LOOM-LAY-002`）。`@container` クエリ駆動レイアウトで部品自身の空間応答性を保つ（`LOOM-LAY-001`）。
+- **知覚均等カラーエンジン（Chroma Weave）**：`css/pasidea-loom-1.0.css` を唯一の正本とし、`oklch()` と `--loom-hue` / `--loom-chroma` から全空間レイヤー・文字・境界線・光量を自動生成する。色の直書き（Hex / RGB / HSL）を禁止する（`LOOM-COL-001`）。5種のSeed Hueプリセット（`blue` / `forest` / `sand` / `lavender` / `slate`、`data-seed`）と独立意味色（Success `148` / Warning `75` / Danger `25`、`LOOM-COL-002`）、非色覚併記（`LOOM-COL-003`）を提供する。
+- **光学的角丸・流体文字・操作領域**：`clamp()` による流体タイポグラフィ、光学的入れ子角丸（`8px` / `14px` / `22px` / `30px` / `9999px`）、最小操作領域 `48×48px`・隣接間隔 `8px` 以上を確保する（`LOOM-DIM-001`）。ボタンは `.loom-button` と `.loom-button-face` に分離し、変化する数値には `.loom-tabular` を付与する。ネイティブダイアログ（`alert()` / `confirm()` / `prompt()`）は禁止する。
+- **AI共生UI（Co-Agency Patterns）**：`data-agency="observing" | "thinking" | "drafting" | "acting" | "settled"` の5状態を備え、未承認提案は破線枠と承認操作で分離し（`LOOM-AI-001`）、代行中は同一領域に停止ボタンを常設し、一括変更には「元に戻す（Undo）」を提供する（`LOOM-AI-002`）。
+- **生きた質感と認知負荷コントロール（Kinetic Presence & Cognitive Comfort）**：CSS `linear()` 物理スプリング（`--loom-spring-tactile` / `--loom-spring-pop`）、View Transitions（`LOOM-MOT-001`）、機能的流光 Lumina 3.0（同時稼働は最大2箇所）を備える。`html[data-comfort="flow" | "focus" | "quiet"]`、および `prefers-reduced-motion: reduce` / `html[data-motion="reduced"]` に完全連動する（`LOOM-MOT-002`）。
+
+---
+
+# 旧UI方針履歴（Pasidea DesignSystem 4.0 / PDS4）
 
 ---
 

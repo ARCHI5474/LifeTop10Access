@@ -9,6 +9,7 @@ import { initProfile, renderProfile } from './profile.js?v=9.0';
 import { initGameBox } from './gamebox-plus.js?v=1';
 import { initExtraGames } from './extra-games.js?v=10-access-plus';
 import { initCasualGames } from './casual-games.js?v=10-access-plus';
+import { initFeaturedGames } from './featured-games.js?v=1.0';
 import { initDataManagement } from './data-management.js?v=9.0';
 import { initCloudSync } from './cloud-sync.js?v=10.0-ui8';
 import { initSyncExplanation } from './sync-explanation.js?v=9.0';
@@ -108,9 +109,8 @@ Object.assign(window, {
         if (!document.getElementById('settings-panel').classList.contains('active')) toggleSettings();
         document.getElementById('settings-tab-profile')?.click();
         const body = document.querySelector('#settings-panel .settings-body');
-        const section = document.getElementById('profile-section');
-        body.scrollTop += section.getBoundingClientRect().top - body.getBoundingClientRect().top - 12;
-        document.getElementById('username-input').focus({ preventScroll: true });
+        if (body) body.scrollTop = 0;
+        document.getElementById('username-input')?.focus({ preventScroll: true });
     },
     toggleSettings,
     toggleHelp,
@@ -221,6 +221,7 @@ window.addEventListener('DOMContentLoaded', () => {
         applyAdvancedSettings();
         initExtraGames();
         initCasualGames();
+        initFeaturedGames();
         initGameBox();
 
         const bookmarkForm = document.getElementById('bookmark-dialog-form');

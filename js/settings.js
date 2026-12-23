@@ -1,5 +1,5 @@
 /* LifeTop - PDS4 settings panel controls */
-import { colorCombos, bgPresets, fontStyles, userConfig } from "./config.js?v=9.0";
+import { colorCombos, bgPresets, WALLPAPER_VARIATIONS, fontStyles, userConfig } from "./config.js?v=9.0";
 import { applyStyles, renderColorCombos, renderBgPresets, renderBgSelector } from "./styles.js?v=9.0";
 import { save } from "./storage.js?v=9.0";
 import { updateClock, updateGreeting } from "./clock.js?v=9.0";
@@ -41,22 +41,63 @@ function bindDialogFocusTrap(dialogEl) {
     });
 }
 
+function escapeAttr(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[ch]);
+}
+
+function renderFontStyles() {
+    const fontsContainer = document.getElementById('font-styles');
+    if (!fontsContainer) return;
+    const matched = fontStyles.some(f => f.family === userConfig.fontFamily);
+    fontsContainer.innerHTML = fontStyles.map((f, idx) => {
+        const isActive = matched ? f.family === userConfig.fontFamily : idx === 0;
+        const callArg = JSON.stringify(f.family).replace(/"/g, '&quot;');
+        return `<button type="button" class="clock-font-card font-btn ${isActive ? 'active' : ''}" aria-pressed="${isActive}" onclick="setFontFamily(${callArg}, this)">
+            <span class="clock-font-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+            <span class="clock-font-specimen loom-tabular" style="font-family:${escapeAttr(f.family)}">12:34</span>
+            <span class="clock-font-meta">
+                <strong>${f.label || f.name}</strong>
+                <small>${f.tag || f.name}</small>
+            </span>
+        </button>`;
+    }).join('');
+}
+
+function updateClockSettingsPreview() {
+    const previewEl = document.getElementById('settings-clock-preview');
+    const secPreviewEl = document.getElementById('settings-clock-sec-preview');
+    if (!previewEl) return;
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const s = String(now.getSeconds()).padStart(2, '0');
+    let suffix = '';
+    if (userConfig.clock12h) {
+        suffix = h >= 12 ? ' PM' : ' AM';
+        h = h % 12 || 12;
+    }
+    previewEl.textContent = `${String(h).padStart(2, '0')}:${m}${suffix}`;
+    const activeFont = fontStyles.find(item => item.family === userConfig.fontFamily);
+    previewEl.style.fontFamily = activeFont ? activeFont.family : 'var(--loom-font-display)';
+    if (secPreviewEl) {
+        secPreviewEl.textContent = s;
+        secPreviewEl.hidden = !userConfig.clockShowSec;
+    }
+}
+
 // ピッカーの初期化
 export function initPickers() {
     initSettingsCategories();
     renderColorCombos();
     renderBgPresets();
+    renderBgSelector();
+    renderFontStyles();
+    updateClockSettingsPreview();
     ['settings-panel', 'game-modal', 'help-modal', 'weather-detail-modal', 'bookmark-dialog'].forEach(id => {
         bindDialogFocusTrap(document.getElementById(id));
     });
-
-    const fontsContainer = document.getElementById('font-styles');
-    if (fontsContainer) {
-        fontsContainer.innerHTML = fontStyles.map(f => {
-            const activeClass = (f.family === userConfig.fontFamily) ? 'active' : '';
-            return `<button type="button" class="pasidea-button pasidea-button-outline font-btn ${activeClass}" aria-pressed="${f.family === userConfig.fontFamily}" style="font-family:${f.family}" onclick="setFontFamily(${JSON.stringify(f.family).replace(/"/g, '&quot;')}, this)"><span class="pasidea-button-face">${f.name}</span></button>`;
-        }).join('');
-    }
 
     const imageUrlInput = document.getElementById('background-image-url');
     const imageUpload = document.getElementById('background-image-upload');
@@ -86,7 +127,12 @@ function initSettingsCategories() {
     tabs.className = 'settings-category-tabs pasidea-segmented-track';
     tabs.setAttribute('role', 'tablist');
     tabs.setAttribute('aria-label', '設定カテゴリ');
-    const labels = { profile: 'プロフィール', appearance: '外観', clock: '時計', advanced: '詳細' };
+    const labels = {
+        profile: ['プロフィール', 'person'],
+        appearance: ['外観', 'contrast'],
+        clock: ['時計', 'schedule'],
+        advanced: ['詳細', 'settings']
+    };
     const panels = Object.keys(labels).map(category => {
         const panel = document.createElement('div');
         panel.id = `settings-category-${category}`;
@@ -99,8 +145,8 @@ function initSettingsCategories() {
         body.append(panel);
         return panel;
     });
-    tabs.innerHTML = Object.entries(labels).map(([key, label]) =>
-        `<button type="button" id="settings-tab-${key}" class="pasidea-segment" role="tab" aria-controls="settings-category-${key}">${label}</button>`).join('');
+    tabs.innerHTML = Object.entries(labels).map(([key, [label, glyph]]) =>
+        `<button type="button" id="settings-tab-${key}" class="pasidea-segment quickpanel-tab" role="tab" aria-controls="settings-category-${key}"><span class="material-symbols-outlined" aria-hidden="true">${glyph}</span><span>${label}</span></button>`).join('');
     const buttons = [...tabs.children];
     let prevCategoryIdx = 0;
     const select = index => {
@@ -133,12 +179,19 @@ function initSettingsCategories() {
             buttons[next].focus();
         });
     });
-    body.insertBefore(tabs, panels[0]);
+    body.prepend(tabs);
+    const noticeArea = document.getElementById('notice-area');
+    const releaseNotes = body.querySelector('.settings-release-notes');
+    if (noticeArea) body.append(noticeArea);
+    if (releaseNotes) body.append(releaseNotes);
 
     const adaptiveSection = document.createElement('section');
-    adaptiveSection.className = 'settings-section pasidea-card pasidea-stack';
+    adaptiveSection.className = 'settings-section loom-weave pasidea-card pasidea-stack';
     adaptiveSection.innerHTML = `
-        <h3 class="pasidea-heading settings-label">テーマとレイアウト</h3>
+        <div class="quickpanel-section-head">
+            <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> テーマと快適性</h3>
+            <p class="pasidea-caption settings-help">明暗テーマと画面全体の刺激量を切り替えます</p>
+        </div>
         <fieldset class="pasidea-segmented" id="advanced-colorMode">
             <legend class="pasidea-label">テーマ</legend>
             <div class="pasidea-segmented-track">
@@ -158,53 +211,123 @@ function initSettingsCategories() {
         </fieldset>
 
         <fieldset class="pasidea-segmented" id="advanced-comfort">
-            <legend class="pasidea-label">視覚効果</legend>
+            <legend class="pasidea-label">認知負荷（Comfort）</legend>
             <div class="pasidea-segmented-track">
-                <label class="pasidea-segment">
-                    <input type="radio" name="comfort" value="standard" onchange="setAdvancedSetting('comfort',this.value)">
-                    <span>標準</span>
+                <label class="pasidea-segment" title="標準の彩度・物理スプリング・流光表現を有効化">
+                    <input type="radio" name="comfort" value="flow" onchange="setAdvancedSetting('comfort',this.value)">
+                    <span>Flow · 標準</span>
                 </label>
-                <label class="pasidea-segment">
-                    <input type="radio" name="comfort" value="calm" onchange="setAdvancedSetting('comfort',this.value)">
-                    <span>控えめ</span>
+                <label class="pasidea-segment" title="補助情報のコントラストを落とし主作業領域に集中">
+                    <input type="radio" name="comfort" value="focus" onchange="setAdvancedSetting('comfort',this.value)">
+                    <span>Focus · 集中</span>
+                </label>
+                <label class="pasidea-segment" title="彩度とバネの跳ねを抑え刺激を半減">
+                    <input type="radio" name="comfort" value="quiet" onchange="setAdvancedSetting('comfort',this.value)">
+                    <span>Quiet · 静寂</span>
                 </label>
             </div>
         </fieldset>
-
-        <div class="pasidea-field">
-            <label class="pasidea-label" for="advanced-density">情報密度</label>
-            <select id="advanced-density" class="pasidea-select settings-input" onchange="setAdvancedSetting('density',this.value)">
-                <option value="comfortable">標準</option>
-                <option value="spacious">ゆったり</option>
-                <option value="compact">コンパクト</option>
-                <option value="focus">集中（時計・検索中心）</option>
-            </select>
-        </div>
     `;
-    panels[1].prepend(adaptiveSection);
+
+    const densitySection = document.createElement('section');
+    densitySection.className = 'settings-section loom-weave pasidea-card pasidea-stack';
+    densitySection.innerHTML = `
+        <div class="quickpanel-section-head">
+            <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">grid_view</span> 表示密度</h3>
+            <p class="pasidea-caption settings-help">余白と情報のまとまりを用途に合わせて選べます</p>
+        </div>
+        <fieldset class="density-selector-grid" id="advanced-density">
+            <legend class="pasidea-sr-only">表示密度</legend>
+            <label class="loom-density-card" data-density-option="comfortable">
+                <input type="radio" name="density" value="comfortable" onchange="setAdvancedSetting('density',this.value)">
+                <span class="density-card-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+                <span class="density-diagram" data-diagram="comfortable" aria-hidden="true">
+                    <span class="dd-hero"></span>
+                    <span class="dd-cols"><span></span><span></span></span>
+                </span>
+                <span class="density-card-copy">
+                    <strong>標準</strong>
+                    <small>バランスの良い余白</small>
+                </span>
+            </label>
+            <label class="loom-density-card" data-density-option="spacious">
+                <input type="radio" name="density" value="spacious" onchange="setAdvancedSetting('density',this.value)">
+                <span class="density-card-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+                <span class="density-diagram" data-diagram="spacious" aria-hidden="true">
+                    <span class="dd-hero"></span>
+                    <span class="dd-cols"><span></span><span></span></span>
+                </span>
+                <span class="density-card-copy">
+                    <strong>ゆったり</strong>
+                    <small>開放的な広い間隔</small>
+                </span>
+            </label>
+            <label class="loom-density-card" data-density-option="compact">
+                <input type="radio" name="density" value="compact" onchange="setAdvancedSetting('density',this.value)">
+                <span class="density-card-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+                <span class="density-diagram" data-diagram="compact" aria-hidden="true">
+                    <span class="dd-hero"></span>
+                    <span class="dd-cols"><span></span><span></span></span>
+                </span>
+                <span class="density-card-copy">
+                    <strong>コンパクト</strong>
+                    <small>一覧性の高い凝縮配置</small>
+                </span>
+            </label>
+            <label class="loom-density-card" data-density-option="focus">
+                <input type="radio" name="density" value="focus" onchange="setAdvancedSetting('density',this.value)">
+                <span class="density-card-check" aria-hidden="true"><span class="material-symbols-outlined">check</span></span>
+                <span class="density-diagram" data-diagram="focus" aria-hidden="true">
+                    <span class="dd-hero"></span>
+                    <span class="dd-cols"><span></span><span></span></span>
+                </span>
+                <span class="density-card-copy">
+                    <strong>集中</strong>
+                    <small>時計と検索を中心に整理</small>
+                </span>
+            </label>
+        </fieldset>
+    `;
+    panels[1].prepend(adaptiveSection, densitySection);
 
     const display = document.createElement('section');
-    display.className = 'settings-section pasidea-card pasidea-stack';
-    display.innerHTML = `<h3 class="pasidea-heading settings-label">表示</h3>
-        <div class="pasidea-field">
-            <label class="pasidea-label" for="advanced-textSize">文字サイズ</label>
-            <select id="advanced-textSize" class="pasidea-select settings-input" onchange="setAdvancedSetting('textSize',this.value)">
-                <option value="standard">標準</option>
-                <option value="large">大きめ</option>
-                <option value="larger">さらに大きく</option>
-            </select>
+    display.className = 'settings-section loom-weave pasidea-card pasidea-stack';
+    display.innerHTML = `
+        <div class="quickpanel-section-head">
+            <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">contrast</span> 文字とアクセシビリティ</h3>
+            <p class="pasidea-caption settings-help">文字サイズ・境界線コントラスト・省モーションを調整します</p>
         </div>
-        ${[
-            ['highContrast', 'コントラストを強める', '境界線と文字を強調']
-        ].map(([key, label, caption]) => `
-            <label class="pasidea-settings-row" for="advanced-${key}">
-                <span class="pasidea-settings-description">
-                    <strong>${label}</strong>
-                    <span class="pasidea-caption">${caption}</span>
-                </span>
-                <input type="checkbox" class="pasidea-switch" role="switch" id="advanced-${key}" onchange="setAdvancedSetting('${key}',this.checked)">
-            </label>
-        `).join('')}`;
+        <fieldset class="pasidea-segmented" id="advanced-textSize">
+            <legend class="pasidea-label">文字サイズ</legend>
+            <div class="pasidea-segmented-track">
+                <label class="pasidea-segment">
+                    <input type="radio" name="textSize" value="standard" onchange="setAdvancedSetting('textSize',this.value)">
+                    <span>標準</span>
+                </label>
+                <label class="pasidea-segment">
+                    <input type="radio" name="textSize" value="large" onchange="setAdvancedSetting('textSize',this.value)">
+                    <span>大きめ</span>
+                </label>
+                <label class="pasidea-segment">
+                    <input type="radio" name="textSize" value="larger" onchange="setAdvancedSetting('textSize',this.value)">
+                    <span>さらに大きく</span>
+                </label>
+            </div>
+        </fieldset>
+        <label class="pasidea-settings-row" for="advanced-highContrast">
+            <span class="pasidea-settings-description">
+                <strong>コントラストを強める</strong>
+                <span class="pasidea-caption">境界線と文字の輪郭を強調します</span>
+            </span>
+            <input type="checkbox" class="pasidea-switch loom-switch" role="switch" id="advanced-highContrast" onchange="setAdvancedSetting('highContrast',this.checked)">
+        </label>
+        <label class="pasidea-settings-row" for="advanced-reduceMotion">
+            <span class="pasidea-settings-description">
+                <strong>動きを減らす</strong>
+                <span class="pasidea-caption">物理スプリング・流光・画面遷移の動きを停止します</span>
+            </span>
+            <input type="checkbox" class="pasidea-switch loom-switch" role="switch" id="advanced-reduceMotion" onchange="setAdvancedSetting('reduceMotion',this.checked)">
+        </label>`;
     panels[1].append(display);
     select(0);
 }
@@ -213,12 +336,15 @@ export function setColorCombo(index) {
     const combo = colorCombos[index];
     if (!combo) return;
     userConfig.colorCombo = combo.id;
-    userConfig.bgType = combo.bgType;
+    if (!userConfig.bgType || !userConfig.bgType.startsWith('loom-')) {
+        userConfig.bgType = combo.bgType;
+    }
     userConfig.theme = combo.theme;
     applyStyles();
     save();
     renderColorCombos();
     renderBgPresets();
+    renderBgSelector();
     showToast(`カラーコンビ「${combo.name}」を適用しました`);
 }
 
@@ -251,16 +377,14 @@ export function setTheme(c, element) {
     if (element) element.classList.add('active');
 }
 
-export function setFontFamily(f, element) {
+export function setFontFamily(f) {
     userConfig.fontFamily = f;
     applyStyles();
     save();
-
-    document.querySelectorAll('#font-styles .font-btn').forEach(el => {
-        const active = el === element;
-        el.classList.toggle('active', active);
-        el.setAttribute('aria-pressed', String(active));
-    });
+    renderFontStyles();
+    updateClockSettingsPreview();
+    const chosen = fontStyles.find(item => item.family === f);
+    if (chosen) showToast(`時計フォント「${chosen.label || chosen.name}」を適用しました`);
 }
 
 export function saveUsername(val) {
@@ -278,6 +402,7 @@ export function toggleClock12h(checked) {
     userConfig.clock12h = checked;
     save();
     updateClock();
+    updateClockSettingsPreview();
 }
 
 export function toggleClockSec(checked) {
@@ -287,21 +412,24 @@ export function toggleClockSec(checked) {
     const secEl = document.getElementById('clock-sec');
     if (secEl) secEl.style.display = checked ? 'block' : 'none';
     updateClock();
+    updateClockSettingsPreview();
 }
 
-// 背景の選択
-export function setBg(type, element) {
+// 背景バリエーションの選択
+export function setBg(type) {
     userConfig.bgType = type;
     userConfig.bgImage = '';
     applyStyles();
     save();
-
-    document.querySelectorAll('.bg-option').forEach(el => el.classList.remove('active'));
-    if (element) {
-        element.classList.add('active');
-    } else {
-        renderBgSelector();
+    renderBgSelector();
+    renderBgPresets();
+    const status = document.getElementById('background-image-status');
+    const wp = WALLPAPER_VARIATIONS.find(item => item.id === type);
+    if (status) {
+        delete status.dataset.error;
+        status.textContent = wp ? `壁紙「${wp.name}」を適用しています。` : '';
     }
+    if (wp) showToast(`壁紙「${wp.name}」を適用しました`);
 }
 
 function reportWallpaperError(message) {
@@ -372,6 +500,7 @@ function commitBackgroundImage(image) {
 }
 
 function clearBackgroundImage() {
+    userConfig.bgType = 'canvas-clean';
     if (!commitBackgroundImage('')) return;
     const urlInput = document.getElementById('background-image-url');
     const uploadInput = document.getElementById('background-image-upload');

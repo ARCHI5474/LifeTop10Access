@@ -1,4 +1,4 @@
-import { userConfig, DEFAULT_SETTINGS, STORAGE_KEY, PDS4_COMBO_IDS, themes, colorCombos, fontStyles, bgGradients } from './config.js?v=9.0';
+import { userConfig, DEFAULT_SETTINGS, STORAGE_KEY, PDS4_COMBO_IDS, LEGACY_COMBO_IDS, LEGACY_FONT_FAMILIES, themes, colorCombos, fontStyles, bgGradients } from './config.js?v=9.0';
 import { writeStoredConfig } from './storage.js?v=9.0';
 import { confirmDialog } from './ui-dialog.js';
 
@@ -42,14 +42,15 @@ export function parseBackup(text) {
         searchEngine: ['google', 'bing', 'duckduckgo', 'yahoo'],
         syncTiming: ['every3', 'everyVisit', 'live', 'manual'],
         colorMode: ['system', 'light', 'dark'],
-        colorCombo: PDS4_COMBO_IDS,
+        colorCombo: [...PDS4_COMBO_IDS, ...LEGACY_COMBO_IDS],
         density: ['comfortable', 'spacious', 'compact', 'focus'],
-        comfort: ['standard', 'calm'],
+        comfort: ['flow', 'focus', 'quiet', 'standard', 'calm'],
         motionMode: ['standard', 'reduced', 'expressive']
     };
+    const allowedFonts = new Set([...fontStyles.map(font => font.family), ...LEGACY_FONT_FAMILIES]);
     if (Object.entries(choices).some(([key, values]) => !values.includes(data[key])) ||
         ![...themes, ...colorCombos.map(combo => combo.theme)].includes(data.theme) ||
-        !fontStyles.some(font => font.family === data.fontFamily) || !Object.hasOwn(bgGradients, data.bgType)) {
+        !allowedFonts.has(data.fontFamily) || !Object.hasOwn(bgGradients, data.bgType)) {
         throw new Error('対応していない設定値が含まれています。');
     }
     if (typeof data.memo !== 'string' || typeof data.memoHtml !== 'string' || !Array.isArray(data.todoList) || !Array.isArray(data.bookmarks)) {

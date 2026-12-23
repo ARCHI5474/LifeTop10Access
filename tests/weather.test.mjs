@@ -29,7 +29,7 @@ assert.equal(cloudSyncConfig.enabled, false, 'Firebase cloud sync is disabled');
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 assert.match(html, /<title>LifeTop10 LTS Access<\/title>/);
-assert.match(html, /LifeTop10 LTS Access · Pasidea DesignSystem 4\.0/);
+assert.match(html, /LifeTop10 LTS Access · Pasidea Loom 1\.0/);
 assert.doesNotMatch(html, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
 assert.doesNotMatch(html, /id="weather-widget"|class="[^"]*news-card|class="[^"]*trends-card|id="backup-download"|id="cloud-sync-title"/);
 

@@ -12,52 +12,27 @@ export function clearTodoUndo() {
 }
 
 export function initUtilityTabs() {
-    const tabs = [...document.querySelectorAll('.utility-tabs .tab-btn')];
-    tabs.forEach((tab, index) => {
-        tab.id = `utility-tab-${tab.dataset.tab}`;
-        tab.setAttribute('aria-controls', `${tab.dataset.tab}-tab-content`);
-        const panel = document.getElementById(`${tab.dataset.tab}-tab-content`);
-        panel.setAttribute('role', 'tabpanel');
-        panel.setAttribute('aria-labelledby', tab.id);
-        tab.addEventListener('keydown', event => {
-            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-            event.preventDefault();
-            const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
-                : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
-            switchUtilityTab(tabs[next].dataset.tab);
-            tabs[next].focus();
-        });
+    // Quickライフは独立カード（Quickタスク / Quickメモ / Quickクロック）へ分離済み。
+    // 全パネルを常時アクティブ状態に保つ。
+    globalThis.document?.querySelectorAll?.('#todo-tab-content, #memo-tab-content, #clock-tab-content')?.forEach?.(panel => {
+        panel.classList?.add?.('active');
+        panel.hidden = false;
     });
-    switchUtilityTab('todo');
 }
 
 export function switchUtilityTab(tabName) {
-    const order = ['todo', 'memo', 'clock'];
-    const nextIdx = order.indexOf(tabName);
-    if (nextIdx < 0) return;
-    const direction = nextIdx >= currentUtilityIdx ? 1 : -1;
-    const changed = nextIdx !== currentUtilityIdx;
-    currentUtilityIdx = nextIdx;
-
-    document.querySelectorAll('.utility-tabs .tab-btn').forEach(btn => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
-        btn.tabIndex = btn.dataset.tab === tabName ? 0 : -1;
-    });
-
-    document.querySelectorAll('.utility-card .tab-content').forEach(content => {
-        content.classList.remove('active', 'pds4-slide-enter');
-    });
-
-    const targetBtn = document.querySelector(`.utility-tabs button[data-tab="${tabName}"]`) ||
-        (tabName === 'todo' ? document.querySelector(".utility-tabs button:nth-child(1)") :
-         tabName === 'memo' ? document.querySelector(".utility-tabs button:nth-child(2)") :
-         document.querySelector(".utility-tabs button:nth-child(3)"));
-
-    targetBtn?.classList.add('active');
-    const content = document.getElementById(`${tabName}-tab-content`);
-    content?.classList.add('active');
-    if (changed && content) animateSlideSwitch(content, direction);
+    const targets = {
+        todo: ['quick-todo-card', 'todo-input'],
+        memo: ['quick-memo-card', 'memo-editor'],
+        clock: ['quick-clock-card', 'tool-tab-timer']
+    };
+    const pair = targets[tabName];
+    if (!pair) return;
+    const [cardId, focusId] = pair;
+    const card = globalThis.document?.getElementById?.(cardId);
+    const focusEl = globalThis.document?.getElementById?.(focusId);
+    card?.scrollIntoView?.({ block: 'nearest', behavior: 'auto' });
+    focusEl?.focus?.({ preventScroll: true });
 }
 
 // ToDo操作
@@ -66,9 +41,16 @@ export function renderTodoList() {
     const summaryBar = document.getElementById('todo-summary-bar');
     const summaryCount = document.getElementById('todo-summary-count');
     const clearBtn = document.getElementById('todo-clear-completed-btn');
+    const cardBadge = globalThis.document?.getElementById?.('todo-card-badge');
     const todos = userConfig.todoList || [];
     const doneCount = todos.filter(t => t.completed).length;
     const activeCount = todos.length - doneCount;
+
+    if (cardBadge) {
+        cardBadge.textContent = todos.length === 0
+            ? '0件'
+            : (activeCount === 0 ? `完了 ${doneCount}件` : `残り ${activeCount}件`);
+    }
 
     if (summaryBar) {
         summaryBar.hidden = todos.length === 0;

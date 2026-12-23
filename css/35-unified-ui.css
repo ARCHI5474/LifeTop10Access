@@ -1,89 +1,92 @@
 /* ==========================================================================
-   LifeTop10 LTS Access — Pasidea DesignSystem 4.0 (PDS4) Integration Layer
-   All colors strictly reference --pasidea-* tokens (PDS4-COL-001).
-   All interactive controls enforce >= 48x48px & >= 8px gap (PDS4-DIM-001).
+   LifeTop10 LTS Access — Pasidea Loom 1.0 (Gen-6) Spatial Integration Layer
+   - 4 Spatial Layers: Canvas / Weave / Float / Ambient
+   - Chroma Weave: 100% --loom-* OKLCH tokens, zero raw hex/rgb/hsl (LOOM-COL-001)
+   - Spatial Stacking: Only --loom-z-* tokens, zero numeric z-index (LOOM-LAY-002)
+   - Container Driven: @container queries on Weave hosts (LOOM-LAY-001)
+   - Kinetic & Co-Agency: CSS linear() springs, Lumina 3.0 & data-agency states
    ========================================================================== */
 
-/* 1. Legacy Variable Bridge -> PDS4 Semantic Tokens */
+/* 1. Legacy Variable Bridge -> Pasidea Loom 1.0 Spatial Tokens */
 :root,
 body.ui-system {
-  --md-sys-color-primary: var(--pasidea-primary);
-  --md-sys-color-on-primary: var(--pasidea-on-primary);
-  --md-sys-color-primary-container: var(--pasidea-primary-container);
-  --md-sys-color-on-primary-container: var(--pasidea-on-primary-container);
-  --md-sys-color-secondary-container: var(--pasidea-secondary-container);
-  --md-sys-color-on-secondary-container: var(--pasidea-on-secondary-container);
-  --md-sys-color-surface: var(--pasidea-surface);
-  --md-sys-color-surface-container-lowest: var(--pasidea-surface-container-lowest);
-  --md-sys-color-surface-container-low: var(--pasidea-surface-container-low);
-  --md-sys-color-surface-container: var(--pasidea-surface-container);
-  --md-sys-color-surface-container-high: var(--pasidea-surface-container-high);
-  --md-sys-color-surface-container-highest: var(--pasidea-surface-container-highest);
-  --md-sys-color-on-surface: var(--pasidea-on-surface);
-  --md-sys-color-on-surface-variant: var(--pasidea-on-surface-variant);
-  --md-sys-color-outline: var(--pasidea-outline);
-  --md-sys-color-outline-variant: var(--pasidea-outline-variant);
-  --md-sys-color-error: var(--pasidea-error);
-  --md-sys-color-tertiary: var(--pasidea-success);
+  --md-sys-color-primary: var(--loom-accent);
+  --md-sys-color-on-primary: var(--loom-on-accent);
+  --md-sys-color-primary-container: var(--loom-accent-soft);
+  --md-sys-color-on-primary-container: var(--loom-on-accent-soft);
+  --md-sys-color-secondary-container: var(--loom-weave-subtle);
+  --md-sys-color-on-secondary-container: var(--loom-ink);
+  --md-sys-color-surface: var(--loom-canvas);
+  --md-sys-color-surface-container-lowest: var(--loom-weave);
+  --md-sys-color-surface-container-low: var(--loom-weave);
+  --md-sys-color-surface-container: var(--loom-weave-subtle);
+  --md-sys-color-surface-container-high: var(--loom-weave-elevated);
+  --md-sys-color-surface-container-highest: var(--loom-float-solid);
+  --md-sys-color-on-surface: var(--loom-ink);
+  --md-sys-color-on-surface-variant: var(--loom-ink-muted);
+  --md-sys-color-outline: var(--loom-line-strong);
+  --md-sys-color-outline-variant: var(--loom-line);
+  --md-sys-color-error: var(--loom-danger);
+  --md-sys-color-tertiary: var(--loom-success);
 
-  --text-color: var(--pasidea-on-surface);
-  --text-secondary: var(--pasidea-on-surface-variant);
-  --text-muted: var(--pasidea-on-surface-variant);
-  --line-soft: var(--pasidea-outline-variant);
-  --control-border: var(--pasidea-outline);
-  --panel-border: var(--pasidea-outline-variant);
+  --text-color: var(--loom-ink);
+  --text-secondary: var(--loom-ink-muted);
+  --text-muted: var(--loom-ink-muted);
+  --line-soft: var(--loom-line);
+  --control-border: var(--loom-line-strong);
+  --panel-border: var(--loom-line);
 
-  --p: var(--pasidea-primary);
-  --p-strong: var(--pasidea-primary);
-  --p-soft: var(--pasidea-primary-container);
+  --p: var(--loom-accent);
+  --p-strong: var(--loom-accent);
+  --p-soft: var(--loom-accent-soft);
 
-  --glass-bg: var(--pasidea-surface-container-low);
-  --surface-raised: var(--pasidea-surface-container-low);
-  --surface-soft: var(--pasidea-surface-container);
-  --surface-card-hover: var(--pasidea-surface-container-high);
-  --control-bg: var(--pasidea-surface-container);
-  --input-bg: var(--pasidea-surface-container-lowest);
-  --panel-bg: var(--pasidea-surface-container-highest);
-  --glass-border: var(--pasidea-outline-variant);
-  --glass-shadow: var(--pasidea-elevation-flat);
-  --dialog-shadow: var(--pasidea-elevation-overlay);
+  --glass-bg: var(--loom-weave);
+  --surface-raised: var(--loom-weave);
+  --surface-soft: var(--loom-weave-subtle);
+  --surface-card-hover: var(--loom-weave-elevated);
+  --control-bg: var(--loom-weave-subtle);
+  --input-bg: var(--loom-weave);
+  --panel-bg: var(--loom-float-solid);
+  --glass-border: var(--loom-line);
+  --glass-shadow: none;
+  --dialog-shadow: var(--loom-shadow-float);
   --inner-highlight: none;
-  --gummy-sheen: var(--pasidea-sheen);
+  --gummy-sheen: var(--loom-sheen);
   --gummy-highlight: none;
-  --gummy-surface: var(--pasidea-surface-container-low);
-  --gummy-control: var(--pasidea-surface-container);
-  --gummy-on-control: var(--pasidea-on-surface);
-  --gummy-body-shadow: var(--pasidea-elevation-flat);
+  --gummy-surface: var(--loom-weave);
+  --gummy-control: var(--loom-weave-subtle);
+  --gummy-on-control: var(--loom-ink);
+  --gummy-body-shadow: none;
 
-  --ui-card-fill: var(--pasidea-surface-container-low);
-  --ui-card-background: var(--pasidea-surface-container-low);
-  --ui-card-border: var(--pasidea-outline-variant);
-  --ui-card-shadow: var(--pasidea-elevation-flat);
-  --ui-inset-fill: var(--pasidea-surface-container);
-  --ui-icon-fill: var(--pasidea-surface-container-high);
-  --ui-icon-color: var(--pasidea-on-surface-variant);
+  --ui-card-fill: var(--loom-weave);
+  --ui-card-background: var(--loom-weave);
+  --ui-card-border: var(--loom-line);
+  --ui-card-shadow: none;
+  --ui-inset-fill: var(--loom-weave-subtle);
+  --ui-icon-fill: var(--loom-weave-elevated);
+  --ui-icon-color: var(--loom-ink-muted);
 
-  --gummy-radius-control: var(--pasidea-radius-full);
-  --gummy-radius-selected: var(--pasidea-radius-md);
-  --gummy-radius-card: var(--pasidea-radius-lg);
-  --gummy-radius-dialog: var(--pasidea-radius-xl);
-  --radius-hero: var(--pasidea-radius-lg);
-  --radius-card: var(--pasidea-radius-lg);
-  --radius-dialog: var(--pasidea-radius-xl);
-  --radius-lg: var(--pasidea-radius-lg);
-  --radius-md: var(--pasidea-radius-md);
-  --radius-sm: var(--pasidea-radius-sm);
-  --control-radius: var(--pasidea-radius-full);
+  --gummy-radius-control: var(--loom-radius-full);
+  --gummy-radius-selected: var(--loom-radius-md);
+  --gummy-radius-card: var(--loom-radius-lg);
+  --gummy-radius-dialog: var(--loom-radius-xl);
+  --radius-hero: var(--loom-radius-lg);
+  --radius-card: var(--loom-radius-lg);
+  --radius-dialog: var(--loom-radius-xl);
+  --radius-lg: var(--loom-radius-lg);
+  --radius-md: var(--loom-radius-md);
+  --radius-sm: var(--loom-radius-sm);
+  --control-radius: var(--loom-radius-full);
 
-  --duration-press: var(--pasidea-duration-press);
-  --duration-fast: var(--pasidea-duration-hover);
-  --duration-normal: var(--pasidea-duration-release);
-  --duration-open: var(--pasidea-duration-standard);
-  --duration-close: var(--pasidea-duration-hover);
-  --duration-switch: var(--pasidea-duration-micro);
-  --ease-spring: var(--pasidea-ease-bounce-soft);
-  --gummy-spring: var(--pasidea-ease-bounce-soft);
-  --motion-soft-spring: var(--pasidea-ease-bounce-soft);
+  --duration-press: var(--loom-duration-tactile);
+  --duration-fast: var(--loom-duration-hover);
+  --duration-normal: var(--loom-duration-glide);
+  --duration-open: var(--loom-duration-pop);
+  --duration-close: var(--loom-duration-glide);
+  --duration-switch: var(--loom-duration-glide);
+  --ease-spring: var(--loom-spring-tactile);
+  --gummy-spring: var(--loom-spring-tactile);
+  --motion-soft-spring: var(--loom-spring-tactile);
 }
 
 /* Text Size & High Contrast Accessibility Scaling */
@@ -129,7 +132,13 @@ body.ui-system.has-custom-background {
   background: transparent !important;
 }
 body.ui-system .bg-overlay {
-  background: var(--pasidea-ambient-glow), var(--pasidea-surface);
+  background: var(--loom-ambient-field), var(--loom-canvas);
+}
+
+body.ui-system .loading-screen {
+  background: var(--loom-ambient-field), var(--loom-canvas) !important;
+  color: var(--loom-ink) !important;
+  z-index: var(--loom-z-skip);
 }
 body.ui-system.has-custom-background .bg-overlay {
   background: var(--bg-gradient);
@@ -141,44 +150,168 @@ body.ui-system.has-background-image .bg-overlay::after {
   background: var(--pasidea-wallpaper-scrim);
 }
 
-/* Skip Link (Visible on Focus) */
+/* Skip Link (Visible on Focus — LOOM-LAY-002: --loom-z-skip) */
+.loom-skip-link:focus,
 .pasidea-skip-link:focus {
   position: fixed;
-  inset-block-start: var(--pasidea-space-12);
-  inset-inline-start: var(--pasidea-space-16);
-  z-index: var(--pasidea-z-toast);
+  inset-block-start: var(--loom-space-12);
+  inset-inline-start: var(--loom-space-16);
+  z-index: var(--loom-z-skip);
   display: inline-flex;
   align-items: center;
-  min-block-size: var(--pasidea-control-height);
-  padding: var(--pasidea-space-12) var(--pasidea-space-24);
-  border-radius: var(--pasidea-radius-full);
-  background: var(--pasidea-primary);
-  color: var(--pasidea-on-primary);
+  min-block-size: var(--loom-hit-min);
+  padding: var(--loom-space-12) var(--loom-space-24);
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
   font-weight: 700;
   text-decoration: none;
-  box-shadow: var(--pasidea-elevation-floating);
+  box-shadow: var(--loom-shadow-float);
 }
 
-/* Focus Ring (PDS4 Standard) */
+/* Focus Ring (Pasidea Loom 1.0) */
 body.ui-system :is(button, a, input, select, textarea, summary, [contenteditable], [tabindex]):focus-visible {
-  outline: var(--pasidea-focus-width) solid var(--pasidea-focus-color) !important;
-  outline-offset: var(--pasidea-focus-offset) !important;
+  outline: var(--loom-focus-width) solid var(--loom-accent) !important;
+  outline-offset: var(--loom-focus-offset) !important;
 }
 
-/* 3. Topbar & Main Page Container */
+body.ui-system :is(#search-input, #todo-input, #username-input):focus-visible {
+  outline: none !important;
+}
+
+/* 2b. Unlayered Core Layout, Typography & Primitives (protects @layer loom.* from legacy * { margin:0; padding:0 }) */
+body.ui-system :is(.loom-sr-only, .pasidea-sr-only) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+body.ui-system :is(.loom-stack, .pasidea-stack) {
+  display: grid;
+  gap: var(--loom-content-gap);
+}
+
+body.ui-system :is(.loom-actions, .pasidea-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system :is(.loom-field-group, .pasidea-field) {
+  display: grid;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system :is(.loom-field-group, .pasidea-field) > label {
+  font-size: var(--loom-text-label);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--loom-ink);
+}
+
+body.ui-system :is(.loom-title, .pasidea-title) {
+  margin: 0;
+  font-size: var(--loom-text-title);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--loom-ink);
+}
+
+body.ui-system :is(.loom-body, .pasidea-body) {
+  margin: 0;
+  font-size: var(--loom-text-body);
+  line-height: 1.65;
+  color: var(--loom-ink);
+}
+
+body.ui-system :is(.loom-label, .pasidea-label) {
+  font-size: var(--loom-text-label);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--loom-ink);
+}
+
+body.ui-system :is(.loom-caption, .pasidea-caption) {
+  margin: 0;
+  font-size: var(--loom-text-caption);
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--loom-ink-muted);
+}
+
+body.ui-system :is(.loom-tabular, .pasidea-number) {
+  font-variant-numeric: tabular-nums;
+}
+
+body.ui-system :is(.loom-badge, .pasidea-badge) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--loom-space-4);
+  padding: var(--loom-space-4) var(--loom-space-8);
+  border-radius: var(--loom-radius-sm);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  line-height: 1.2;
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink-muted);
+}
+
+body.ui-system :is(.loom-badge-accent, .pasidea-badge-primary) {
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+}
+
+body.ui-system .loom-agency-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--loom-space-4);
+  padding: 2px var(--loom-space-8);
+  border-radius: var(--loom-radius-sm);
+  border: 1px dashed var(--loom-accent);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body.ui-system :is(.loom-progress, .pasidea-progress) {
+  inline-size: 100%;
+  block-size: 8px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-subtle);
+  overflow: hidden;
+}
+
+body.ui-system :is(.loom-progress-bar, .pasidea-progress-bar) {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--loom-accent);
+  transition: inline-size var(--loom-duration-glide) var(--loom-ease-glide), width var(--loom-duration-glide) var(--loom-ease-glide);
+}
+
+/* 3. Topbar (Sticky Layer) & Main Field Container */
 body.ui-system .pasidea-topbar.dashboard-header {
   display: block !important;
   position: sticky;
   inset-block-start: 0;
-  z-index: var(--pasidea-z-navigation);
+  z-index: var(--loom-z-sticky);
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 0;
-  background: var(--pasidea-topbar-glass);
-  border-block-end: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
+  background: var(--loom-topbar-glass);
+  border-block-end: var(--loom-border-width) solid var(--loom-border-glass);
   backdrop-filter: blur(20px) saturate(135%);
   -webkit-backdrop-filter: blur(20px) saturate(135%);
+  view-transition-name: loom-topbar;
 }
 
 body.ui-system .pasidea-topbar-inner {
@@ -231,9 +364,38 @@ body.ui-system .dashboard-content > .container {
 
 body.ui-system .dashboard-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--pasidea-content-gap);
-  align-items: start;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--loom-content-gap);
+  align-items: stretch;
+}
+
+body.ui-system .dashboard-grid > .bookmark-card {
+  grid-column: 1 / -1;
+}
+
+body.ui-system .quick-panel-body {
+  display: flex !important;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--loom-space-12);
+  min-block-size: 0;
+}
+
+body.ui-system .card-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+}
+
+@media (max-width: 1139px) and (min-width: 740px) {
+  body.ui-system .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.ui-system .dashboard-grid > .clock-card {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Focus Density Mode */
@@ -241,16 +403,16 @@ body.ui-system .dashboard-grid {
   display: none;
 }
 
-/* 4. PDS4 Button System & Gummy Tactility (.pasidea-button + .pasidea-button-face) */
-body.ui-system :is(.pasidea-button, .pasidea-icon-button):not([hidden]):is(:hover, :not(:hover), :active) {
+/* 4. Loom Tactile Button System (.loom-button / .pasidea-button + .loom-button-face / .pasidea-button-face) */
+body.ui-system :is(.loom-button, .loom-icon-button, .pasidea-button, .pasidea-icon-button):not([hidden]):is(:hover, :not(:hover), :active) {
   display: inline-flex !important;
   align-items: stretch;
   justify-content: center;
-  min-block-size: var(--pasidea-control-height) !important;
-  min-inline-size: var(--pasidea-control-height) !important;
+  min-block-size: var(--loom-hit-min) !important;
+  min-inline-size: var(--loom-hit-min) !important;
   padding: 0 !important;
   border: 0 !important;
-  border-radius: var(--pasidea-radius-full) !important;
+  border-radius: var(--loom-radius-full) !important;
   background: transparent !important;
   box-shadow: none !important;
   scale: none !important;
@@ -260,82 +422,91 @@ body.ui-system :is(.pasidea-button, .pasidea-icon-button):not([hidden]):is(:hove
   cursor: pointer;
 }
 
-body.ui-system .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+body.ui-system :is(.loom-button, .pasidea-button):not([hidden]):is(:hover, :not(:hover), :active) {
   inline-size: auto !important;
   block-size: auto !important;
   max-inline-size: 100%;
   flex: 0 0 auto;
 }
 
-body.ui-system .pasidea-icon-button:not([hidden]):is(:hover, :not(:hover), :active) {
-  inline-size: var(--pasidea-control-height) !important;
-  block-size: var(--pasidea-control-height) !important;
-  flex: 0 0 var(--pasidea-control-height) !important;
-  color: var(--pasidea-on-surface-variant) !important;
+body.ui-system :is(.loom-icon-button, .pasidea-icon-button):not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: var(--loom-hit-min) !important;
+  block-size: var(--loom-hit-min) !important;
+  flex: 0 0 var(--loom-hit-min) !important;
+  color: var(--loom-ink-muted) !important;
 }
 
-body.ui-system .pasidea-button,
+body.ui-system :is(.loom-button, .pasidea-button),
 body.ui-system .pasidea-button.pasidea-button-primary {
-  --button-bg: var(--pasidea-primary);
-  --button-fg: var(--pasidea-on-primary);
+  --button-bg: var(--loom-accent);
+  --button-fg: var(--loom-on-accent);
   --button-border: transparent;
-  --button-shadow: var(--pasidea-sheen);
+  --button-shadow: var(--loom-sheen);
   color: var(--button-fg) !important;
 }
 
+body.ui-system .loom-button[data-variant="subtle"],
 body.ui-system .pasidea-button.pasidea-button-secondary {
-  --button-bg: var(--pasidea-primary-container);
-  --button-fg: var(--pasidea-on-primary-container);
+  --button-bg: var(--loom-accent-soft);
+  --button-fg: var(--loom-on-accent-soft);
   --button-border: transparent;
   --button-shadow: none;
   color: var(--button-fg) !important;
 }
 
+body.ui-system .loom-button[data-variant="outline"],
 body.ui-system .pasidea-button.pasidea-button-outline {
-  --button-bg: var(--pasidea-surface-container-low);
-  --button-fg: var(--pasidea-on-surface);
-  --button-border: var(--pasidea-outline);
+  --button-bg: var(--loom-weave);
+  --button-fg: var(--loom-ink);
+  --button-border: var(--loom-line-strong);
   --button-shadow: none;
   color: var(--button-fg) !important;
 }
 
+body.ui-system .loom-button[data-variant="ghost"],
 body.ui-system .pasidea-button.pasidea-button-text {
   --button-bg: transparent;
-  --button-fg: var(--pasidea-primary);
+  --button-fg: var(--loom-accent);
   --button-border: transparent;
   --button-shadow: none;
   color: var(--button-fg) !important;
 }
 
+body.ui-system .loom-button[data-variant="danger"],
 body.ui-system .pasidea-button.pasidea-button-danger {
-  --button-bg: var(--pasidea-error);
-  --button-fg: var(--pasidea-on-error);
+  --button-bg: var(--loom-danger);
+  --button-fg: var(--loom-on-danger);
   --button-border: transparent;
   --button-shadow: none;
   color: var(--button-fg) !important;
 }
 
-body.ui-system .pasidea-button > .pasidea-button-face {
+body.ui-system :is(.loom-button, .pasidea-button) > :is(.loom-button-face, .pasidea-button-face) {
   display: inline-flex;
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: var(--pasidea-space-8);
-  min-block-size: var(--pasidea-control-height);
-  padding: var(--pasidea-space-12) var(--pasidea-space-24);
-  border: var(--pasidea-border-width) solid var(--button-border);
+  gap: var(--loom-space-8);
+  min-block-size: var(--loom-hit-min);
+  padding: var(--loom-space-12) 22px;
+  border: var(--loom-border-width) solid var(--button-border);
   border-radius: inherit;
   background: var(--button-bg);
   color: var(--button-fg);
   box-shadow: var(--button-shadow);
-  font-family: var(--pasidea-font-sans);
-  font-size: var(--pasidea-text-label);
+  font-family: var(--loom-font-sans);
+  font-size: var(--loom-text-label);
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    filter var(--loom-duration-hover) ease,
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
 }
 
-body.ui-system .pasidea-icon-button > .pasidea-button-face {
+body.ui-system :is(.loom-icon-button, .pasidea-icon-button) > :is(.loom-button-face, .pasidea-button-face) {
   display: inline-flex;
   flex: 1 1 100%;
   inline-size: 100%;
@@ -345,38 +516,48 @@ body.ui-system .pasidea-icon-button > .pasidea-button-face {
   align-items: center;
   justify-content: center;
   padding: 0;
-  border: var(--pasidea-border-width) solid transparent;
-  border-radius: var(--pasidea-radius-full);
+  border: var(--loom-border-width) solid transparent;
+  border-radius: var(--loom-radius-full);
   background: transparent;
   color: inherit;
   box-shadow: none;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    color var(--loom-duration-hover) ease;
 }
 
-/* Active toggle state for icon buttons & preset buttons (PDS4-COL-002: color + border) */
-body.ui-system .pasidea-icon-button:is(.active, [aria-pressed="true"]) > .pasidea-button-face {
-  background: var(--pasidea-primary-container);
-  color: var(--pasidea-on-primary-container);
-  border-color: var(--pasidea-primary);
+/* Tactile Spring Press Compression (Outer hit target stays >= 48x48px, inner face compresses cleanly to 0.97) */
+body.ui-system :is(.loom-button, .pasidea-button, .loom-icon-button, .pasidea-icon-button):active:not(:disabled):not([aria-disabled="true"]) > :is(.loom-button-face, .pasidea-button-face) {
+  transform: scale(0.97);
 }
 
-body.ui-system .pasidea-button:is(.active, [aria-pressed="true"]):not(.pasidea-button-primary) {
-  --button-bg: var(--pasidea-primary-container);
-  --button-fg: var(--pasidea-on-primary-container);
-  --button-border: var(--pasidea-primary);
+/* Active toggle state for icon buttons & preset buttons (LOOM-COL-003: color + border) */
+body.ui-system :is(.loom-icon-button, .pasidea-icon-button):is(.active, [aria-pressed="true"]) > :is(.loom-button-face, .pasidea-button-face) {
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  border-color: var(--loom-accent);
+}
+
+body.ui-system :is(.loom-button, .pasidea-button):is(.active, [aria-pressed="true"]):not(.pasidea-button-primary) {
+  --button-bg: var(--loom-accent-soft);
+  --button-fg: var(--loom-on-accent-soft);
+  --button-border: var(--loom-accent);
 }
 
 @media (hover: hover) {
-  body.ui-system .pasidea-button:not(:disabled):not([aria-disabled="true"]):hover > .pasidea-button-face {
-    background: color-mix(in srgb, var(--button-bg), var(--button-fg) var(--pasidea-hover-mix));
+  body.ui-system :is(.loom-button, .pasidea-button):not(:disabled):not([aria-disabled="true"]):hover > :is(.loom-button-face, .pasidea-button-face) {
+    background: color-mix(in oklch, var(--button-bg), var(--button-fg) var(--loom-hover-mix));
+    filter: brightness(1.04);
   }
-  body.ui-system .pasidea-icon-button:not(:disabled):not([aria-disabled="true"]):hover > .pasidea-button-face {
-    background: var(--pasidea-surface-container-high);
-    color: var(--pasidea-on-surface);
+  body.ui-system :is(.loom-icon-button, .pasidea-icon-button):not(:disabled):not([aria-disabled="true"]):hover > :is(.loom-button-face, .pasidea-button-face) {
+    background: var(--loom-weave-elevated);
+    color: var(--loom-ink);
   }
 }
 
-body.ui-system :is(.pasidea-button, .pasidea-icon-button):is(:disabled, [aria-disabled="true"]) {
-  opacity: var(--pasidea-disabled-opacity) !important;
+body.ui-system :is(.loom-button, .loom-icon-button, .pasidea-button, .pasidea-icon-button):is(:disabled, [aria-disabled="true"]) {
+  opacity: var(--loom-disabled-opacity) !important;
   cursor: not-allowed !important;
 }
 
@@ -401,19 +582,22 @@ body.ui-system .user-avatar img {
   object-fit: cover;
 }
 
-/* 5. Cards, Translucent Glass Surfaces & Headers */
-body.ui-system :is(.pasidea-card, .glass-card, .settings-section, .game-guide-card, .game-score-card, .clock-tool-card) {
-  background: var(--pasidea-card-glass) !important;
-  color: var(--pasidea-on-surface);
-  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
-  border-radius: var(--pasidea-radius-lg) !important;
-  box-shadow: var(--pasidea-elevation-soft) !important;
+/* 5. Weave Layer Surfaces & Container Query Hosts (LOOM-LAY-001) */
+body.ui-system :is(.loom-weave, .pasidea-card, .glass-card, .settings-section, .game-guide-card, .game-score-card, .clock-tool-card) {
+  container-type: inline-size;
+  container-name: loom-weave;
+  background: var(--loom-weave-glass) !important;
+  color: var(--loom-ink);
+  border: var(--loom-border-width) solid var(--loom-border-glass) !important;
+  border-radius: var(--loom-radius-lg) !important;
+  box-shadow: var(--loom-shadow-weave) !important;
   backdrop-filter: blur(20px) saturate(135%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(135%) !important;
-  padding: var(--pasidea-space-24);
+  padding: var(--loom-space-24);
 }
 
-:root[data-comfort="calm"] body.ui-system :is(.pasidea-card, .glass-card, .pasidea-topbar.dashboard-header) {
+:root[data-comfort="quiet"] body.ui-system :is(.loom-weave, .pasidea-card, .glass-card, .pasidea-topbar.dashboard-header),
+:root[data-comfort="calm"] body.ui-system :is(.loom-weave, .pasidea-card, .glass-card, .pasidea-topbar.dashboard-header) {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -468,34 +652,109 @@ body.ui-system :is(.card-header h2, .card-header h3, .pasidea-heading) {
 }
 
 body.ui-system :is(.card-header h2, .card-header h3) > .material-symbols-outlined {
-  color: var(--pasidea-primary);
-  font-size: var(--pasidea-icon-size);
+  inline-size: 36px;
+  block-size: 36px;
+  flex: 0 0 36px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-accent-soft) !important;
+  color: var(--loom-on-accent-soft) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  font-size: 20px;
 }
 
-/* 6. Calendar Summary Strip */
+/* 6. Home Quick Strip & Bento Hero Stage */
+body.ui-system .hero-action-dock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+}
+
+body.ui-system .hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--loom-space-12);
+  margin-block-end: var(--loom-space-4);
+}
+
+body.ui-system .hero-date-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--loom-space-4) var(--loom-space-12);
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-glass);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.ui-system kbd.search-key-hint {
+  min-block-size: 26px;
+  padding: 2px var(--loom-space-8);
+  border-radius: var(--loom-radius-sm);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+body.ui-system .search-form:focus-within kbd.search-key-hint {
+  display: none;
+}
+
 body.ui-system .weather-summary-row {
   width: 100%;
   max-width: none;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: var(--pasidea-space-16);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--loom-space-8);
   align-items: stretch;
+}
+
+@media (max-width: 639px) {
+  body.ui-system .weather-summary-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 body.ui-system .weather-summary-card,
 body.ui-system .home-summary-card {
   width: 100%;
   min-inline-size: 0;
-  min-block-size: 88px;
+  min-block-size: 58px;
   height: auto;
-  padding: var(--pasidea-space-16) var(--pasidea-space-24) !important;
+  padding: var(--loom-space-8) var(--loom-space-12) !important;
+  border-radius: var(--loom-radius-md) !important;
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: var(--pasidea-space-16);
+  gap: var(--loom-space-12);
   text-align: start;
   cursor: pointer;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
+}
+
+body.ui-system .home-quick-pill .home-summary-icon {
+  inline-size: 38px;
+  block-size: 38px;
+  min-inline-size: 38px;
+  max-inline-size: 38px;
+  flex: 0 0 38px;
+  border-radius: var(--loom-radius-sm) !important;
+}
+
+body.ui-system .home-quick-pill .weather-summary-values strong {
+  font-size: var(--loom-text-label);
+}
+
+body.ui-system :is(.weather-summary-card, .home-summary-card):active {
+  transform: scale(0.98);
 }
 
 @media (hover: hover) {
@@ -612,19 +871,20 @@ body.ui-system.has-background-image :is(#date-display, #clock-sec) {
   text-shadow: var(--pasidea-hero-wallpaper-shadow);
 }
 
-/* Search Bar (Floating Frosted Pill) */
+/* Search Bar (Capsule Fixed — 9999px) */
 body.ui-system :is(.search-form, .search-form:hover, .search-form:focus-within) {
   display: flex;
   align-items: center;
-  gap: var(--pasidea-space-8);
-  min-block-size: var(--pasidea-control-height-large);
-  padding: var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-4) var(--pasidea-space-16);
-  background: var(--pasidea-card-glass-hover) !important;
+  gap: var(--loom-space-8);
+  min-block-size: var(--loom-hit-lg);
+  padding: var(--loom-space-4) var(--loom-space-4) var(--loom-space-4) var(--loom-space-16);
+  background: var(--loom-weave-glass-hover) !important;
   backdrop-filter: blur(20px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
-  border-radius: var(--search-radius, var(--pasidea-radius-full)) !important;
-  box-shadow: var(--pasidea-elevation-raised) !important;
+  border: var(--loom-border-width) solid var(--loom-border-glass) !important;
+  border-radius: var(--loom-radius-full) !important;
+  box-shadow: var(--loom-shadow-raised) !important;
+  transition: border-color var(--loom-duration-hover) ease, box-shadow var(--loom-duration-hover) ease;
 }
 
 body.ui-system .search-form:focus-within {
@@ -665,11 +925,7 @@ body.ui-system .search-button > .pasidea-button-face {
 }
 
 body.ui-system .search-suggestions {
-  background: var(--pasidea-surface-container-highest) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
-  border-radius: var(--pasidea-radius-lg) !important;
-  box-shadow: var(--pasidea-elevation-floating) !important;
-  z-index: var(--pasidea-z-popover);
+  display: none !important;
 }
 
 body.ui-system :is(.search-suggestion, .suggestion-item) {
@@ -682,12 +938,12 @@ body.ui-system :is(.search-suggestion, .suggestion-item):is(:hover, .active, [ar
 
 /* 8. Inputs, Selects, Segmented Controls, Switches & Disclosures (Section 5.4) */
 body.ui-system :is(
-  .pasidea-input:not(#todo-input):not(#search-input),
+  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input),
   .pasidea-select,
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
-  .settings-input,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input),
+  .settings-input:not(#username-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input),
   select,
   textarea
 ):is(:hover, :focus, :not(:focus)) {
@@ -703,19 +959,22 @@ body.ui-system :is(
 }
 
 body.ui-system :is(
-  .pasidea-input:not(#todo-input):not(#search-input),
+  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input),
   .pasidea-select,
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
-  .settings-input,
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input),
+  .settings-input:not(#username-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input),
   select,
   textarea
 ):focus {
-  border-color: var(--pasidea-primary) !important;
+  border-color: var(--loom-accent) !important;
 }
 
 body.ui-system input[type="checkbox"].pasidea-switch {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  position: relative;
   inline-size: 52px !important;
   min-inline-size: 52px !important;
   block-size: 32px !important;
@@ -723,7 +982,37 @@ body.ui-system input[type="checkbox"].pasidea-switch {
   padding: 0 !important;
   margin: 0 !important;
   flex: 0 0 52px !important;
-  border-radius: var(--pasidea-radius-full) !important;
+  border-radius: var(--loom-radius-full) !important;
+  border: 2px solid var(--loom-line-strong) !important;
+  background: var(--loom-weave-elevated) !important;
+  cursor: pointer;
+  transition:
+    background-color var(--loom-duration-hover) var(--loom-ease-glide),
+    border-color var(--loom-duration-hover) var(--loom-ease-glide);
+}
+
+body.ui-system input[type="checkbox"].pasidea-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  inline-size: 20px;
+  block-size: 20px;
+  border-radius: 50%;
+  background: var(--loom-line-strong);
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease;
+}
+
+body.ui-system input[type="checkbox"].pasidea-switch:checked {
+  background: var(--loom-accent) !important;
+  border-color: var(--loom-accent) !important;
+}
+
+body.ui-system input[type="checkbox"].pasidea-switch:checked::before {
+  background: var(--loom-on-accent);
+  transform: translateX(20px);
 }
 
 /* Custom Styled <select>, <input type="file">, <input type="checkbox">, <progress>, <dl>, <kbd> (No Raw HTML) */
@@ -897,25 +1186,50 @@ body.ui-system :is(.pasidea-segmented-track, .utility-tabs, .news-tabs, .clock-t
 
 body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:hover, :not(:hover)) {
   position: relative;
-  z-index: 1;
+  z-index: var(--loom-z-weave);
   display: inline-flex;
   flex: 1 1 0;
   min-inline-size: max-content;
   align-items: center;
   justify-content: center;
-  gap: var(--pasidea-space-8);
-  min-block-size: var(--pasidea-control-height) !important;
-  padding-inline: var(--pasidea-space-16);
-  border: var(--pasidea-border-width) solid transparent !important;
-  border-radius: var(--pasidea-radius-full) !important;
+  gap: var(--loom-space-8);
+  min-block-size: var(--loom-hit-min) !important;
+  padding-inline: var(--loom-space-16);
+  border: var(--loom-border-width) solid transparent !important;
+  border-radius: var(--loom-radius-full) !important;
   background: transparent !important;
-  color: var(--pasidea-on-surface-variant) !important;
-  font-family: var(--pasidea-font-sans);
-  font-size: var(--pasidea-text-label);
+  color: var(--loom-ink-muted) !important;
+  font-family: var(--loom-font-sans);
+  font-size: var(--loom-text-label);
   font-weight: 600;
   white-space: nowrap;
   box-shadow: none !important;
   cursor: pointer;
+  transition:
+    background-color var(--loom-duration-hover) var(--loom-ease-glide),
+    color var(--loom-duration-hover) var(--loom-ease-glide),
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile);
+}
+
+@media (hover: hover) {
+  body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):not(:has(input:checked)):not(.active):not([aria-selected="true"]):not([aria-pressed="true"]):hover {
+    background: var(--loom-weave-glass-hover) !important;
+    color: var(--loom-ink) !important;
+  }
+}
+
+body.ui-system #settings-panel .pasidea-segmented {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system #settings-panel .pasidea-segment:is(:hover, :not(:hover)) {
+  min-inline-size: 0;
+  padding-inline: var(--loom-space-8);
+  font-size: var(--loom-text-caption);
 }
 
 body.ui-system :is(.pasidea-segment, .tab-btn, .tool-tab-btn, .news-tab-btn, .game-seg-btn, .bm-dialog-mode-btn, .settings-category-tabs > button, .gamebox-filter-btn):is(:has(input:checked), .active, [aria-selected="true"], [aria-pressed="true"]):is(:hover, :not(:hover)) {
@@ -952,7 +1266,7 @@ body.ui-system .bookmark-tabs::-webkit-scrollbar { display: none; }
 
 body.ui-system .bookmark-tab-item:is(:hover, :not(:hover)) {
   position: relative;
-  z-index: 1;
+  z-index: var(--loom-z-weave);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -978,11 +1292,40 @@ body.ui-system .bookmark-tabs:not(.selection-ready) > .bookmark-tab-item:is(.act
   background: var(--pasidea-primary) !important;
 }
 
-/* Choice Cards & PDS4 Color Combo Swatches */
+/* Choice Cards & Chroma Weave Seed Swatches */
+body.ui-system .pasidea-choice-group {
+  display: grid;
+  gap: var(--loom-space-8);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
 body.ui-system .pasidea-choice-card {
   position: relative;
-  background: var(--pasidea-surface-container) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-16);
+  min-block-size: var(--loom-hit-lg);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave-subtle) !important;
+  border: var(--loom-border-width) solid var(--loom-line);
+  color: var(--loom-ink);
+  cursor: pointer;
+  transition:
+    background-color var(--loom-duration-hover) var(--loom-ease-glide),
+    border-color var(--loom-duration-hover) var(--loom-ease-glide),
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile);
+}
+
+body.ui-system .pasidea-choice-card:active {
+  transform: scale(0.985);
+}
+
+body.ui-system .pasidea-choice-content {
+  display: grid;
+  gap: 2px;
 }
 
 body.ui-system .pasidea-choice-card input[type="radio"] {
@@ -992,14 +1335,14 @@ body.ui-system .pasidea-choice-card input[type="radio"] {
 }
 
 body.ui-system .pasidea-choice-card:has(input:checked) {
-  background: var(--pasidea-primary-container) !important;
-  color: var(--pasidea-on-primary-container) !important;
-  border-color: var(--pasidea-primary) !important;
-  border-radius: var(--pasidea-radius-xl) !important;
+  background: var(--loom-accent-soft) !important;
+  color: var(--loom-on-accent-soft) !important;
+  border-color: var(--loom-accent) !important;
+  border-radius: var(--loom-radius-md) !important;
 }
 
 body.ui-system .pasidea-choice-card:has(input:checked) .pasidea-caption {
-  color: var(--pasidea-on-primary-container);
+  color: var(--loom-on-accent-soft);
 }
 
 body.ui-system .pasidea-choice-card:has(input:focus-visible) {
@@ -1036,41 +1379,63 @@ body.ui-system .pasidea-choice-card:has(input:checked) .pds4-choice-indicator {
 
 body.ui-system .pds4-combo-swatch,
 body.ui-system .bg-preset-accent {
-  --swatch-bg: var(--pasidea-swatch-blue-breeze-bg);
-  --swatch-fg: var(--pasidea-swatch-blue-breeze-fg);
+  --swatch-bg: var(--pasidea-swatch-cobalt-silk-bg);
+  --swatch-fg: var(--pasidea-swatch-cobalt-silk-fg);
 }
+body.ui-system [data-combo-preview="cobalt-silk"],
+body.ui-system [data-combo-preview="blue-breeze"] {
+  --swatch-bg: var(--pasidea-swatch-cobalt-silk-bg);
+  --swatch-fg: var(--pasidea-swatch-cobalt-silk-fg);
+}
+body.ui-system [data-combo-preview="emerald-dew"],
 body.ui-system [data-combo-preview="forest-calm"] {
-  --swatch-bg: var(--pasidea-swatch-forest-calm-bg);
-  --swatch-fg: var(--pasidea-swatch-forest-calm-fg);
+  --swatch-bg: var(--pasidea-swatch-emerald-dew-bg);
+  --swatch-fg: var(--pasidea-swatch-emerald-dew-fg);
 }
-body.ui-system [data-combo-preview="sand-milk"] {
-  --swatch-bg: var(--pasidea-swatch-sand-milk-bg);
-  --swatch-fg: var(--pasidea-swatch-sand-milk-fg);
+body.ui-system [data-combo-preview="coral-bloom"] {
+  --swatch-bg: var(--pasidea-swatch-coral-bloom-bg);
+  --swatch-fg: var(--pasidea-swatch-coral-bloom-fg);
 }
+body.ui-system [data-combo-preview="iris-velvet"],
 body.ui-system [data-combo-preview="lavender-mist"] {
-  --swatch-bg: var(--pasidea-swatch-lavender-mist-bg);
-  --swatch-fg: var(--pasidea-swatch-lavender-mist-fg);
+  --swatch-bg: var(--pasidea-swatch-iris-velvet-bg);
+  --swatch-fg: var(--pasidea-swatch-iris-velvet-fg);
 }
+body.ui-system [data-combo-preview="amber-honey"],
+body.ui-system [data-combo-preview="sand-milk"] {
+  --swatch-bg: var(--pasidea-swatch-amber-honey-bg);
+  --swatch-fg: var(--pasidea-swatch-amber-honey-fg);
+}
+body.ui-system [data-combo-preview="sakura-quartz"] {
+  --swatch-bg: var(--pasidea-swatch-sakura-quartz-bg);
+  --swatch-fg: var(--pasidea-swatch-sakura-quartz-fg);
+}
+body.ui-system [data-combo-preview="glacier-cyan"] {
+  --swatch-bg: var(--pasidea-swatch-glacier-cyan-bg);
+  --swatch-fg: var(--pasidea-swatch-glacier-cyan-fg);
+}
+body.ui-system [data-combo-preview="graphite-ink"],
 body.ui-system [data-combo-preview="slate-modern"] {
-  --swatch-bg: var(--pasidea-swatch-slate-modern-bg);
-  --swatch-fg: var(--pasidea-swatch-slate-modern-fg);
+  --swatch-bg: var(--pasidea-swatch-graphite-ink-bg);
+  --swatch-fg: var(--pasidea-swatch-graphite-ink-fg);
 }
 
 body.ui-system .pds4-combo-swatch {
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: var(--pasidea-radius-full);
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--loom-radius-full);
   background: var(--swatch-bg);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: var(--loom-border-width) solid var(--loom-line);
+  box-shadow: var(--loom-sheen);
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 body.ui-system .pds4-combo-swatch-dot {
-  inline-size: 20px;
-  block-size: 20px;
-  border-radius: var(--pasidea-radius-full);
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--loom-radius-full);
   background: var(--swatch-fg);
 }
 
@@ -1107,49 +1472,169 @@ body.ui-system .bg-preset-name {
 }
 
 /* Settings Rows & Switches inside Cards */
+body.ui-system .pasidea-settings-row,
 body.ui-system .pasidea-card .pasidea-settings-row,
 body.ui-system .settings-section .pasidea-settings-row {
-  background: var(--pasidea-surface-container);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: var(--loom-hit-lg);
+  gap: var(--loom-space-16);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave-subtle);
+  border: var(--loom-border-width) solid var(--loom-line);
+  cursor: pointer;
+  transition:
+    background-color var(--loom-duration-hover) var(--loom-ease-glide),
+    border-color var(--loom-duration-hover) var(--loom-ease-glide);
 }
 
-/* Disclosure Panels */
-body.ui-system .pasidea-disclosure.settings-section {
+body.ui-system .pasidea-settings-description {
+  display: grid;
+  gap: var(--loom-space-4);
+  min-inline-size: 0;
+}
+
+/* Disclosure Panels (all disclosures including .environment-info & Smart Flow rationale) */
+body.ui-system :is(.loom-disclosure, .pasidea-disclosure) {
+  background: var(--loom-weave-subtle);
+  border: var(--loom-border-width) solid var(--loom-line);
+  border-radius: var(--loom-radius-md);
   padding: 0 !important;
   overflow: hidden;
 }
-body.ui-system .pasidea-disclosure > summary {
-  min-block-size: var(--pasidea-control-height-large);
-  padding: var(--pasidea-space-16) var(--pasidea-space-24);
-  font-size: var(--pasidea-text-heading);
-  font-weight: 700;
-  color: var(--pasidea-on-surface);
+body.ui-system .pasidea-disclosure.settings-section {
+  border-radius: var(--loom-radius-lg) !important;
 }
-body.ui-system .pasidea-disclosure[open] > .pasidea-disclosure-content {
-  padding: var(--pasidea-space-16) var(--pasidea-space-24) var(--pasidea-space-24);
-  border-block-start: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
-}
-
-/* 9. Bookmarks, ToDo, Memo, Clock, News & Trends Items */
-body.ui-system .bookmark-grid {
-  gap: var(--pasidea-space-12);
-  margin-block: 0;
-}
-
-body.ui-system .bookmark-actions-row {
-  margin-block-start: auto;
+body.ui-system :is(.loom-disclosure, .pasidea-disclosure) > summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--pasidea-space-8);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-16);
+  min-block-size: var(--loom-hit-min);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  font-size: var(--loom-text-label);
+  font-weight: 700;
+  color: var(--loom-ink);
+  list-style: none;
+  cursor: pointer;
+}
+body.ui-system :is(.loom-disclosure, .pasidea-disclosure) > summary::-webkit-details-marker {
+  display: none;
+}
+body.ui-system .pasidea-disclosure.settings-section > summary {
+  min-block-size: var(--loom-hit-lg);
+  padding: var(--loom-space-16) var(--loom-space-24);
+  font-size: var(--loom-text-heading);
+}
+body.ui-system .pasidea-chevron {
+  inline-size: var(--loom-icon-size-sm);
+  block-size: var(--loom-icon-size-sm);
+  stroke: currentColor;
+  stroke-width: var(--loom-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+  transition: transform var(--loom-duration-glide) var(--loom-ease-glide);
+}
+body.ui-system :is(.loom-disclosure, .pasidea-disclosure)[open] > summary .pasidea-chevron {
+  transform: rotate(180deg);
+}
+body.ui-system :is(.loom-disclosure, .pasidea-disclosure)[open] > :is(.loom-disclosure-content, .pasidea-disclosure-content) {
+  padding: var(--loom-space-12) var(--loom-space-16) var(--loom-space-16);
+  border-block-start: var(--loom-border-width) solid var(--loom-line);
+}
+body.ui-system .pasidea-disclosure.settings-section[open] > .pasidea-disclosure-content {
+  padding: var(--loom-space-16) var(--loom-space-24) var(--loom-space-24);
 }
 
-body.ui-system .bookmark-actions-row > .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
-  flex: 1 1 140px;
+/* 9. Bookmarks, ToDo, Memo & Clock Separated Bento Cards (Fixed-Height Zero-Jump Stages) */
+body.ui-system :is(.bookmark-card, .todo-card, .memo-card, .clock-card) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-12);
 }
 
-body.ui-system .bookmark-actions-row > .pasidea-button > .pasidea-button-face {
+body.ui-system :is(.bookmark-card, .todo-card, .memo-card, .clock-card) > .card-header {
+  margin-block-end: 0 !important;
+  min-block-size: var(--loom-hit-min);
+}
+
+body.ui-system .bookmark-tabs-container {
+  margin-block-end: 0 !important;
+}
+
+body.ui-system .bookmark-viewport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-8);
+  block-size: 224px;
+  min-block-size: 224px;
+  max-block-size: 224px;
+  overflow: hidden;
+}
+
+body.ui-system .bookmark-viewport > .bookmark-folder-bar:not([hidden]) {
+  flex: 0 0 auto;
+  margin-block-end: 0 !important;
+}
+
+body.ui-system .bookmark-grid,
+body.ui-system .bookmark-grid.fixed-links {
+  flex: 1 1 0;
+  min-block-size: 0;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  align-content: start;
+  gap: var(--loom-space-12);
+  margin: 0 !important;
+  padding: 2px 4px 2px 2px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
+}
+
+body.ui-system .bookmark-grid > .bookmark-empty {
+  min-block-size: 212px;
+  margin: 0;
+}
+
+body.ui-system .bookmark-header-controls {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--loom-space-8);
+  transition: opacity var(--loom-duration-hover) ease;
+}
+
+body.ui-system .bookmark-header-controls.is-inactive-tab {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-system .bookmark-header-controls > .is-hidden-control {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (max-width: 639px) {
+  body.ui-system .bookmark-card-header {
+    flex-wrap: wrap;
+  }
+  body.ui-system .bookmark-header-controls {
+    inline-size: 100%;
+    justify-content: flex-end;
+  }
+}
+
+body.ui-system .bookmark-header-controls > :is(.loom-button, .pasidea-button) > :is(.loom-button-face, .pasidea-button-face) {
+  padding-inline: var(--loom-space-16);
   white-space: nowrap;
-  padding-inline: var(--pasidea-space-12);
 }
 
 :root[data-theme="dark"] body.ui-system .bookmark-item img {
@@ -1161,12 +1646,20 @@ body.ui-system .bookmark-actions-row > .pasidea-button > .pasidea-button-face {
 }
 
 body.ui-system .bookmark-item {
-  background: var(--pasidea-card-item-glass) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass) !important;
-  border-radius: var(--pasidea-radius-md) !important;
-  color: var(--pasidea-on-surface) !important;
+  background: var(--loom-item-glass) !important;
+  border: var(--loom-border-width) solid var(--loom-border-glass) !important;
+  border-radius: var(--loom-radius-md) !important;
+  color: var(--loom-ink) !important;
   min-block-size: 96px;
   box-shadow: none !important;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
+}
+
+body.ui-system .bookmark-item:active:not(:has(button:active)) {
+  transform: scale(0.97);
 }
 
 /* Bookmark edit state */
@@ -1299,11 +1792,25 @@ body.ui-system .quicklife-clear-btn > .pasidea-button-face {
 }
 
 body.ui-system .todo-list {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  min-block-size: 212px;
+  max-block-size: 276px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
   gap: var(--pasidea-space-8);
   margin: 0;
-  padding: 0;
+  padding: 0 2px 0 0;
   list-style: none;
+}
+
+body.ui-system .todo-list > .todo-empty {
+  flex: 1 1 auto;
+  justify-content: center;
+  margin: 0;
 }
 
 body.ui-system .todo-item {
@@ -1348,6 +1855,8 @@ body.ui-system .todo-item.completed .todo-text {
 body.ui-system .memo-sheet {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
+  min-block-size: 0;
   border-radius: var(--pasidea-radius-lg);
   background: var(--pasidea-card-item-hover);
   border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
@@ -1392,7 +1901,12 @@ body.ui-system .memo-tool-divider {
 }
 
 body.ui-system .memo-sheet > #memo-editor:is(:hover, :focus, :not(:focus)) {
-  min-block-size: 210px;
+  flex: 1 1 auto;
+  height: auto;
+  min-block-size: 196px;
+  max-block-size: 248px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
   padding: var(--pasidea-space-16);
   background: transparent !important;
   border: 0 !important;
@@ -1423,19 +1937,44 @@ body.ui-system .memo-copy-btn > .pasidea-button-face {
   font-size: var(--pasidea-text-caption);
 }
 
-/* Clock Timer & Stopwatch — Clean Timepiece Stage */
-body.ui-system .clock-tool-pane.active {
-  display: flex;
+/* Clock Timer & Stopwatch — Fixed-Height Grid Overlay Stage (Zero Height Shift) */
+body.ui-system .clock-tool-switch {
+  margin-block-end: 0 !important;
+}
+
+body.ui-system .clock-panes-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-block-size: 0;
+}
+
+body.ui-system .clock-panes-stage > .clock-tool-pane {
+  grid-area: 1 / 1;
+  display: flex !important;
   flex-direction: column;
-  gap: var(--pasidea-space-12);
+  justify-content: flex-start;
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+  min-block-size: 0;
+  transition: opacity var(--loom-duration-hover) var(--loom-ease-glide);
+}
+
+body.ui-system .clock-panes-stage > .clock-tool-pane:not(.active) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  animation: none !important;
 }
 
 body.ui-system .clock-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  min-block-size: 112px;
   gap: var(--pasidea-space-12);
-  padding: var(--pasidea-space-24) var(--pasidea-space-16);
+  padding: var(--loom-space-20) var(--loom-space-16);
   border-radius: var(--pasidea-radius-lg);
   background: var(--pasidea-card-item-glass);
   border: var(--pasidea-border-width) solid var(--pasidea-card-border-glass);
@@ -1475,13 +2014,13 @@ body.ui-system .timer-presets {
 body.ui-system .timer-preset-btn:is(:hover, :not(:hover), :active) {
   min-inline-size: 0 !important;
   inline-size: 100% !important;
-  min-block-size: 42px !important;
+  min-block-size: var(--loom-hit-min) !important;
 }
 
-body.ui-system .timer-preset-btn > .pasidea-button-face {
-  min-block-size: 42px;
-  padding-inline: var(--pasidea-space-8);
-  font-size: var(--pasidea-text-caption);
+body.ui-system .timer-preset-btn > :is(.loom-button-face, .pasidea-button-face) {
+  min-block-size: var(--loom-hit-min);
+  padding-inline: var(--loom-space-8);
+  font-size: var(--loom-text-caption);
 }
 
 body.ui-system .clock-primary-row {
@@ -1502,16 +2041,44 @@ body.ui-system .clock-adjust-row {
   gap: var(--pasidea-space-8);
 }
 
-body.ui-system .clock-adjust-row > .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+body.ui-system .clock-adjust-row > :is(.loom-button, .pasidea-button):not([hidden]):is(:hover, :not(:hover), :active) {
   min-inline-size: 0 !important;
   inline-size: 100% !important;
-  min-block-size: 40px !important;
+  min-block-size: var(--loom-hit-min) !important;
 }
 
-body.ui-system .clock-adjust-row > .pasidea-button > .pasidea-button-face {
-  min-block-size: 40px;
-  padding-inline: var(--pasidea-space-8);
-  font-size: var(--pasidea-text-caption);
+body.ui-system .clock-adjust-row > :is(.loom-button, .pasidea-button) > :is(.loom-button-face, .pasidea-button-face) {
+  min-block-size: var(--loom-hit-min);
+  padding-inline: var(--loom-space-8);
+  font-size: var(--loom-text-caption);
+}
+
+body.ui-system .stopwatch-laps-wrapper {
+  flex: 1 1 0;
+  min-block-size: 108px;
+  max-block-size: 108px;
+  margin-block-start: 0 !important;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
+}
+
+body.ui-system .stopwatch-laps-wrapper:empty {
+  display: grid;
+  place-items: center;
+  padding: var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) dashed var(--loom-line);
+  background: var(--loom-weave-subtle);
+}
+
+body.ui-system .stopwatch-laps-wrapper:empty::before {
+  content: "ラップを押すと区間タイムがここに記録されます";
+  font-size: var(--loom-text-caption);
+  font-weight: 500;
+  color: var(--loom-ink-muted);
+  text-align: center;
 }
 
 body.ui-system .sw-lap-item {
@@ -1520,6 +2087,107 @@ body.ui-system .sw-lap-item {
   border-radius: var(--pasidea-radius-md) !important;
   color: var(--pasidea-on-surface) !important;
   padding: var(--pasidea-space-8) var(--pasidea-space-16);
+}
+
+/* Bookmark / Folder Dialog — Fixed-Height Grid Overlay Stage (Zero Height Shift) */
+body.ui-system .bm-dialog-mode-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.ui-system .bm-dialog-mode-stage > .bm-mode-pane {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+  transition: opacity var(--loom-duration-hover) var(--loom-ease-glide);
+}
+
+body.ui-system .bm-dialog-mode-stage > .bm-mode-pane:not(.active) {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-system .bm-folder-preview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+  height: 100%;
+  padding: var(--loom-space-16);
+  border-radius: var(--loom-radius-lg);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave-subtle);
+}
+
+body.ui-system .bm-folder-preview-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-12);
+  padding: var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+}
+
+body.ui-system .bm-folder-preview-icon {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  display: grid;
+  place-items: center;
+}
+
+body.ui-system .bm-folder-preview-meta {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+body.ui-system .bm-folder-preview-meta strong {
+  font-size: var(--loom-text-body);
+  font-weight: 700;
+  color: var(--loom-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.ui-system .bm-folder-preview-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .bm-folder-preview-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--loom-space-8);
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.45;
+}
+
+body.ui-system .bm-folder-preview-tips .material-symbols-outlined {
+  font-size: 16px;
+  color: var(--loom-accent);
+  flex-shrink: 0;
+  margin-block-start: 1px;
+}
+
+body.ui-system #bookmark-dialog-error {
+  min-block-size: 20px;
+  margin: 0;
+  font-size: var(--loom-text-caption);
+  line-height: 1.4;
 }
 
 body.ui-system .timer-alarm-banner {
@@ -1586,13 +2254,20 @@ body.ui-system .trend-rank.is-top {
   color: var(--pasidea-on-primary-container);
 }
 
-/* 10. Dialogs, Modals & Quick Panel (Surface Container Highest, 32px Radius) */
+/* 10. Float Layer: Dialogs, Modals & Quick Panel (--loom-float, 30px Nested Radius, --loom-z-float) */
 body.ui-system .modal-overlay {
-  background: var(--pasidea-scrim) !important;
+  background: var(--loom-scrim) !important;
   backdrop-filter: none !important;
+  z-index: var(--loom-z-float) !important;
+  transition: opacity var(--loom-duration-glide) var(--loom-ease-glide);
+}
+
+body.ui-system :is(.popup-modal, .help-modal, .weather-modal) {
+  z-index: var(--loom-z-float) !important;
 }
 
 body.ui-system :is(
+  .loom-float,
   .pasidea-dialog,
   #settings-panel,
   .settings-panel,
@@ -1602,11 +2277,19 @@ body.ui-system :is(
   .cc-dialog,
   #game-rules
 ) {
-  background: var(--pasidea-surface-container-highest) !important;
-  color: var(--pasidea-on-surface) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
-  border-radius: var(--pasidea-radius-xl) !important;
-  box-shadow: var(--pasidea-elevation-overlay) !important;
+  background: var(--loom-float) !important;
+  color: var(--loom-ink) !important;
+  border: var(--loom-border-width) solid var(--loom-line) !important;
+  border-radius: var(--loom-radius-xl) !important;
+  box-shadow: var(--loom-shadow-float) !important;
+  backdrop-filter: blur(18px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(130%) !important;
+  z-index: var(--loom-z-float);
+}
+
+:root[data-comfort="quiet"] body.ui-system :is(.loom-float, .pasidea-dialog, #settings-panel, .popup-modal-card, .cc-dialog, #game-rules),
+:root[data-comfort="calm"] body.ui-system :is(.loom-float, .pasidea-dialog, #settings-panel, .popup-modal-card, .cc-dialog, #game-rules) {
+  background: var(--loom-float-solid) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
@@ -1620,6 +2303,448 @@ body.ui-system dialog.pasidea-dialog {
   max-block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-32));
   overflow-y: auto;
   padding: var(--pasidea-space-24);
+}
+
+body.ui-system dialog.pasidea-dialog.stability-check {
+  inline-size: min(640px, calc(100vw - var(--loom-space-32)));
+  padding: var(--loom-space-24);
+}
+
+/* Quick Panel Stability Entry Card */
+body.ui-system .stability-quick-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+}
+
+body.ui-system .stability-axis-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Enhanced Stability Check Dialog & Telemetry Cockpit */
+body.ui-system .stability-dialog-shell {
+  gap: var(--loom-space-16);
+}
+
+body.ui-system .stability-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+}
+
+body.ui-system .stability-title-group {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+body.ui-system .stability-eyebrow {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--loom-accent);
+}
+
+body.ui-system #stability-check-description {
+  margin: 0 !important;
+  line-height: 1.5;
+}
+
+body.ui-system .stability-cockpit {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--loom-space-20);
+  padding: var(--loom-space-16) var(--loom-space-20);
+  border-radius: var(--loom-radius-lg);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  background:
+    radial-gradient(ellipse 75% 90% at 0% 0%, oklch(from var(--loom-accent) l c h / 14%), transparent 70%),
+    var(--loom-weave-subtle);
+  transition: border-color var(--loom-duration-glide) ease;
+}
+
+body.ui-system .stability-cockpit[data-state="good"] {
+  border-color: var(--loom-success);
+}
+
+body.ui-system .stability-cockpit[data-state="attention"] {
+  border-color: var(--loom-warning);
+}
+
+body.ui-system .stability-cockpit[data-state="problem"] {
+  border-color: var(--loom-danger);
+}
+
+body.ui-system .stability-ring-wrap {
+  position: relative;
+  inline-size: 112px;
+  block-size: 112px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+body.ui-system .stability-ring-svg {
+  inline-size: 100%;
+  block-size: 100%;
+  transform: rotate(-90deg);
+}
+
+body.ui-system .stability-ring-track {
+  fill: none;
+  stroke: var(--loom-line);
+  stroke-width: 8;
+}
+
+body.ui-system .stability-ring-arc {
+  fill: none;
+  stroke: var(--loom-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition:
+    stroke-dashoffset 220ms var(--loom-ease-glide),
+    stroke 260ms ease;
+}
+
+body.ui-system .stability-cockpit[data-state="good"] .stability-ring-arc {
+  stroke: var(--loom-success);
+}
+
+body.ui-system .stability-cockpit[data-state="attention"] .stability-ring-arc {
+  stroke: var(--loom-warning);
+}
+
+body.ui-system .stability-cockpit[data-state="problem"] .stability-ring-arc {
+  stroke: var(--loom-danger);
+}
+
+body.ui-system .stability-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+}
+
+body.ui-system #stability-ring-value {
+  font-family: var(--loom-font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--loom-ink);
+}
+
+body.ui-system #stability-ring-sub {
+  font-family: var(--loom-font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 2px 6px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave);
+  color: var(--loom-accent);
+}
+
+body.ui-system .stability-cockpit[data-state="good"] #stability-ring-sub {
+  background: var(--loom-success-soft);
+  color: var(--loom-on-success-soft);
+}
+
+body.ui-system .stability-cockpit[data-state="attention"] #stability-ring-sub {
+  background: var(--loom-warning-soft);
+  color: var(--loom-on-warning-soft);
+}
+
+body.ui-system .stability-cockpit[data-state="problem"] #stability-ring-sub {
+  background: var(--loom-danger-soft);
+  color: var(--loom-on-danger-soft);
+}
+
+body.ui-system .stability-telemetry-col {
+  display: grid;
+  gap: var(--loom-space-8);
+  min-inline-size: 0;
+}
+
+body.ui-system .stability-phase-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+body.ui-system .stability-phase-pill {
+  padding: 2px 9px;
+  border-radius: var(--loom-radius-full);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transition:
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease,
+    color var(--loom-duration-hover) ease;
+}
+
+body.ui-system .stability-phase-pill[data-status="active"] {
+  background: var(--loom-accent);
+  border-color: var(--loom-accent);
+  color: var(--loom-on-accent);
+}
+
+body.ui-system .stability-phase-pill[data-status="done"] {
+  background: var(--loom-success-soft);
+  border-color: var(--loom-success);
+  color: var(--loom-on-success-soft);
+}
+
+body.ui-system #stability-check-status.stability-status-line {
+  margin: 0 !important;
+  font-size: var(--loom-text-label);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--loom-ink);
+}
+
+body.ui-system .stability-waveform {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  align-items: end;
+  gap: 3px;
+  block-size: 38px;
+  padding: 5px 8px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-line);
+}
+
+body.ui-system .stability-wave-bar {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--bar-h, 20%);
+  min-block-size: 4px;
+  border-radius: 3px;
+  background: var(--loom-accent);
+  opacity: 0.82;
+  transition: block-size 110ms linear, background-color 140ms ease;
+}
+
+body.ui-system .stability-cockpit[data-state="good"] .stability-wave-bar {
+  background: var(--loom-success);
+}
+
+body.ui-system .stability-wave-bar[data-spike="true"] {
+  background: var(--loom-warning) !important;
+  opacity: 1;
+}
+
+body.ui-system #stability-check-acting-region > #stability-check-progress {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+body.ui-system .stability-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .stability-kpi-strip[hidden] {
+  display: none !important;
+}
+
+body.ui-system .stability-kpi-box {
+  display: grid;
+  gap: 2px;
+  padding: var(--loom-space-8) var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  text-align: center;
+}
+
+body.ui-system .stability-kpi-box strong {
+  font-size: var(--loom-text-body);
+  font-weight: 800;
+  color: var(--loom-ink);
+}
+
+body.ui-system .stability-results-grid {
+  display: grid;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .stability-result {
+  display: grid;
+  gap: 6px;
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  animation: loomSettlePulse 360ms var(--loom-ease-glide) both;
+  animation-delay: calc(var(--card-idx, 0) * 45ms);
+}
+
+body.ui-system .stability-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .stability-result-title {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-8);
+  min-inline-size: 0;
+}
+
+body.ui-system .stability-result-icon {
+  inline-size: 28px;
+  block-size: 28px;
+  flex: 0 0 28px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  display: grid;
+  place-items: center;
+}
+
+body.ui-system .stability-result-icon > .material-symbols-outlined {
+  font-size: 17px;
+}
+
+body.ui-system .stability-result h3 {
+  margin: 0 !important;
+  font-size: var(--loom-text-label);
+  font-weight: 700;
+  color: var(--loom-ink);
+}
+
+body.ui-system .stability-result-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.ui-system .stability-score-chip {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  color: var(--loom-ink-muted);
+}
+
+body.ui-system .stability-state-pill {
+  padding: 2px 8px;
+  border-radius: var(--loom-radius-full);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink-muted);
+}
+
+body.ui-system .stability-state-pill[data-state="good"] {
+  background: var(--loom-success-soft);
+  color: var(--loom-on-success-soft);
+}
+
+body.ui-system .stability-state-pill[data-state="attention"] {
+  background: var(--loom-warning-soft);
+  color: var(--loom-on-warning-soft);
+}
+
+body.ui-system .stability-state-pill[data-state="problem"] {
+  background: var(--loom-danger-soft);
+  color: var(--loom-on-danger-soft);
+}
+
+body.ui-system .stability-mini-meter {
+  inline-size: 100%;
+  block-size: 5px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-subtle);
+  overflow: hidden;
+}
+
+body.ui-system .stability-mini-meter-fill {
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--loom-accent);
+  transition: inline-size 420ms var(--loom-ease-glide);
+}
+
+body.ui-system .stability-result[data-state="good"] {
+  border-color: oklch(from var(--loom-success) l c h / 55%);
+}
+body.ui-system .stability-result[data-state="good"] .stability-mini-meter-fill {
+  background: var(--loom-success);
+}
+
+body.ui-system .stability-result[data-state="attention"] {
+  border-color: var(--loom-warning);
+}
+body.ui-system .stability-result[data-state="attention"] .stability-mini-meter-fill {
+  background: var(--loom-warning);
+}
+
+body.ui-system .stability-result[data-state="problem"] {
+  border-color: var(--loom-danger);
+  background: var(--loom-danger-soft);
+  color: var(--loom-on-danger-soft);
+}
+body.ui-system .stability-result[data-state="problem"] .stability-mini-meter-fill {
+  background: var(--loom-danger);
+}
+
+body.ui-system .stability-result .stability-metric {
+  margin: 0 !important;
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  color: var(--loom-ink);
+}
+
+body.ui-system .stability-result .stability-advice {
+  margin: 0 !important;
+  font-size: var(--loom-text-caption);
+  line-height: 1.5;
+  color: var(--loom-ink-muted);
+}
+
+body.ui-system .stability-footnote {
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+body.ui-system .stability-dialog-footer {
+  justify-content: flex-end;
+  padding-block-start: var(--loom-space-8);
+  border-block-start: var(--loom-border-width) solid var(--loom-line);
+}
+
+@media (max-width: 560px) {
+  body.ui-system .stability-cockpit {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  body.ui-system .stability-telemetry-col {
+    inline-size: 100%;
+  }
+  body.ui-system .stability-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 body.ui-system dialog.pasidea-dialog:not([open]) {
@@ -1643,7 +2768,8 @@ body.ui-system .cc-dialog::backdrop {
   background: var(--pasidea-scrim) !important;
 }
 
-body.ui-system .pds4-dialog-actions {
+body.ui-system .pds4-dialog-actions,
+body.ui-system .popup-modal-actions {
   justify-content: flex-end;
 }
 
@@ -1654,23 +2780,25 @@ body.ui-system :is(#settings-panel, .pasidea-dialog, .popup-modal-card, .weather
   padding-inline: var(--pasidea-space-16);
 }
 
-/* Quick Panel (#settings-panel) — Right Floating Drawer beating ID specificity */
+/* Quick Panel (#settings-panel) — Right Float Drawer with Loom Pop/Glide Spring */
 body.ui-system #settings-panel {
   position: fixed !important;
-  inset: var(--pasidea-space-12) var(--pasidea-space-12) var(--pasidea-space-12) auto !important;
-  inline-size: min(480px, calc(100vw - var(--pasidea-space-24))) !important;
-  block-size: calc(var(--visual-height, 100dvh) - var(--pasidea-space-24)) !important;
+  inset: var(--loom-space-12) var(--loom-space-12) var(--loom-space-12) auto !important;
+  inline-size: min(480px, calc(100vw - var(--loom-space-24))) !important;
+  block-size: calc(var(--visual-height, 100dvh) - var(--loom-space-24)) !important;
   max-block-size: none !important;
   display: flex !important;
   flex-direction: column !important;
   padding: 0 !important;
-  background: var(--pasidea-surface-container-highest) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
+  z-index: var(--loom-z-float) !important;
   opacity: 0 !important;
   visibility: hidden !important;
   pointer-events: none !important;
-  transform: translateX(calc(100% + var(--pasidea-space-24))) !important;
+  transform: translateX(calc(100% + var(--loom-space-24))) !important;
+  transition:
+    transform var(--loom-duration-glide) var(--loom-ease-glide),
+    opacity var(--loom-duration-glide) var(--loom-ease-glide),
+    visibility 0s linear var(--loom-duration-glide) !important;
 }
 
 body.ui-system #settings-panel.active {
@@ -1678,16 +2806,565 @@ body.ui-system #settings-panel.active {
   visibility: visible !important;
   pointer-events: auto !important;
   transform: translateX(0) !important;
+  transition:
+    transform var(--loom-duration-pop) var(--loom-spring-pop),
+    opacity var(--loom-duration-glide) var(--loom-ease-glide),
+    visibility 0s linear 0s !important;
 }
 
 body.ui-system #settings-panel .color-combo-grid {
-  grid-template-columns: minmax(0, 1fr) !important;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: var(--loom-space-8);
+}
+
+@container loom-weave (max-width: 340px) {
+  body.ui-system #settings-panel .color-combo-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+body.ui-system #settings-panel .pds4-combo-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--loom-space-12);
+  min-block-size: 68px;
+  padding: var(--loom-space-12);
+  position: relative;
+}
+
+body.ui-system #settings-panel .pds4-combo-card .pasidea-choice-content strong {
+  font-size: var(--loom-text-label);
+  line-height: 1.25;
+}
+
+body.ui-system #settings-panel .pds4-combo-card .pasidea-caption {
+  font-size: var(--loom-text-caption);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+body.ui-system #settings-panel .pds4-combo-card .pds4-choice-indicator {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-width: 1.5px;
+}
+
+body.ui-system #settings-panel .pds4-combo-card .pds4-choice-indicator > .material-symbols-outlined {
+  font-size: 13px;
 }
 
 body.ui-system .settings-header {
   flex: 0 0 auto;
-  padding: var(--pasidea-space-16) var(--pasidea-space-24);
-  border-block-end: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  padding: var(--loom-space-16) var(--loom-space-24);
+  border-block-end: var(--loom-border-width) solid var(--loom-line);
+}
+
+body.ui-system .quickpanel-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-12);
+  min-inline-size: 0;
+}
+
+body.ui-system .quickpanel-brand-icon {
+  inline-size: 40px;
+  block-size: 40px;
+  flex: 0 0 40px;
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  display: inline-grid;
+  place-items: center;
+}
+
+body.ui-system .quickpanel-brand-icon > .material-symbols-outlined {
+  font-size: 22px;
+}
+
+body.ui-system .quickpanel-brand-copy {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+
+body.ui-system .quickpanel-section-head {
+  display: grid;
+  gap: var(--loom-space-4);
+}
+
+body.ui-system #settings-panel .settings-label > .material-symbols-outlined {
+  inline-size: 30px;
+  block-size: 30px;
+  flex: 0 0 30px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  font-size: 18px;
+}
+
+body.ui-system .quickpanel-tab > .material-symbols-outlined {
+  font-size: 18px;
+}
+
+/* Redesigned Display Density Selector (.density-selector-grid) */
+body.ui-system .density-selector-grid {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--loom-space-8);
+}
+
+@container loom-weave (max-width: 320px) {
+  body.ui-system .density-selector-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.ui-system .loom-density-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-8);
+  padding: var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink);
+  cursor: pointer;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
+}
+
+body.ui-system .loom-density-card input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+body.ui-system .loom-density-card:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) {
+  body.ui-system .loom-density-card:not(:has(input:checked)):hover {
+    background: var(--loom-weave-subtle);
+    border-color: var(--loom-accent);
+  }
+}
+
+body.ui-system .loom-density-card:has(input:checked) {
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  border: 2px solid var(--loom-accent);
+}
+
+body.ui-system .loom-density-card:has(input:focus-visible) {
+  outline: var(--loom-focus-width) solid var(--loom-accent);
+  outline-offset: var(--loom-focus-offset);
+}
+
+body.ui-system .density-card-check {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  display: none;
+  place-items: center;
+}
+
+body.ui-system .loom-density-card:has(input:checked) .density-card-check {
+  display: inline-grid;
+}
+
+body.ui-system .density-card-check > .material-symbols-outlined {
+  font-size: 13px !important;
+  color: var(--loom-on-accent) !important;
+}
+
+body.ui-system .density-diagram {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 48px;
+  padding: 7px 10px;
+  gap: 5px;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-weave-subtle);
+  border: var(--loom-border-width) solid var(--loom-line);
+}
+
+body.ui-system .loom-density-card:has(input:checked) .density-diagram {
+  background: var(--loom-weave);
+  border-color: var(--loom-accent);
+}
+
+body.ui-system .density-diagram .dd-hero {
+  display: block;
+  inline-size: 56%;
+  block-size: 7px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  opacity: 0.78;
+}
+
+body.ui-system .density-diagram .dd-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  flex: 1 1 auto;
+}
+
+body.ui-system .density-diagram .dd-cols > span {
+  display: block;
+  border-radius: 4px;
+  background: var(--loom-line-strong);
+  opacity: 0.35;
+}
+
+body.ui-system .density-diagram[data-diagram="spacious"] {
+  padding: 10px 14px;
+  gap: 8px;
+}
+body.ui-system .density-diagram[data-diagram="spacious"] .dd-cols {
+  gap: 9px;
+}
+
+body.ui-system .density-diagram[data-diagram="compact"] {
+  padding: 4px 6px;
+  gap: 3px;
+}
+body.ui-system .density-diagram[data-diagram="compact"] .dd-cols {
+  gap: 3px;
+}
+
+body.ui-system .density-diagram[data-diagram="focus"] .dd-hero {
+  inline-size: 78%;
+  block-size: 10px;
+  margin-inline: auto;
+  opacity: 1;
+}
+body.ui-system .density-diagram[data-diagram="focus"] .dd-cols {
+  opacity: 0.32;
+}
+
+body.ui-system .density-card-copy {
+  display: grid;
+  gap: 2px;
+}
+body.ui-system .density-card-copy strong {
+  font-size: var(--loom-text-label);
+  font-weight: 700;
+  line-height: 1.25;
+}
+body.ui-system .density-card-copy small {
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.3;
+}
+body.ui-system .loom-density-card:has(input:checked) .density-card-copy small {
+  color: var(--loom-on-accent-soft);
+}
+
+/* 12 Wallpaper Variations Gallery (.wallpaper-variation-grid) */
+body.ui-system .wallpaper-variation-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--loom-space-8);
+}
+
+@container loom-weave (max-width: 350px) {
+  body.ui-system .wallpaper-variation-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body.ui-system .wallpaper-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-inline-size: 0;
+  aspect-ratio: auto !important;
+  padding: 6px;
+  border-radius: var(--loom-radius-md) !important;
+  border: var(--loom-border-width) solid var(--loom-line) !important;
+  background: var(--loom-weave) !important;
+  color: var(--loom-ink) !important;
+  box-shadow: none !important;
+  text-align: start;
+  cursor: pointer;
+  transform: none;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
+}
+
+@media (hover: hover) {
+  body.ui-system .wallpaper-card:not(.active):hover {
+    border-color: var(--loom-accent) !important;
+    background: var(--loom-weave-subtle) !important;
+    transform: none;
+  }
+}
+
+body.ui-system .wallpaper-card:active {
+  transform: scale(0.96) !important;
+}
+
+body.ui-system .wallpaper-card.active {
+  background: var(--loom-accent-soft) !important;
+  color: var(--loom-on-accent-soft) !important;
+  border: 2px solid var(--loom-accent) !important;
+  transform: none;
+}
+
+body.ui-system .wallpaper-thumb {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--loom-radius-sm);
+  background: var(--wp-preview);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  overflow: hidden;
+}
+
+body.ui-system .wallpaper-check {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-end: 5px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  display: none;
+  place-items: center;
+}
+
+body.ui-system .wallpaper-card.active .wallpaper-check {
+  display: inline-grid;
+}
+
+body.ui-system .wallpaper-check > .material-symbols-outlined {
+  font-size: 13px !important;
+  color: var(--loom-on-accent) !important;
+}
+
+body.ui-system .wallpaper-meta {
+  display: grid;
+  gap: 1px;
+  padding-inline: 2px;
+  min-inline-size: 0;
+}
+
+body.ui-system .wallpaper-meta strong {
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.ui-system .wallpaper-meta small {
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.ui-system .wallpaper-card.active .wallpaper-meta small {
+  color: var(--loom-on-accent-soft);
+}
+
+body.ui-system .background-image-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .background-image-controls > .background-upload-btn:not([hidden]) {
+  flex: 1 1 172px;
+}
+
+body.ui-system .background-image-controls > .background-clear-btn:not([hidden]) {
+  flex: 0 1 auto;
+}
+
+/* Redesigned Clock Live Preview & Specimen Font Selector (.clock-font-grid) */
+body.ui-system .clock-live-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-line);
+}
+
+body.ui-system .clock-live-preview-digits {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+body.ui-system #settings-clock-preview {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--loom-ink);
+}
+
+body.ui-system #settings-clock-sec-preview {
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-label);
+  font-weight: 700;
+  color: var(--loom-accent);
+}
+
+body.ui-system .clock-font-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--loom-space-8);
+}
+
+@container loom-weave (max-width: 320px) {
+  body.ui-system .clock-font-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.ui-system .clock-font-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+  min-block-size: 82px;
+  padding: var(--loom-space-12);
+  border-radius: var(--loom-radius-md) !important;
+  border: var(--loom-border-width) solid var(--loom-line) !important;
+  background: var(--loom-weave) !important;
+  color: var(--loom-ink) !important;
+  box-shadow: none !important;
+  text-align: start;
+  cursor: pointer;
+  transform: none;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease;
+}
+
+@media (hover: hover) {
+  body.ui-system .clock-font-card:not(.active):hover {
+    background: var(--loom-weave-subtle) !important;
+    border-color: var(--loom-accent) !important;
+    transform: none;
+  }
+}
+
+body.ui-system .clock-font-card:active {
+  transform: scale(0.97) !important;
+}
+
+body.ui-system .clock-font-card:is(.active, [aria-pressed="true"]) {
+  background: var(--loom-accent-soft) !important;
+  color: var(--loom-on-accent-soft) !important;
+  border: 2px solid var(--loom-accent) !important;
+}
+
+body.ui-system .clock-font-check {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  display: none;
+  place-items: center;
+}
+
+body.ui-system .clock-font-card:is(.active, [aria-pressed="true"]) .clock-font-check {
+  display: inline-grid;
+}
+
+body.ui-system .clock-font-check > .material-symbols-outlined {
+  font-size: 13px !important;
+  color: var(--loom-on-accent) !important;
+}
+
+body.ui-system .clock-font-specimen {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+body.ui-system .clock-font-meta {
+  display: grid;
+  gap: 1px;
+  min-inline-size: 0;
+}
+
+body.ui-system .clock-font-meta strong {
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+body.ui-system .clock-font-meta small {
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.2;
+}
+
+body.ui-system .clock-font-card:is(.active, [aria-pressed="true"]) .clock-font-meta small {
+  color: var(--loom-on-accent-soft);
+}
+
+/* Search Engine 2x2 Grid */
+body.ui-system .search-engine-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container loom-weave (max-width: 320px) {
+  body.ui-system .search-engine-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+body.ui-system .search-engine-card {
+  min-block-size: var(--loom-hit-min);
+  padding: var(--loom-space-12);
 }
 
 body.ui-system .settings-body {
@@ -1696,42 +3373,251 @@ body.ui-system .settings-body {
   flex: 1 1 0;
   min-block-size: 0;
   overflow-y: auto;
-  gap: var(--pasidea-space-16);
-  padding: var(--pasidea-space-16) var(--pasidea-space-24) var(--pasidea-space-24);
+  gap: var(--loom-space-16);
+  padding: var(--loom-space-16) var(--loom-space-24) var(--loom-space-24);
+}
+
+body.ui-system .settings-body > .settings-category-tabs {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--loom-z-sticky);
+  background: var(--loom-float) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 body.ui-system .settings-category-panel:not([hidden]) {
   display: flex;
   flex-direction: column;
-  gap: var(--pasidea-space-16);
+  gap: var(--loom-space-16);
+}
+
+/* Profile Editing Screen (#profile-section) — Pasidea Loom 1.0 Identity Card */
+body.ui-system #profile-section > .settings-label > .material-symbols-outlined {
+  inline-size: 32px;
+  block-size: 32px;
+  flex: 0 0 32px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  font-size: 19px;
+}
+
+body.ui-system .profile-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-16);
+  padding: var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  border: var(--loom-border-width) solid var(--loom-line);
+  box-shadow: var(--loom-shadow-weave);
+  color: var(--loom-ink);
+}
+
+body.ui-system .user-avatar.profile-avatar {
+  inline-size: 64px;
+  block-size: 64px;
+  min-inline-size: 64px;
+  max-inline-size: 64px;
+  flex: 0 0 64px;
+  aspect-ratio: 1;
+  border-radius: var(--loom-radius-full);
+  border: 2px solid var(--loom-border-glass);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  box-shadow: var(--loom-shadow-weave);
+}
+
+body.ui-system .user-avatar.profile-avatar > .material-symbols-outlined {
+  font-size: 32px;
+}
+
+body.ui-system .profile-preview-copy {
+  display: grid;
+  gap: var(--loom-space-4);
+  min-inline-size: 0;
+  flex: 1 1 auto;
+}
+
+body.ui-system .profile-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system #profile-name-preview {
+  font-size: var(--loom-text-title);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--loom-ink);
+  overflow-wrap: anywhere;
 }
 
 body.ui-system .profile-field {
   border: 0;
-  padding: 0;
+  border-block-start: var(--loom-border-width) solid var(--loom-line);
+  padding: var(--loom-space-16) 0 0;
   margin: 0;
+  display: grid;
+  gap: var(--loom-space-12);
+}
+
+body.ui-system .profile-field-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .profile-name-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-4);
+  min-block-size: var(--loom-hit-min);
+  padding: 2px var(--loom-space-4) 2px var(--loom-space-16);
+  border: var(--loom-border-width) solid var(--loom-line-strong);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-weave);
+  transition: border-color var(--loom-duration-hover) ease;
+}
+
+body.ui-system .profile-name-input-wrap:focus-within {
+  border-color: var(--loom-accent);
+  outline: var(--loom-focus-width) solid var(--loom-accent);
+  outline-offset: var(--loom-focus-offset);
+}
+
+body.ui-system .profile-name-input-wrap > input#username-input:is(:hover, :focus, :not(:focus)) {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: var(--loom-space-8) 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--loom-ink) !important;
+  font-family: var(--loom-font-sans);
+  font-size: var(--loom-text-body);
+  font-weight: 500;
+  box-shadow: none !important;
+  outline: none !important;
 }
 
 body.ui-system .profile-icon-picker {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--pasidea-space-8);
+  gap: var(--loom-space-8);
+}
+
+@container loom-weave (max-width: 320px) {
+  body.ui-system .profile-icon-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 body.ui-system .profile-icon-picker > button {
-  min-block-size: var(--pasidea-control-height-large);
-  border-radius: var(--pasidea-radius-md);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
-  background: var(--pasidea-surface-container);
-  color: var(--pasidea-on-surface);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 74px;
+  padding: var(--loom-space-12) var(--loom-space-8);
+  border-radius: var(--loom-radius-md) !important;
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink-muted);
+  box-shadow: none !important;
   cursor: pointer;
+  transition:
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile),
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease,
+    color var(--loom-duration-hover) ease;
+}
+
+@media (hover: hover) {
+  body.ui-system .profile-icon-picker > button:not([aria-pressed="true"]):hover {
+    background: var(--loom-weave-subtle);
+    border-color: var(--loom-accent);
+    color: var(--loom-ink);
+  }
+}
+
+body.ui-system .profile-icon-picker > button:active {
+  transform: scale(0.95);
+}
+
+body.ui-system .profile-icon-picker > button > .material-symbols-outlined {
+  font-size: 26px;
+  color: inherit !important;
+}
+
+body.ui-system .profile-icon-picker .profile-icon-caption {
+  font-size: var(--loom-text-caption);
+  line-height: 1.25;
+  font-weight: 600;
+  color: inherit;
 }
 
 body.ui-system .profile-icon-picker > button[aria-pressed="true"] {
-  background: var(--pasidea-primary-container);
-  color: var(--pasidea-on-primary-container);
-  border-color: var(--pasidea-primary);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  border: 2px solid var(--loom-accent);
   font-weight: 700;
+}
+
+body.ui-system .profile-icon-check {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 6px;
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+  display: inline-grid;
+  place-items: center;
+}
+
+body.ui-system .profile-icon-check > .material-symbols-outlined {
+  font-size: 13px !important;
+  color: var(--loom-on-accent) !important;
+}
+
+body.ui-system .profile-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--loom-space-8);
+}
+
+body.ui-system .profile-photo-actions > #profile-icon-choose:not([hidden]) {
+  flex: 1 1 168px;
+}
+
+body.ui-system .profile-photo-actions > #profile-icon-reset:not([hidden]) {
+  flex: 0 1 auto;
+}
+
+body.ui-system .profile-status-banner {
+  padding: var(--loom-space-8) var(--loom-space-12);
+  border-radius: var(--loom-radius-sm);
+  background: var(--loom-ambient);
+  border: var(--loom-border-width) solid var(--loom-line);
+  color: var(--loom-ink);
+  font-weight: 600;
+}
+
+body.ui-system .profile-status-banner[data-error="true"] {
+  background: var(--loom-danger-soft);
+  border-color: var(--loom-danger);
+  color: var(--loom-on-danger-soft) !important;
 }
 
 body.ui-system .background-url-row {
@@ -1773,33 +3659,73 @@ body.ui-system .settings-release-notes small {
   font-size: var(--pasidea-text-caption);
 }
 
-/* Custom Wallpaper Translucent Glass Mode (Dashboard Cards Only — Overlays Stay Solid, Hero Stays Backgroundless) */
-body.ui-system.has-background-image #main-content :is(
+/* Custom Wallpaper & Built-in Atmospheric Wallpaper Translucent Glass Mode */
+body.ui-system:is(.has-background-image, .has-wallpaper-variation) #main-content :is(
+  .loom-weave,
   .pasidea-card,
   .glass-card
 ) {
-  background-color: var(--pasidea-card-glass-wallpaper) !important;
-  backdrop-filter: blur(20px) saturate(140%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(140%) !important;
+  background-color: var(--loom-weave-glass-wallpaper) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
 }
 
-/* Modal, Dialog & Toast (Static — Animations Removed) */
+/* Ambient Layer: Toast Region & Undo Bars (--loom-ambient, --loom-z-ambient) */
 body.ui-system .pasidea-toast-region {
-  transform: none;
+  position: fixed;
+  inset-inline-end: var(--loom-space-16);
+  inset-block-end: var(--loom-space-24);
+  max-inline-size: min(440px, calc(100vw - var(--loom-space-32)));
+  z-index: var(--loom-z-ambient);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  background: var(--loom-ambient);
+  color: var(--loom-ink);
+  border: var(--loom-border-width) solid var(--loom-line);
+  border-radius: var(--loom-radius-lg);
+  box-shadow: var(--loom-shadow-ambient);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition:
+    opacity var(--loom-duration-glide) var(--loom-ease-glide),
+    transform var(--loom-duration-pop) var(--loom-spring-pop),
+    visibility 0s linear var(--loom-duration-glide);
 }
 
-/* Undo Bars & Status Banners */
+body.ui-system .pasidea-toast-region.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  transition:
+    opacity var(--loom-duration-glide) var(--loom-ease-glide),
+    transform var(--loom-duration-pop) var(--loom-spring-pop),
+    visibility 0s linear 0s;
+}
+
+body.ui-system .loom-toast-message {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  font-weight: 500;
+}
+
+/* Undo Bars & Status Banners (LOOM-AI-002 Undo First) */
 body.ui-system :is(.bookmark-undo, .todo-undo, .notice-board) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--pasidea-space-8);
-  padding: var(--pasidea-space-12) var(--pasidea-space-16);
-  border-radius: var(--pasidea-radius-md);
-  background: var(--pasidea-surface-container);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
-  color: var(--pasidea-on-surface);
+  gap: var(--loom-space-8);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-ambient);
+  border: var(--loom-border-width) solid var(--loom-line);
+  color: var(--loom-ink);
 }
 
 body.ui-system .form-error,
@@ -1818,9 +3744,323 @@ body.ui-system .app-footer {
   color: var(--pasidea-on-surface-variant);
 }
 
-/* Connected Canvas Adjustments */
+/* Connected Canvas Adjustments & Enhanced Integrated Search Palette */
 body.ui-system .cc-app-popup .cc-app-shell {
   grid-template-columns: minmax(0, 1fr);
+}
+body.ui-system .cc-dialog.cc-app-popup.cc-search-palette {
+  inline-size: min(880px, calc(100vw - var(--loom-space-32)));
+  block-size: min(740px, calc(var(--visual-height, 100dvh) - var(--loom-space-32)));
+}
+body.ui-system .cc-search-palette .cc-app-main {
+  display: flex;
+  flex-direction: column;
+  padding: var(--loom-space-20) var(--loom-space-24);
+  overflow: hidden;
+  background: transparent;
+}
+body.ui-system .cc-search-palette #cc-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--loom-space-12);
+  inline-size: 100%;
+  max-inline-size: none;
+  flex: 1 1 0;
+  min-block-size: 0;
+}
+body.ui-system .cc-search-heading {
+  margin-block-end: 0 !important;
+  align-items: center;
+}
+body.ui-system .cc-search-heading h2 {
+  font-family: var(--loom-font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  margin: 2px 0 4px;
+}
+body.ui-system .cc-search-heading .cc-secondary {
+  font-size: var(--loom-text-caption);
+}
+body.ui-system .cc-shortcut-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  white-space: nowrap;
+}
+body.ui-system .cc-shortcut-badges kbd {
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: var(--loom-radius-xs);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink);
+  font-family: var(--loom-font-mono);
+  font-size: var(--loom-text-caption);
+}
+body.ui-system .cc-search-capsule {
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-12);
+  min-block-size: var(--loom-hit-lg);
+  padding: var(--loom-space-4) var(--loom-space-12) var(--loom-space-4) var(--loom-space-16);
+  border-radius: var(--loom-radius-full) !important;
+  border: 1.5px solid var(--loom-line-strong) !important;
+  background: var(--loom-weave) !important;
+  box-shadow: var(--loom-shadow-weave);
+}
+body.ui-system .cc-search-capsule:focus-within {
+  border-color: var(--loom-accent) !important;
+  outline: var(--loom-focus-width) solid var(--loom-accent);
+  outline-offset: 2px;
+}
+body.ui-system .cc-search-capsule > .cc-icon-svg {
+  color: var(--loom-accent);
+  inline-size: 22px;
+  block-size: 22px;
+  font-size: 22px;
+}
+body.ui-system .cc-search-capsule input#cc-query:is(:hover, :focus, :not(:focus)) {
+  flex: 1 1 auto;
+  border: 0 !important;
+  background: transparent !important;
+  padding: var(--loom-space-8) 0 !important;
+  font-size: var(--loom-text-body-lg);
+  outline: none !important;
+  box-shadow: none !important;
+}
+body.ui-system .cc-query-clear {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: var(--loom-radius-full);
+  border: 0;
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink-muted);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+}
+body.ui-system .cc-query-clear[hidden] {
+  display: none !important;
+}
+body.ui-system .cc-kind-chips {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--loom-space-8);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 2px;
+  flex: 0 0 auto;
+}
+body.ui-system .cc-kind-chips::-webkit-scrollbar {
+  display: none;
+}
+body.ui-system .cc-kind-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 38px;
+  padding: 6px 12px;
+  border-radius: var(--loom-radius-full);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink-muted);
+  font-size: var(--loom-text-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--loom-duration-hover) ease,
+    border-color var(--loom-duration-hover) ease,
+    color var(--loom-duration-hover) ease;
+}
+body.ui-system .cc-kind-chip .cc-icon-svg {
+  inline-size: 16px;
+  block-size: 16px;
+  font-size: 16px;
+}
+body.ui-system .cc-chip-count {
+  padding: 1px 6px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-subtle);
+  font-family: var(--loom-font-mono);
+  font-size: 0.7rem;
+}
+body.ui-system .cc-kind-chip.is-active {
+  background: var(--loom-accent);
+  border-color: var(--loom-accent);
+  color: var(--loom-on-accent);
+}
+body.ui-system .cc-kind-chip.is-active .cc-chip-count {
+  background: oklch(from var(--loom-on-accent) l c h / 22%);
+  color: var(--loom-on-accent);
+}
+body.ui-system .cc-search-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-8);
+  flex: 0 0 auto;
+}
+body.ui-system .cc-search-meta-bar .cc-search-count {
+  margin: 0;
+  font-weight: 600;
+  color: var(--loom-ink-muted);
+}
+body.ui-system .cc-search-hint {
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+}
+body.ui-system .cc-search-palette .cc-search-results {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--loom-line-strong) transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--loom-space-8);
+  border-radius: var(--loom-radius-lg);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave-subtle);
+}
+body.ui-system .cc-search-card {
+  display: flex;
+  align-items: stretch;
+  gap: var(--loom-space-8);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-border-glass);
+  background: var(--loom-weave);
+  transition:
+    border-color var(--loom-duration-hover) ease,
+    background-color var(--loom-duration-hover) ease,
+    transform var(--loom-duration-tactile) var(--loom-spring-tactile);
+}
+body.ui-system .cc-search-card:is(:hover, .is-selected) {
+  border-color: var(--loom-accent);
+  background: var(--loom-accent-soft);
+}
+body.ui-system .cc-search-card.is-completed-item .cc-result-title {
+  text-decoration: line-through;
+  opacity: 0.72;
+}
+body.ui-system .cc-search-primary {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--loom-space-12);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+body.ui-system .cc-result-icon {
+  inline-size: 40px;
+  block-size: 40px;
+  flex: 0 0 40px;
+  border-radius: var(--loom-radius-md);
+  background: var(--loom-accent-soft);
+  color: var(--loom-on-accent-soft);
+  display: grid;
+  place-items: center;
+}
+body.ui-system .cc-search-card:is(:hover, .is-selected) .cc-result-icon {
+  background: var(--loom-accent);
+  color: var(--loom-on-accent);
+}
+body.ui-system .cc-result-copy {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: grid;
+  gap: 2px;
+}
+body.ui-system .cc-result-title {
+  font-size: var(--loom-text-body);
+  font-weight: 700;
+  color: var(--loom-ink);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.ui-system .cc-result-sub {
+  font-size: var(--loom-text-caption);
+  color: var(--loom-ink-muted);
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.ui-system .cc-highlight {
+  padding: 0 3px;
+  border-radius: 4px;
+  background: var(--loom-warning-soft);
+  color: var(--loom-on-warning-soft);
+  font-weight: 800;
+}
+body.ui-system .cc-result-tail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--loom-space-8);
+  flex-shrink: 0;
+}
+body.ui-system .cc-result-badge {
+  padding: 2px 8px;
+  border-radius: var(--loom-radius-full);
+  background: var(--loom-weave-subtle);
+  color: var(--loom-ink-muted);
+  font-size: var(--loom-text-caption);
+  font-weight: 600;
+}
+body.ui-system .cc-result-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--loom-text-caption);
+  font-weight: 700;
+  color: var(--loom-accent);
+}
+body.ui-system .cc-result-cta .cc-icon-svg {
+  inline-size: 16px;
+  block-size: 16px;
+  font-size: 16px;
+}
+body.ui-system .cc-search-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: var(--loom-space-8) var(--loom-space-8) var(--loom-space-8) 0;
+  padding: 0 var(--loom-space-12);
+  border-radius: var(--loom-radius-md);
+  border: var(--loom-border-width) solid var(--loom-line);
+  background: var(--loom-weave);
+  color: var(--loom-ink);
+  font-size: var(--loom-text-caption);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body.ui-system .cc-search-secondary:hover {
+  border-color: var(--loom-accent);
+  color: var(--loom-accent);
+}
+@media (max-width: 639px) {
+  body.ui-system .cc-shortcut-badges,
+  body.ui-system .cc-search-hint,
+  body.ui-system .cc-result-badge {
+    display: none;
+  }
+  body.ui-system .cc-search-palette .cc-app-main {
+    padding: var(--loom-space-12);
+  }
 }
 body.ui-system .cc-home:not(:has(#cc-notice:not([hidden]), #cc-status:not(:empty))) {
   display: none;
@@ -1873,6 +4113,9 @@ dialog,
     gap: var(--pasidea-space-24);
     padding: var(--pasidea-space-24);
   }
+}
+
+@media (max-width: 739px) {
   body.ui-system .dashboard-grid {
     grid-template-columns: 1fr;
   }
@@ -1961,6 +4204,9 @@ dialog,
     flex: 0 0 auto;
     white-space: nowrap;
   }
+}
+
+@media (max-width: 360px) {
   body.ui-system .profile-icon-picker {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2021,11 +4267,84 @@ body.ui-system :is(.search-icon, .search-clear-btn) {
   color: var(--pasidea-on-surface-variant) !important;
 }
 
-/* 12. Global Zero-Animation Rule */
-body.ui-system *,
-body.ui-system *::before,
-body.ui-system *::after {
-  animation: none !important;
-  transition: none !important;
-  scroll-behavior: auto !important;
+/* 12. Container-Driven Component Adaptations (LOOM-LAY-001) & Co-Agency States (Section 5) */
+@container loom-weave (max-width: 440px) {
+  body.ui-system .bookmark-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.ui-system .timer-presets {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  body.ui-system .clock-adjust-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  body.ui-system .bookmark-actions-row > :is(.loom-button, .pasidea-button):not([hidden]) {
+    flex: 1 1 100%;
+  }
+}
+
+/* Co-Agency Patterns inside Weave / Float Surfaces (LOOM-AI-001..003) */
+body.ui-system [data-agency="drafting"] {
+  background: oklch(from var(--loom-weave) l c h / 72%) !important;
+  border: 1.5px dashed var(--loom-accent) !important;
+}
+
+body.ui-system [data-agency="thinking"] {
+  animation: loomBreath 2.2s ease-in-out infinite;
+}
+
+body.ui-system .loom-agency-draft-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+  padding: var(--loom-space-12) var(--loom-space-16);
+  border-radius: var(--loom-radius-md);
+}
+
+body.ui-system .loom-agency-draft-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--loom-space-8);
+  flex: 1 1 200px;
+  min-inline-size: 0;
+}
+
+body.ui-system .loom-acting-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--loom-space-12);
+}
+
+/* Cognitive Comfort: Focus Mode & Reduced Motion Guard (LOOM-MOT-002) */
+html[data-comfort="focus"] body.ui-system :is([data-role="ambient"], nav, .pasidea-topbar, .app-footer, .weather-summary-row) {
+  opacity: 0.45;
+  transition: opacity 240ms var(--loom-ease-glide);
+}
+
+html[data-comfort="focus"] body.ui-system :is([data-role="ambient"], nav, .pasidea-topbar, .app-footer, .weather-summary-row):is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+html[data-motion="reduced"] body.ui-system *,
+html[data-motion="reduced"] body.ui-system *::before,
+html[data-motion="reduced"] body.ui-system *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  view-transition-name: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.ui-system *,
+  body.ui-system *::before,
+  body.ui-system *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    view-transition-name: none !important;
+  }
 }

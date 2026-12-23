@@ -1,5 +1,5 @@
 import {initHomeSummary} from './home-summary.js?v=10-access2';
-import {userConfig,STORAGE_KEY} from './config.js?v=9.0';
+import {userConfig,STORAGE_KEY,FIXED_BOOKMARKS} from './config.js?v=9.0';
 import {save,onLocalSave} from './storage.js?v=9.0';
 import {renderTodoList} from './todo.js?v=9.1';
 import {syncMemoFromConfig} from './memo.js?v=9.0';
@@ -9,14 +9,17 @@ import {download} from './mini-common.js?v=1';
 import {prepareCanvasSync,selectedCanvas,syncGroups} from './canvas-sync.js';
 import {uiButton,icon} from './canvas-ui.js?v=10.0-ui8';
 import {openUIDialog, confirmDialog} from './ui-dialog.js';
+import {showToast, setAgencyState} from './ui-system.js?v=10-access-plus';
 import {renderCalendar} from './canvas-calendar-ui.js?v=10.0-ui3';
-const titles={workspace:'ファイル',tasks:'Quickタスク',calendar:'カレンダー',search:'Smart Search',actions:'Quick Actions',flow:'Smart Flow',storage:'保存・復元'};
+import {GAMEBOX_TITLES} from './gamebox-plus.js?v=1';
+import {SEARCH_KIND_META, buildSearchCatalog, queryIntegratedSearch, highlightSearchText} from './integrated-search.js?v=1.0';
+const titles={workspace:'ファイル',tasks:'Quickタスク',calendar:'カレンダー',search:'統合検索 · Smart Search',actions:'Quick Actions',flow:'Smart Flow',storage:'保存・復元'};
 let state,panel='search',project='',folder='',trash=false,calendarView='month',anchor=new Date(),calendarOpenRequested=false,searchTimer,workspaceScope='files',statusTimer;
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const renderLegacyTasks=()=>{if($('todo-list'))renderTodoList();};
 function localDate(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
 const today=()=>localDate(new Date());
-let calendarSelected=today(),actionsEditing=false,appLifecycle=null,searchQuery='',searchKind='';
+let calendarSelected=today(),actionsEditing=false,appLifecycle=null,searchQuery='',searchKind='',searchActiveIdx=0,flowDraft=null,lastSettledFlowId='';
 function button(label,action,id=''){
  const primary=!id&&['project','event','task','flow-new'].includes(action);return uiButton(label,action,id,primary?'primary':action.startsWith('result-')?'result':'quiet');
 }
@@ -58,15 +61,77 @@ function renderCanvasSettingsStorage(){const root=$('cc-settings-storage');if(ro
 
 function calendar(){return renderCalendar({state,tasks:userConfig.todoList,anchor,view:calendarView,selected:calendarSelected});}
 
-function flowUI(){return `<header class="cc-page-heading"><div><p class="cc-eyebrow">SMART FLOW</p><h2>いつもの作業を、ひとまとめに。</h2><p class="cc-secondary">操作を組み合わせて保存。実行する前に、内容を確認できます。</p></div>${uiButton('フローを作成','flow-new','','primary','add')}</header>${state.flows.length?`<div class="cc-flow-list">${state.flows.map(f=>`<article class="cc-flow-card"><header><div><h3>${esc(f.name)}</h3><p>${f.blocks.length}個の操作</p></div><details class="cc-row-menu"><summary aria-label="${esc(f.name)}の操作">${icon('more_horiz')}</summary><div class="cc-menu-content">${uiButton('編集する','flow-edit',f.id,'quiet','edit')}${uiButton('削除する','flow-delete',f.id,'danger','delete')}</div></details></header><ol class="cc-flow-steps">${f.blocks.map((b,i)=>`<li><span class="cc-step-number">${i+1}</span><div><small>${b.type==='task'?'タスクを追加':'メモに追記'}</small><p>${esc(b.text)}</p></div></li>`).join('')}</ol><footer>${uiButton('内容を確認して実行','flow-run',f.id,'secondary-button','play_arrow')}</footer></article>`).join('')}</div>`:`<div class="cc-empty cc-empty-panel">${icon('account_tree')}<h4>最初のフローを作ってみましょう</h4><p>タスクを追加する、メモに記録する。LifeTop内の操作だけを安全に組み合わせられます。</p>${uiButton('サンプルから始める','flow-sample','','secondary-button')}</div>`}<details class="cc-run-history"><summary>実行履歴 <span>${state.runs.length}件</span></summary>${state.runs.length?state.runs.slice(-30).reverse().map(r=>`<div><strong>${esc(r.name)}</strong><time>${new Date(r.at).toLocaleString('ja-JP')}</time><span class="${r.result==='完了'?'cc-success':'cc-error'}">${esc(r.result)}</span></div>`).join(''):'<p>実行したフローの結果がここに表示されます。</p>'}</details>${state.flows.length?uiButton('サンプルフローを追加','flow-sample','','quiet','add'):''}`;}
+function flowUI(){
+ const draftCard=flowDraft?`<article class="cc-flow-card loom-weave" data-agency="drafting"><header><div class="loom-agency-draft-copy"><span class="loom-agency-badge">AI提案</span><h3>${esc(flowDraft.name)}</h3><p>${flowDraft.blocks.length}個の操作（未承認の仮提案）</p></div></header><ol class="cc-flow-steps">${flowDraft.blocks.map((b,i)=>`<li><span class="cc-step-number">${i+1}</span><div><small>${b.type==='task'?'タスクを追加':'メモに追記'}</small><p>${esc(b.text)}</p></div></li>`).join('')}</ol><details class="loom-disclosure pasidea-disclosure"><summary><span>提案の根拠を表示</span><svg class="pasidea-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="loom-disclosure-content pasidea-disclosure-content"><p class="pasidea-caption">現在のタスクとメモの構成を壊さず、朝の作業確認と記録を1クリックで開始できるよう構成した仮提案です。「提案を採用」を押すまで確定データには保存されません。</p></div></details><footer class="pasidea-actions">${uiButton('提案を採用','flow-adopt','','primary','check')}${uiButton('下書きを破棄','flow-discard','','quiet','close')}</footer></article>`:'';
+ return `<header class="cc-page-heading"><div><p class="cc-eyebrow">SMART FLOW</p><h2>いつもの作業を、ひとまとめに。</h2><p class="cc-secondary">操作を組み合わせて保存。実行直後に「元に戻す」でいつでも取り消せます。</p></div>${uiButton('フローを作成','flow-new','','primary','add')}</header>${draftCard}${state.flows.length?`<div class="cc-flow-list">${state.flows.map(f=>`<article class="cc-flow-card" ${f.id===lastSettledFlowId?'data-agency="settled"':''}><header><div><h3>${esc(f.name)}</h3><p>${f.blocks.length}個の操作</p></div><details class="cc-row-menu"><summary aria-label="${esc(f.name)}の操作">${icon('more_horiz')}</summary><div class="cc-menu-content">${uiButton('編集する','flow-edit',f.id,'quiet','edit')}${uiButton('削除する','flow-delete',f.id,'danger','delete')}</div></details></header><ol class="cc-flow-steps">${f.blocks.map((b,i)=>`<li><span class="cc-step-number">${i+1}</span><div><small>${b.type==='task'?'タスクを追加':'メモに追記'}</small><p>${esc(b.text)}</p></div></li>`).join('')}</ol><footer>${uiButton('フローを実行','flow-run',f.id,'secondary-button','play_arrow')}</footer></article>`).join('')}</div>`:(!flowDraft?`<div class="cc-empty cc-empty-panel">${icon('account_tree')}<h4>最初のフローを作ってみましょう</h4><p>タスクを追加する、メモに記録する。LifeTop内の操作だけを安全に組み合わせられます。</p>${uiButton('サンプル提案を表示','flow-sample','','secondary-button')}</div>`:'')}<details class="cc-run-history"><summary>実行履歴 <span>${state.runs.length}件</span></summary>${state.runs.length?state.runs.slice(-30).reverse().map(r=>`<div><strong>${esc(r.name)}</strong><time>${new Date(r.at).toLocaleString('ja-JP')}</time><span class="${r.result==='完了'?'cc-success':'cc-error'}">${esc(r.result)}</span></div>`).join(''):'<p>実行したフローの結果がここに表示されます。</p>'}</details>${state.flows.length&&!flowDraft?uiButton('サンプル提案を表示','flow-sample','','quiet','add'):''}`;
+}
 function confirmFlow(flow){return new Promise(resolve=>{const d=document.createElement('dialog');d.className='cc-dialog cc-form-wide ui-scope';d.dataset.theme=document.body.dataset.theme||'dark';d.innerHTML=`<header class="cc-form-header"><div><p class="cc-eyebrow">実行前の確認</p><h2>${esc(flow.name)}</h2></div><button type="button" class="cc-control cc-icon pasidea-icon-button" data-cancel aria-label="閉じる"><span class="pasidea-button-face">${icon('close')}</span></button></header><div class="cc-form-fields"><p>次の操作を順番に実行します。</p><ol class="cc-flow-steps">${flow.blocks.map((b,i)=>`<li><span class="cc-step-number">${i+1}</span><div><small>${b.type==='task'?'タスクを追加':'メモに追記'}</small><p>${esc(b.text)}</p></div></li>`).join('')}</ol></div><footer class="cc-form-footer"><button type="button" class="cc-control cc-secondary-button pasidea-button pasidea-button-outline" data-cancel><span class="pasidea-button-face">キャンセル</span></button><button type="button" class="cc-control cc-primary pasidea-button pasidea-button-primary" id="cc-flow-confirm"><span class="pasidea-button-face">実行する</span></button></footer>`;document.body.append(d);let accepted=false;const lifecycle=openUIDialog(d);d.addEventListener('close',()=>{if(!accepted)resolve(false);},{once:true});d.querySelector('#cc-flow-confirm').onclick=async e=>{e.currentTarget.disabled=true;accepted=true;await lifecycle.close();resolve(true);};});}
 
-function render(){if(!state||!$('cc-dialog')?.open)return;$('cc-title').textContent=titles[panel]||panel;const root=$('cc-body'),calendarOnly=panel==='calendar';$('cc-dialog').classList.toggle('cc-calendar-only',calendarOnly);document.querySelector('.cc-app-brand > .cc-icon-svg').outerHTML=icon(calendarOnly?'calendar_month':'search');
+function render(){if(!state||!$('cc-dialog')?.open)return;$('cc-title').textContent=titles[panel]||panel;const root=$('cc-body'),calendarOnly=panel==='calendar';$('cc-dialog').dataset.panel=panel;$('cc-dialog').classList.toggle('cc-calendar-only',calendarOnly);$('cc-dialog').classList.toggle('cc-search-palette',panel==='search');document.querySelector('.cc-app-brand > .cc-icon-svg').outerHTML=icon(calendarOnly?'calendar_month':'search');
  if(panel==='tasks'){root.innerHTML=`<div class="cc-toolbar">${button('タスク追加','task')}</div>${taskRows(userConfig.todoList)}`;}
  if(panel==='calendar')root.innerHTML=calendar();
  if(panel==='search'){
- root.innerHTML=`<header class="cc-page-heading"><div><p class="cc-eyebrow">SMART SEARCH</p><h2>必要なものを、ひとつの検索で。</h2><p class="cc-secondary">タスク、予定、メモ、Quickアクセスをまとめて検索します。</p></div><kbd>Ctrl K</kbd></header><div class="cc-search-toolbar"><label class="cc-search-field"><span class="cc-field-label">キーワード</span><span class="cc-search-input">${icon('search')}<input id="cc-query" type="search" autocomplete="off" placeholder="タイトルや内容を入力" value="${esc(searchQuery)}"></span></label><label class="cc-sort">検索対象<select id="cc-search-kind"><option value="">すべて</option>${Object.entries({task:'タスク',memo:'メモ',bookmark:'Quickアクセス',event:'予定'}).map(([k,label])=>`<option value="${k}" ${searchKind===k?'selected':''}>${label}</option>`).join('')}</select></label></div><p id="cc-result-count" class="cc-search-count" role="status"></p><div id="cc-results" class="cc-search-results"></div>`;
- searchResults(searchQuery);$('cc-query').oninput=()=>{searchQuery=$('cc-query').value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>searchResults(searchQuery),120);};$('cc-query').onkeydown=e=>{if(e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();const first=$('cc-results').querySelector('button');if(e.key==='Enter')first?.click();else first?.focus();}};$('cc-search-kind').onchange=()=>{searchKind=$('cc-search-kind').value;searchResults(searchQuery);};
+ const kindKeys=['','task','memo','bookmark','event','game','tool'];
+ if(state.projects.some(p=>!p.deletedAt)||state.files.some(f=>!f.deletedAt))kindKeys.push('workspace');
+ root.innerHTML=`<header class="cc-page-heading cc-search-heading"><div><p class="cc-eyebrow">INTEGRATED SMART SEARCH</p><h2>LifeTop全体を、ひとつの検索で即起動。</h2><p class="cc-secondary">タスク・メモ・Quickアクセス（全カテゴリ160種＋フォルダ）・予定・GameBox+12種・各設定を横断検索します。</p></div><div class="cc-shortcut-badges" aria-hidden="true"><kbd>↑↓</kbd><span>選択</span><kbd>Enter</kbd><span>実行</span><kbd>Ctrl K</kbd></div></header>
+ <div class="cc-search-box-wrap">
+   <div class="cc-search-input cc-search-capsule">
+     ${icon('search')}
+     <input id="cc-query" type="search" autocomplete="off" placeholder="サイト名、タスク、メモの内容、ゲーム名、設定名を入力…" aria-label="統合検索キーワード" value="${esc(searchQuery)}">
+     <button type="button" id="cc-query-clear" class="cc-query-clear" aria-label="キーワードをクリア" ${searchQuery?'':'hidden'}>${icon('close')}</button>
+   </div>
+   <select id="cc-search-kind" class="cc-sr-only" aria-label="検索対象">${kindKeys.map(k=>`<option value="${k}" ${searchKind===k?'selected':''}>${SEARCH_KIND_META[k].label}</option>`).join('')}</select>
+ </div>
+ <div id="cc-kind-chips" class="cc-kind-chips" role="tablist" aria-label="検索カテゴリ絞り込み"></div>
+ <div class="cc-search-meta-bar">
+   <p id="cc-result-count" class="cc-search-count" role="status"></p>
+   <span class="cc-search-hint">スペース区切りで複数キーワードAND検索</span>
+ </div>
+ <div id="cc-results" class="cc-search-results" role="listbox" aria-label="検索結果"></div>`;
+ searchResults(searchQuery);
+ const qEl=$('cc-query'),clearEl=$('cc-query-clear');
+ qEl.oninput=()=>{
+   searchQuery=qEl.value;
+   searchActiveIdx=0;
+   if(clearEl)clearEl.hidden=!searchQuery;
+   clearTimeout(searchTimer);
+   searchTimer=setTimeout(()=>searchResults(searchQuery),60);
+ };
+ clearEl.onclick=()=>{
+   searchQuery='';searchActiveIdx=0;qEl.value='';clearEl.hidden=true;searchResults('');qEl.focus();
+ };
+ qEl.onkeydown=e=>{
+   const cards=[...$('cc-results').querySelectorAll('.cc-search-primary')];
+   if(e.key==='ArrowDown'){
+     if(!cards.length)return;
+     e.preventDefault();
+     searchActiveIdx=(searchActiveIdx+1)%cards.length;
+     syncActiveSearchCard(cards);
+   }else if(e.key==='ArrowUp'){
+     if(!cards.length)return;
+     e.preventDefault();
+     searchActiveIdx=(searchActiveIdx-1+cards.length)%cards.length;
+     syncActiveSearchCard(cards);
+   }else if(e.key==='Enter'){
+     if(!cards.length)return;
+     e.preventDefault();
+     (cards[searchActiveIdx]||cards[0])?.click();
+   }else if(e.key==='Escape'&&searchQuery){
+     e.preventDefault();
+     e.stopPropagation();
+     clearEl.click();
+   }
+ };
+ $('cc-search-kind').onchange=()=>{searchKind=$('cc-search-kind').value;searchActiveIdx=0;searchResults(searchQuery);};
+ $('cc-kind-chips').onclick=e=>{
+   const chip=e.target.closest('[data-search-kind]');
+   if(!chip)return;
+   searchKind=chip.dataset.searchKind||'';
+   if($('cc-search-kind'))$('cc-search-kind').value=searchKind;
+   searchActiveIdx=0;
+   searchResults(searchQuery);
+   qEl.focus({preventScroll:true});
+ };
  }
 
  if(panel==='actions'){
@@ -76,7 +141,75 @@ function render(){if(!state||!$('cc-dialog')?.open)return;$('cc-title').textCont
 
  if(panel==='flow')root.innerHTML=flowUI();
 }
-function searchResults(query){if(!$('cc-results'))return;const kind=$('cc-search-kind').value,q=query.toLocaleLowerCase().trim();const rows=[...userConfig.todoList.map(t=>({kind:'task',id:String(t.id),text:t.text+' '+(t.description||'')})),{kind:'memo',id:'',text:userConfig.memo||''},...(userConfig.bookmarks||[]).flatMap(b=>b.type==='folder'?(b.children||[]).map(child=>({...child,folder:b.title})):[b]).map(b=>({kind:'bookmark',id:b.url||'',text:(b.title||b.name||b.url||'')+' '+(b.folder||'')})),...state.events.map(e=>({kind:'event',id:e.id,text:e.title+' '+e.description}))];const results=rows.filter(r=>(!kind||kind===r.kind)&&String(r.text).toLocaleLowerCase().includes(q));$('cc-result-count').textContent=results.length+'件'+(results.length>80?'（先頭80件を表示）':'');$('cc-results').innerHTML=results.slice(0,80).map(r=>`<div class="cc-search-result"><span class="cc-result-kind">${{task:'タスク',memo:'メモ',bookmark:'Quickアクセス',event:'予定'}[r.kind]}</span>${button(String(r.text).slice(0,180)||'メモ','result-'+r.kind,r.id)}${icon('arrow_downward')}</div>`).join('')||'<div class="cc-empty">'+icon('search')+'<h4>一致するものが見つかりません</h4><p>キーワードを短くするか、検索対象を変えてください。</p></div>';}
+function syncActiveSearchCard(cards){
+ cards.forEach((btn,idx)=>{
+  const row=btn.closest('.cc-search-card');
+  const active=idx===searchActiveIdx;
+  row?.classList.toggle('is-selected',active);
+  btn.setAttribute('aria-selected',String(active));
+  if(active)row?.scrollIntoView({block:'nearest'});
+ });
+}
+function searchResults(query){
+ if(!$('cc-results'))return;
+ const catalog=buildSearchCatalog({
+  todoList:userConfig.todoList,
+  memo:userConfig.memo,
+  bookmarks:userConfig.bookmarks,
+  fixedBookmarks:FIXED_BOOKMARKS,
+  events:state.events,
+  projects:state.projects,
+  folders:state.folders,
+  files:state.files,
+  games:GAMEBOX_TITLES
+ });
+ const kind=$('cc-search-kind')?.value??searchKind;
+ const res=queryIntegratedSearch(catalog,{query,kind,limit:80});
+ if(searchActiveIdx>=res.items.length)searchActiveIdx=0;
+
+ const chipsEl=$('cc-kind-chips');
+ if(chipsEl){
+  const kindOrder=['','task','memo','bookmark','event','game','tool'];
+  if(res.counts.workspace>0||kind==='workspace')kindOrder.push('workspace');
+  chipsEl.innerHTML=kindOrder.map(k=>{
+   const meta=SEARCH_KIND_META[k];
+   const active=k===kind;
+   const cnt=res.counts[k]??0;
+   return `<button type="button" class="cc-kind-chip ${active?'is-active':''}" role="tab" aria-selected="${active}" data-search-kind="${k}">${icon(meta.glyph)}<span>${esc(meta.label)}</span><strong class="cc-chip-count loom-tabular">${cnt}</strong></button>`;
+  }).join('');
+ }
+
+ $('cc-result-count').textContent=res.hasQuery
+  ?`「${query.trim()}」に一致: ${res.total}件${res.total>80?'（上位80件を表示）':''}`
+  :`クイック起動・登録済み項目: ${res.total}件（キーワード入力で全160サイト・ゲーム・メモ全文も検索）`;
+
+ if(!res.items.length){
+  $('cc-results').innerHTML=`<div class="cc-empty">${icon('search')}<h4>一致する項目が見つかりません</h4><p>別のキーワードを試すか、上のカテゴリタブを「すべて」に切り替えてください。</p></div>`;
+  return;
+ }
+
+ $('cc-results').innerHTML=res.items.map((item,idx)=>{
+  const meta=SEARCH_KIND_META[item.kind]||SEARCH_KIND_META[''];
+  const selected=idx===searchActiveIdx;
+  const quickToggle=item.secondaryAction
+   ?`<button type="button" class="cc-search-secondary" data-cc="${item.secondaryAction}" data-id="${esc(item.id)}" title="${esc(item.secondaryLabel)}">${icon(item.completed?'undo':'check')}<span>${esc(item.completed?'戻す':'完了')}</span></button>`
+   :'';
+  return `<div class="cc-search-card ${selected?'is-selected':''} ${item.completed?'is-completed-item':''}">
+    <button type="button" class="cc-search-primary" role="option" aria-selected="${selected}" data-cc="${item.action}" data-id="${esc(item.id)}">
+      <span class="cc-result-icon" data-kind="${esc(item.kind)}">${icon(item.glyph||meta.glyph)}</span>
+      <span class="cc-result-copy">
+        <strong class="cc-result-title">${highlightSearchText(item.title,query)}</strong>
+        <small class="cc-result-sub">${highlightSearchText(item.subtitle,query)}</small>
+      </span>
+      <span class="cc-result-tail">
+        <span class="cc-result-badge">${esc(meta.label)}</span>
+        <span class="cc-result-cta">${esc(item.cta||'開く')}${icon(item.external?'open_in_new':'arrow_forward')}</span>
+      </span>
+    </button>
+    ${quickToggle}
+  </div>`;
+ }).join('');
+}
 
 function openPanel(name){
  if(name==='storage'){
@@ -98,8 +231,22 @@ function editFolder(id){const f=state.folders.find(f=>f.id===id)||{};modalForm('
 async function action(id){if(id==='recent')return handle('recent','');if(id==='task')editTask('');else if(id==='event')editEvent('');else openPanel(id);}
 function editFlow(id){const f=state.flows.find(f=>f.id===id)||{blocks:[{type:'task',text:''}]};modalForm('フローを編集',field('名前','name',f.name)+`<div id="cc-blocks">${f.blocks.map((b,i)=>blockHTML(b,i)).join('')}</div><button type="button" class="cc-control cc-secondary-button" id="cc-add-block">操作ブロックを追加</button>`,data=>mutate(s=>{const blocks=[];for(const [key,type] of data)if(/^type[0-9]+$/.test(key))blocks.push({type,text:data.get('text'+key.slice(4))});validateFlow(blocks);const n={id:f.id||uid(),name:data.get('name'),blocks};if(f.id)Object.assign(s.flows.find(x=>x.id===f.id),n);else s.flows.push(n);}));$('cc-add-block').onclick=()=>{const root=$('cc-blocks'),i=Math.max(-1,...[...root.children].map(x=>Number(x.dataset.block)))+1;if(root.children.length<20)root.insertAdjacentHTML('beforeend',blockHTML({type:'task',text:''},i));};$('cc-blocks').onclick=e=>{const b=e.target.closest('[data-block-action]');if(!b)return;const row=b.closest('fieldset');if(b.dataset.blockAction==='remove')row.remove();if(b.dataset.blockAction==='up'&&row.previousElementSibling)row.previousElementSibling.before(row);if(b.dataset.blockAction==='down'&&row.nextElementSibling)row.nextElementSibling.after(row);};}
 function blockHTML(b,i){return `<fieldset data-block="${i}"><legend>操作ブロック</legend><div class="cc-toolbar"><button type="button" class="cc-control cc-quiet" data-block-action="up">上へ</button><button type="button" class="cc-control cc-quiet" data-block-action="down">下へ</button><button type="button" class="cc-control cc-quiet" data-block-action="remove">削除</button></div>${select('操作','type'+i,`<option value="task" ${b.type==='task'?'selected':''}>タスク追加</option><option value="memo" ${b.type==='memo'?'selected':''}>メモ追記</option>`)}${field('内容','text'+i,b.text)}</fieldset>`;}
-async function runFlow(id){const f=state.flows.find(x=>x.id===id);validateFlow(f.blocks);if(!await confirmFlow(f))return;
- const before={todoList:structuredClone(userConfig.todoList),memo:userConfig.memo,memoHtml:userConfig.memoHtml};let result='完了';try{await backupLegacy(localStorage.getItem(STORAGE_KEY));for(const b of f.blocks){if(b.type==='task')userConfig.todoList.push(newTask(b.text));else {userConfig.memo=(userConfig.memo||'')+'\n'+b.text;userConfig.memoHtml=(userConfig.memoHtml||esc(before.memo||'').replace(/\n/g,'<br>'))+'<div>'+esc(b.text).replace(/\n/g,'<br>')+'</div>';}}if(!save())throw Error('設定を保存できませんでした。');renderLegacyTasks();if($('memo-area'))syncMemoFromConfig();}catch(e){Object.assign(userConfig,before);result='エラー: '+e.message;}await mutate(s=>{s.runs.push({id:uid(),name:f.name,at:Date.now(),result});s.runs=s.runs.slice(-100);});status(result,result!=='完了');const history=document.querySelector('.cc-run-history');if(history)history.open=true;document.querySelector('[data-cc=flow-run][data-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});}
+async function runFlow(id){const f=state.flows.find(x=>x.id===id);validateFlow(f.blocks);
+ const before={todoList:structuredClone(userConfig.todoList),memo:userConfig.memo,memoHtml:userConfig.memoHtml};let result='完了';try{await backupLegacy(localStorage.getItem(STORAGE_KEY));for(const b of f.blocks){if(b.type==='task')userConfig.todoList.push(newTask(b.text));else {userConfig.memo=(userConfig.memo||'')+'\n'+b.text;userConfig.memoHtml=(userConfig.memoHtml||esc(before.memo||'').replace(/\n/g,'<br>'))+'<div>'+esc(b.text).replace(/\n/g,'<br>')+'</div>';}}if(!save())throw Error('設定を保存できませんでした。');renderLegacyTasks();if($('memo-area'))syncMemoFromConfig();}catch(e){Object.assign(userConfig,before);result='エラー: '+e.message;}await mutate(s=>{s.runs.push({id:uid(),name:f.name,at:Date.now(),result});s.runs=s.runs.slice(-100);});status(result,result!=='完了');
+ if(result==='完了'){
+  showToast(`フロー「${f.name}」を実行しました`,{
+   durationMs:6000,
+   actionLabel:'元に戻す',
+   onAction:()=>{
+    Object.assign(userConfig,before);
+    save();
+    renderLegacyTasks();
+    if($('memo-area'))syncMemoFromConfig();
+    showToast('フローの実行を元に戻しました');
+   }
+  });
+ }
+ const history=document.querySelector('.cc-run-history');if(history)history.open=true;document.querySelector('[data-cc=flow-run][data-id="'+CSS.escape(id)+'"]')?.focus({preventScroll:true});}
 async function handle(a,id){
 
  if(a==='file-rename'){const f=state.files.find(x=>x.id===id);return modalForm('ファイル名を変更',field('名前','name',f.name),data=>mutate(s=>{const name=data.get('name').trim();if(!name)throw Error('名前を入力してください。');Object.assign(s.files.find(x=>x.id===id),{name,updatedAt:Date.now()});}));}
@@ -126,10 +273,42 @@ async function handle(a,id){
  if(a==='event-delete'){if(await confirmDialog({title:'予定を削除しますか？',message:'この予定と繰り返し設定を削除します。この操作は取り消せません。',confirmLabel:'削除する',danger:true}))return mutate(s=>s.events=s.events.filter(x=>x.id!==id));return;}
  if(a==='notifications'){if(!('Notification'in window))throw Error('このブラウザは通知に対応していません。');status('通知権限: '+await Notification.requestPermission());return;}
  if(a==='action')return action(id);if(a==='pin')return mutate(s=>{s.pins=s.pins.includes(id)?s.pins.filter(x=>x!==id):[...s.pins,id];});
- if(a==='flow-new'||a==='flow-edit')return editFlow(id);if(a==='flow-sample')return mutate(s=>s.flows.push({id:uid(),name:'作業を始める',blocks:[{type:'task',text:'今日の作業を確認する'},{type:'memo',text:'今日の作業ログ'}]}));
+ if(a==='flow-new'||a==='flow-edit')return editFlow(id);
+ if(a==='flow-sample'){flowDraft={id:uid(),name:'作業を始める',blocks:[{type:'task',text:'今日の作業を確認する'},{type:'memo',text:'今日の作業ログ'}]};return render();}
+ if(a==='flow-adopt'){if(!flowDraft)return;const adopted=flowDraft;flowDraft=null;lastSettledFlowId=adopted.id;await mutate(s=>s.flows.push(adopted));setTimeout(()=>{if(lastSettledFlowId===adopted.id)lastSettledFlowId='';},600);return;}
+ if(a==='flow-discard'){flowDraft=null;return render();}
  if(a==='flow-run')return runFlow(id);if(a==='flow-delete'){if(await confirmDialog({title:'フローを削除しますか？',message:'選択したフローを削除します。この操作は取り消せません。',confirmLabel:'削除する',danger:true}))return mutate(s=>s.flows=s.flows.filter(f=>f.id!==id));return;}
- if(a==='result-feature')return openPanel(id);if(a==='result-memo'){await appLifecycle?.close();document.querySelector('[data-tab=memo]')?.click();$('memo-area')?.focus();return;}
+ if(a==='result-feature')return openPanel(id);
+ if(a==='result-memo'){await appLifecycle?.close();window.switchUtilityTab?.('memo');($('memo-editor')||$('memo-area'))?.focus();return;}
  if(a==='result-bookmark'){const url=new URL(id);if(!['https:','http:'].includes(url.protocol))throw Error('このURLは開けません。');window.open(url.href,'_blank','noopener,noreferrer');return;}
+ if(a==='result-bm-folder'){await appLifecycle?.close();window.switchBookmarkTab?.('ブックマーク');window.openBookmarkFolder?.(id);$('quick-bookmarks-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+ if(a==='result-bm-cat'){await appLifecycle?.close();window.switchBookmarkTab?.(id);$('quick-bookmarks-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+ if(a==='result-game'){
+  await appLifecycle?.close();
+  $('gamebox-launch')?.click();
+  setTimeout(()=>{document.querySelector(`#game-modal [data-game-id="${CSS.escape(id)}"]`)?.click();},30);
+  return;
+ }
+ if(a==='result-tool'){
+  if(id==='calendar')return openPanel('calendar');
+  if(id==='add-task')return editTask('');
+  if(id==='add-event')return editEvent('');
+  await appLifecycle?.close();
+  if(id==='timer'){window.switchUtilityTab?.('clock');window.switchClockToolTab?.('timer');return;}
+  if(id==='stopwatch'){window.switchUtilityTab?.('clock');window.switchClockToolTab?.('stopwatch');return;}
+  if(id==='add-bookmark'){window.openBookmarkDialog?.('link');return;}
+  if(id==='add-folder'){window.openFolderDialog?.();return;}
+  if(id==='gamebox'){$('gamebox-launch')?.click();return;}
+  if(id==='stability'){$('stability-check-open')?.click();return;}
+  const openQuickCat=cat=>{
+   if(!$('settings-panel')?.classList.contains('active'))window.toggleSettings?.();
+   $(`settings-tab-${cat}`)?.click();
+  };
+  if(id==='appearance'){openQuickCat('appearance');return;}
+  if(id==='profile'){window.openUsernameSettings?.();return;}
+  if(id==='clock-settings'){openQuickCat('clock');return;}
+  return;
+ }
 
 }
 async function reminders(){if(!state)return;const now=Date.now(),due=[];for(const event of state.events)for(const occurrence of eventOccurrences(event,new Date(now-86400000),new Date(now+86400000)))for(const offset of [1440,60,10]){const at=+new Date(occurrence.start)-offset*60000,key=event.id+occurrence.start+offset;if(at<=now&&at>now-60000&&!state.notifications.includes(key))due.push({key,title:event.title,offset});}if(!due.length)return;try{await mutate(s=>s.notifications=[...s.notifications,...due.map(x=>x.key)].slice(-1000));for(const item of due){$('cc-notice').textContent=`予定: ${item.title}（${item.offset}分前）`;$('cc-notice').hidden=false;if('Notification'in window&&Notification.permission==='granted')new Notification('LifeTop Calendar',{body:item.title});if(state.sound){try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15);o.onended=()=>ac.close();}catch{}}}}catch(e){status(e.message,true);}}
@@ -147,7 +326,7 @@ export async function initCanvas(){
  document.addEventListener('toggle',e=>{const menu=e.target;if(!menu.matches?.('.cc-row-menu')||!menu.open)return;document.querySelectorAll('.cc-row-menu[open]').forEach(other=>{if(other!==menu)other.open=false;});const popup=menu.querySelector('.cc-menu-content'),box=menu.querySelector('summary').getBoundingClientRect();popup.style.position='fixed';popup.style.left=Math.max(8,Math.min(box.right-216,innerWidth-224))+'px';popup.style.right='auto';popup.style.top=Math.min(box.bottom+4,innerHeight-popup.offsetHeight-8)+'px';},true);
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.cc-row-menu'))document.querySelectorAll('.cc-row-menu[open]').forEach(menu=>menu.open=false);});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(state)openPanel('search');}});
- try{state=await readCanvas();await backupLegacy(localStorage.getItem(STORAGE_KEY));const oldTasks=userConfig.todoList;const migrated=oldTasks.map(t=>normalizeTask(t));if(JSON.stringify(oldTasks)!==JSON.stringify(migrated)){userConfig.todoList=migrated;if(!save()){userConfig.todoList=oldTasks;throw Error('タスク移行を保存できません。旧データを維持しました。');}renderLegacyTasks();}renderCanvasSettingsStorage();status('');if(calendarOpenRequested){calendarOpenRequested=false;openPanel('calendar');}if($('cc-dialog')?.open)render();if(location.hash==='#memo')document.querySelector('[data-tab=memo]')?.click();if(location.hash==='#todo')document.querySelector('[data-tab=todo]')?.click();}catch(e){section.querySelectorAll('button').forEach(b=>b.disabled=true);status('Connected Canvasを開始できません。既存機能は引き続き利用できます。'+e.message,true);return;}
+ try{state=await readCanvas();await backupLegacy(localStorage.getItem(STORAGE_KEY));const oldTasks=userConfig.todoList;const migrated=oldTasks.map(t=>normalizeTask(t));if(JSON.stringify(oldTasks)!==JSON.stringify(migrated)){userConfig.todoList=migrated;if(!save()){userConfig.todoList=oldTasks;throw Error('タスク移行を保存できません。旧データを維持しました。');}renderLegacyTasks();}renderCanvasSettingsStorage();status('');if(calendarOpenRequested){calendarOpenRequested=false;openPanel('calendar');}if($('cc-dialog')?.open)render();if(location.hash==='#memo')window.switchUtilityTab?.('memo');if(location.hash==='#todo')window.switchUtilityTab?.('todo');}catch(e){section.querySelectorAll('button').forEach(b=>b.disabled=true);status('Connected Canvasを開始できません。既存機能は引き続き利用できます。'+e.message,true);return;}
  onLocalSave(()=>{renderCanvasSettingsStorage();if($('cc-dialog')?.open)render();});
  document.addEventListener('change',async e=>{try{if(e.target.hasAttribute('data-action-pin'))await mutate(s=>{const id=e.target.dataset.actionPin;s.pins=e.target.checked?[...new Set([...s.pins,id])]:s.pins.filter(k=>k!==id);});if(e.target.id==='cc-sound')await mutate(s=>s.sound=e.target.checked);}catch(error){status(error.message,true);}});
  setInterval(()=>void reminders(),30000);void reminders();

@@ -7,10 +7,10 @@ export function uiButton(label,action,id='',style='quiet',glyph='') {
   return `<button type="button" class="cc-control cc-${style}" data-cc="${action}" data-id="${esc(id)}">${glyph?icon(glyph):''}<span>${esc(label)}</span></button>`;
  }
  if(style==='icon'){
-  return `<button type="button" class="cc-control cc-icon pasidea-icon-button" data-cc="${action}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}"><span class="pasidea-button-face">${glyph?icon(glyph):''}<span class="cc-sr-only">${esc(label)}</span></span></button>`;
+  return `<button type="button" class="cc-control cc-icon loom-icon-button pasidea-icon-button" data-cc="${action}" data-id="${esc(id)}" aria-label="${esc(label)}" title="${esc(label)}"><span class="loom-button-face pasidea-button-face">${glyph?icon(glyph):''}<span class="cc-sr-only">${esc(label)}</span></span></button>`;
  }
- const pdsClass=style==='primary'?'pasidea-button pasidea-button-primary':style==='secondary-button'?'pasidea-button pasidea-button-secondary':style==='danger'?'pasidea-button pasidea-button-danger':'pasidea-button pasidea-button-text';
- return `<button type="button" class="cc-control cc-${style} ${pdsClass}" data-cc="${action}" data-id="${esc(id)}"><span class="pasidea-button-face">${glyph?icon(glyph):''}<span>${esc(label)}</span></span></button>`;
+ const pdsClass=style==='primary'?'loom-button pasidea-button pasidea-button-primary':style==='secondary-button'?'loom-button pasidea-button pasidea-button-secondary':style==='danger'?'loom-button pasidea-button pasidea-button-danger':'loom-button pasidea-button pasidea-button-text';
+ return `<button type="button" class="cc-control cc-${style} ${pdsClass}" data-cc="${action}" data-id="${esc(id)}"><span class="loom-button-face pasidea-button-face">${glyph?icon(glyph):''}<span>${esc(label)}</span></span></button>`;
 }
 const menu=(label,items)=>`<details class="cc-row-menu"><summary aria-label="${esc(label)}の操作">${icon('keyboard_arrow_down')}</summary><div class="cc-menu-content">${items}</div></details>`;
 const projectName=(state,id)=>state.projects.find(p=>p.id===id)?.name||'未分類';

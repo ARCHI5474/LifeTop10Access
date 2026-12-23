@@ -10,6 +10,9 @@ const UPDATE_CONFIG = {
 
 const STORAGE_KEY = 'lifetop_v1_0_data';
 const themes = [
+    "#1E56C8", "#0F766E", "#B84A27", "#6941C6", "#8A5A19",
+    "#A63A6C", "#0E6F8C", "#475063", "#2457B8", "#286A4B",
+    "#845B32", "#634EA0", "#3D5673",
     "#2B5BB5", "#3B6E52", "#8A653E", "#6B589E", "#4A5D75",
     "#3e3f3f", "#7e7e7e", "#7279c5", "#E040FB", "#1cad67", "#FF2A6D",
     "#2F75A8", "#6C7A3D", "#A94F45", "#2E8B72", "#927C2F", "#A94D68",
@@ -17,20 +20,59 @@ const themes = [
     "#914D86", "#56804A", "#B66A2C", "#4E8A56", "#22B4BA", "#4962A8",
     "#C27339", "#B53957"
 ];
+
 const fontStyles = [
-    { name: 'Standard', family: "'Outfit', sans-serif" },
-    { name: 'Digital', family: "'DotGothic16', sans-serif" },
-    { name: 'Modern', family: "'Oswald', sans-serif" },
-    { name: 'Mono', family: "'Roboto Mono', monospace" },
-    { name: 'Classic', family: "'Courier Prime', monospace" },
-    { name: 'Retro', family: "'Righteous', sans-serif" },
-    { name: 'Elegant', family: "'Cinzel', serif" },
-    { name: 'Bold', family: "'Bebas Neue', sans-serif" },
-    { name: 'Cyber', family: "'Space Mono', monospace" },
-    { name: 'Round', family: "'Comfortaa', sans-serif" }
+    { name: 'Standard', label: 'モダンサンズ', tag: '標準・幾何学', family: "'Outfit', 'Inter', system-ui, sans-serif" },
+    { name: 'Mono', label: '等幅デジタル', tag: '高精度コード', family: "'JetBrains Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" },
+    { name: 'Elegant', label: 'クラシック明朝', tag: '品格セリフ', family: "'Georgia', 'Yu Mincho', 'Hiragino Mincho ProN', serif" },
+    { name: 'Round', label: 'ソフトラウンド', tag: '優しい丸文字', family: "ui-rounded, 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', 'Segoe UI', sans-serif" },
+    { name: 'Modern', label: 'シャープコンデンス', tag: '都市的・引き締め', family: "'Bahnschrift', 'Arial Narrow', 'Helvetica Neue', sans-serif" },
+    { name: 'Classic', label: 'タイプライター', tag: 'レトロ印字', family: "'Courier New', 'Courier', monospace" },
+    { name: 'Bold', label: 'インパクトディスプレイ', tag: '力強い存在感', family: "'Trebuchet MS', 'Impact', 'Arial Black', sans-serif" },
+    { name: 'Digital', label: 'ピクセル・システム', tag: '端正な固定幅', family: "'MS Gothic', 'Osaka-Mono', ui-monospace, monospace" }
 ];
 
+const LEGACY_FONT_FAMILIES = Object.freeze([
+    "'Outfit', sans-serif",
+    "'DotGothic16', sans-serif",
+    "'Oswald', sans-serif",
+    "'Roboto Mono', monospace",
+    "'Courier Prime', monospace",
+    "'Righteous', sans-serif",
+    "'Cinzel', serif",
+    "'Bebas Neue', sans-serif",
+    "'Space Mono', monospace",
+    "'Comfortaa', sans-serif"
+]);
+
+const WALLPAPER_VARIATIONS = Object.freeze([
+    { id: 'canvas-clean', name: '標準キャンバス', tag: 'フラット', token: 'var(--loom-wp-clean)' },
+    { id: 'loom-aurora', name: 'オーロラ・ヴェール', tag: '翠と蒼の光', token: 'var(--loom-wp-aurora)' },
+    { id: 'loom-dawn', name: '暁のホライズン', tag: '朝焼け', token: 'var(--loom-wp-dawn)' },
+    { id: 'loom-twilight', name: 'トワイライト・ミスト', tag: '宵の静寂', token: 'var(--loom-wp-twilight)' },
+    { id: 'loom-fjord', name: 'フィヨルド・ブリーズ', tag: '氷河の透明感', token: 'var(--loom-wp-fjord)' },
+    { id: 'loom-komorebi', name: '木漏れ日フォレスト', tag: '新緑と陽光', token: 'var(--loom-wp-komorebi)' },
+    { id: 'loom-sakura', name: '春霞クォーツ', tag: '桜色と白磁', token: 'var(--loom-wp-sakura)' },
+    { id: 'loom-dune', name: 'アンバー・デューン', tag: '琥珀の砂丘', token: 'var(--loom-wp-dune)' },
+    { id: 'loom-cosmos', name: 'ディープ・コスモス', tag: '星雲の紫紺', token: 'var(--loom-wp-cosmos)' },
+    { id: 'loom-prism', name: 'プリズム・メッシュ', tag: '多色の織り', token: 'var(--loom-wp-prism)' },
+    { id: 'loom-monolith', name: 'モノリス・スレート', tag: '建築的無彩色', token: 'var(--loom-wp-monolith)' },
+    { id: 'loom-paper', name: '和紙ウォーム', tag: '生成りの陰影', token: 'var(--loom-wp-paper)' }
+]);
+
 const bgGradients = {
+    'canvas-clean': 'var(--loom-wp-clean)',
+    'loom-aurora': 'var(--loom-wp-aurora)',
+    'loom-dawn': 'var(--loom-wp-dawn)',
+    'loom-twilight': 'var(--loom-wp-twilight)',
+    'loom-fjord': 'var(--loom-wp-fjord)',
+    'loom-komorebi': 'var(--loom-wp-komorebi)',
+    'loom-sakura': 'var(--loom-wp-sakura)',
+    'loom-dune': 'var(--loom-wp-dune)',
+    'loom-cosmos': 'var(--loom-wp-cosmos)',
+    'loom-prism': 'var(--loom-wp-prism)',
+    'loom-monolith': 'var(--loom-wp-monolith)',
+    'loom-paper': 'var(--loom-wp-paper)',
     'gradient-blue': '#203A52',
     'gradient-dark': '#292F3A',
     'gradient-sunset': '#4A2930',
@@ -53,44 +95,161 @@ const bgGradients = {
     'gradient-cherry': '#441B26'
 };
 
+const PDS4_COMBO_IDS = [
+    'cobalt-silk',
+    'emerald-dew',
+    'coral-bloom',
+    'iris-velvet',
+    'amber-honey',
+    'sakura-quartz',
+    'glacier-cyan',
+    'graphite-ink'
+];
+const LEGACY_COMBO_IDS = Object.freeze([
+    'blue-breeze',
+    'forest-calm',
+    'sand-milk',
+    'lavender-mist',
+    'slate-modern'
+]);
+const LOOM_SEED_IDS = ['cobalt', 'emerald', 'coral', 'iris', 'amber', 'sakura', 'glacier', 'graphite'];
+const LOOM_COMFORT_MODES = ['flow', 'focus', 'quiet'];
 
-const PDS4_COMBO_IDS = ['blue-breeze', 'forest-calm', 'sand-milk', 'lavender-mist', 'slate-modern'];
+const LOOM_COMBO_TO_SEED = Object.freeze({
+    'cobalt-silk': 'cobalt',
+    'emerald-dew': 'emerald',
+    'coral-bloom': 'coral',
+    'iris-velvet': 'iris',
+    'amber-honey': 'amber',
+    'sakura-quartz': 'sakura',
+    'glacier-cyan': 'glacier',
+    'graphite-ink': 'graphite',
+    cobalt: 'cobalt',
+    emerald: 'emerald',
+    coral: 'coral',
+    iris: 'iris',
+    amber: 'amber',
+    sakura: 'sakura',
+    glacier: 'glacier',
+    graphite: 'graphite',
+    'blue-breeze': 'cobalt',
+    'forest-calm': 'emerald',
+    'sand-milk': 'amber',
+    'lavender-mist': 'iris',
+    'slate-modern': 'graphite',
+    blue: 'cobalt',
+    forest: 'emerald',
+    sand: 'amber',
+    lavender: 'iris',
+    slate: 'graphite'
+});
+
+const LOOM_SEED_TO_COMBO = Object.freeze({
+    cobalt: 'cobalt-silk',
+    emerald: 'emerald-dew',
+    coral: 'coral-bloom',
+    iris: 'iris-velvet',
+    amber: 'amber-honey',
+    sakura: 'sakura-quartz',
+    glacier: 'glacier-cyan',
+    graphite: 'graphite-ink',
+    blue: 'cobalt-silk',
+    forest: 'emerald-dew',
+    sand: 'amber-honey',
+    lavender: 'iris-velvet',
+    slate: 'graphite-ink'
+});
+
+function resolveLoomSeed(value) {
+    return LOOM_COMBO_TO_SEED[value] || 'cobalt';
+}
+
+function resolveComfortMode(value) {
+    if (value === 'focus') return 'focus';
+    if (value === 'quiet' || value === 'calm') return 'quiet';
+    return 'flow';
+}
 
 const colorCombos = [
     {
-        id: 'blue-breeze',
-        name: 'Blue Breeze',
-        desc: '澄んだ青基調の標準カラー',
-        bgType: 'gradient-blue',
-        theme: '#2457B8'
+        id: 'cobalt-silk',
+        seed: 'cobalt',
+        hue: 248,
+        chroma: 0.16,
+        name: 'コバルトシルク',
+        desc: '澄み切った深蒼と透明感の基準空間',
+        bgType: 'canvas-clean',
+        theme: '#1E56C8'
     },
     {
-        id: 'forest-calm',
-        name: 'Forest Calm',
-        desc: '目に優しい深緑のナチュラル配色',
-        bgType: 'gradient-matcha',
-        theme: '#286A4B'
+        id: 'emerald-dew',
+        seed: 'emerald',
+        hue: 168,
+        chroma: 0.125,
+        name: 'エメラルドデュー',
+        desc: '朝露のように瑞々しいティールグリーン',
+        bgType: 'canvas-clean',
+        theme: '#0F766E'
     },
     {
-        id: 'sand-milk',
-        name: 'Sand Milk',
-        desc: '温もりある琥珀とカフェラテ調',
-        bgType: 'gradient-cocoa',
-        theme: '#845B32'
+        id: 'coral-bloom',
+        seed: 'coral',
+        hue: 32,
+        chroma: 0.135,
+        name: 'コーラルブルーム',
+        desc: '陽だまりのように温かく華やぐコーラル',
+        bgType: 'canvas-clean',
+        theme: '#B84A27'
     },
     {
-        id: 'lavender-mist',
-        name: 'Lavender Mist',
-        desc: '上品で柔らかなラベンダー調',
-        bgType: 'gradient-lavender',
-        theme: '#634EA0'
+        id: 'iris-velvet',
+        seed: 'iris',
+        hue: 284,
+        chroma: 0.14,
+        name: 'アイリスベルベット',
+        desc: '創造性を引き出す知的なアイリス紫',
+        bgType: 'canvas-clean',
+        theme: '#6941C6'
     },
     {
-        id: 'slate-modern',
-        name: 'Slate Modern',
-        desc: '引き締まった北欧スレート調',
-        bgType: 'gradient-dark',
-        theme: '#3D5673'
+        id: 'amber-honey',
+        seed: 'amber',
+        hue: 82,
+        chroma: 0.105,
+        name: 'アンバーハニー',
+        desc: '琥珀と蜂蜜のぬくもりある生活空間',
+        bgType: 'canvas-clean',
+        theme: '#8A5A19'
+    },
+    {
+        id: 'sakura-quartz',
+        seed: 'sakura',
+        hue: 348,
+        chroma: 0.125,
+        name: 'サクラクォーツ',
+        desc: '水晶のように柔らかく上品なローズ',
+        bgType: 'canvas-clean',
+        theme: '#A63A6C'
+    },
+    {
+        id: 'glacier-cyan',
+        seed: 'glacier',
+        hue: 212,
+        chroma: 0.12,
+        name: 'グレイシャーシアン',
+        desc: '氷河の空気のように涼やかなアクア',
+        bgType: 'canvas-clean',
+        theme: '#0E6F8C'
+    },
+    {
+        id: 'graphite-ink',
+        seed: 'graphite',
+        hue: 255,
+        chroma: 0.035,
+        name: 'グラファイトインク',
+        desc: '墨と黒鉛の静けさで集中する無彩色',
+        bgType: 'canvas-clean',
+        theme: '#475063'
     }
 ];
 
@@ -297,13 +456,13 @@ let userConfig = {
         { id: 1, text: "LifeTopを自分好みに設定する", completed: false }
     ],
     theme: colorCombos[0].theme,
-    colorCombo: "blue-breeze",
+    colorCombo: "cobalt-silk",
     fontFamily: fontStyles[0].family,
-    bgType: "gradient-blue",
+    bgType: "canvas-clean",
     bgImage: "",
     colorMode: "system",
     density: "comfortable",
-    comfort: "standard",
+    comfort: "flow",
     motionMode: "standard",
     clock12h: false,
     clockShowSec: false,
@@ -333,12 +492,17 @@ const DEFAULT_SETTINGS = Object.freeze(Object.fromEntries(
 
 function inferLegacyCombo(parsed) {
     if (PDS4_COMBO_IDS.includes(parsed.colorCombo)) return parsed.colorCombo;
+    if (LOOM_COMBO_TO_SEED[parsed.colorCombo]) return LOOM_SEED_TO_COMBO[LOOM_COMBO_TO_SEED[parsed.colorCombo]];
+    if (LOOM_SEED_TO_COMBO[parsed.seed]) return LOOM_SEED_TO_COMBO[parsed.seed];
     const bg = parsed.bgType || '';
-    if (['gradient-matcha', 'gradient-aurora', 'gradient-leaf', 'gradient-teal', 'gradient-cyber'].includes(bg)) return 'forest-calm';
-    if (['gradient-cocoa', 'gradient-citrus', 'gradient-sunrise', 'gradient-sunset', 'gradient-cherry'].includes(bg)) return 'sand-milk';
-    if (['gradient-lavender', 'gradient-berry', 'gradient-plum', 'gradient-rose', 'gradient-indigo'].includes(bg)) return 'lavender-mist';
-    if (['gradient-dark', 'gradient-midnight', 'gradient-neon'].includes(bg)) return 'slate-modern';
-    return 'blue-breeze';
+    if (['loom-komorebi', 'loom-aurora', 'gradient-matcha', 'gradient-aurora', 'gradient-leaf', 'gradient-teal', 'gradient-cyber'].includes(bg)) return 'emerald-dew';
+    if (['loom-dawn', 'gradient-sunset', 'gradient-sunrise', 'gradient-cherry'].includes(bg)) return 'coral-bloom';
+    if (['loom-dune', 'loom-paper', 'gradient-cocoa', 'gradient-citrus'].includes(bg)) return 'amber-honey';
+    if (['loom-twilight', 'loom-cosmos', 'gradient-lavender', 'gradient-plum', 'gradient-indigo'].includes(bg)) return 'iris-velvet';
+    if (['loom-sakura', 'gradient-rose', 'gradient-berry'].includes(bg)) return 'sakura-quartz';
+    if (['loom-fjord', 'gradient-deepsea', 'gradient-neon'].includes(bg)) return 'glacier-cyan';
+    if (['loom-monolith', 'gradient-dark', 'gradient-midnight'].includes(bg)) return 'graphite-ink';
+    return 'cobalt-silk';
 }
 
 function mergeUserConfig(parsed) {
@@ -430,7 +594,9 @@ function mergeUserConfig(parsed) {
     const resolvedDensity = ['comfortable', 'spacious', 'compact', 'focus'].includes(parsed.density)
         ? parsed.density
         : (parsed.compactLayout === true ? 'compact' : 'comfortable');
-    const resolvedComfort = ['standard', 'calm'].includes(parsed.comfort) ? parsed.comfort : 'standard';
+    const resolvedComfort = ['flow', 'focus', 'quiet', 'standard', 'calm'].includes(parsed.comfort)
+        ? resolveComfortMode(parsed.comfort)
+        : 'flow';
     const resolvedColorMode = ['system', 'light', 'dark'].includes(parsed.colorMode) ? parsed.colorMode : 'system';
 
     userConfig = {
@@ -457,7 +623,7 @@ function mergeUserConfig(parsed) {
         clockShowSec: typeof parsed.clockShowSec === 'boolean' ? parsed.clockShowSec : userConfig.clockShowSec,
         profileIcon: typeof parsed.profileIcon === 'string' && (/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(parsed.profileIcon) || ['person','face','pets','eco','rocket_launch','favorite','star','sports_esports'].includes(parsed.profileIcon)) && parsed.profileIcon.length < 3000000 ? parsed.profileIcon : 'person',
         hideClockBackground: parsed.hideClockBackground === true,
-        searchShape: ["pill", "rounded", "square"].includes(parsed.searchShape) ? parsed.searchShape : "pill",
+        searchShape: "pill",
         reduceMotion: resolvedMotionMode === 'reduced',
         textSize: ['standard', 'large', 'larger'].includes(parsed.textSize) ? parsed.textSize : 'standard',
         highContrast: parsed.highContrast === true,
@@ -473,6 +639,7 @@ function mergeUserConfig(parsed) {
     };
 
     delete userConfig.mode;
+    delete userConfig.seed;
     delete userConfig.clockTransparency;
     delete userConfig.cardTransparency;
 }
@@ -481,6 +648,15 @@ export {
     UPDATE_CONFIG,
     STORAGE_KEY,
     PDS4_COMBO_IDS,
+    LEGACY_COMBO_IDS,
+    LEGACY_FONT_FAMILIES,
+    WALLPAPER_VARIATIONS,
+    LOOM_SEED_IDS,
+    LOOM_COMFORT_MODES,
+    LOOM_COMBO_TO_SEED,
+    LOOM_SEED_TO_COMBO,
+    resolveLoomSeed,
+    resolveComfortMode,
     themes,
     fontStyles,
     bgGradients,
