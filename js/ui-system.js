@@ -1,58 +1,29 @@
 import {
     fontStyles,
-    PDS4_COMBO_IDS,
+    PDS5_COMBO_IDS,
     LOOM_SEED_TO_COMBO,
     resolveLoomSeed,
     resolveComfortMode,
     userConfig
 } from './config.js?v=9.0';
 import { onLocalSave } from './storage.js?v=9.0';
+import { initPasideaRuntime } from './pasidea-5.0.js';
 
 const storageKey = 'lifetop_v1_0_data';
 const AGENCY_STATES = ['observing', 'thinking', 'drafting', 'acting', 'settled'];
-const LUMINA_ACTIVE_SELECTOR = '[data-agency="thinking"], [data-agency="acting"], .loom-lumina-breath, .loom-lumina-flow, .loom-lumina-shimmer, .loom-lumina-sweep';
+const LUMINA_ACTIVE_SELECTOR = '[data-agency="thinking"], [data-agency="acting"], .pasidea-lumina-aura, .pasidea-lumina-guide, .pasidea-lumina-shimmer, .pasidea-lumina-sweep, .loom-lumina-breath, .loom-lumina-flow, .loom-lumina-shimmer, .loom-lumina-sweep';
 const MAX_CONCURRENT_LUMINA = 2;
 
 let initialized = false;
 let toastTimer = null;
 
-const SEED_ACCENT_OKLCH = Object.freeze({
-    cobalt: [0.50, 0.16, 248],
-    emerald: [0.50, 0.125, 168],
-    coral: [0.50, 0.135, 32],
-    iris: [0.50, 0.14, 284],
-    amber: [0.50, 0.105, 82],
-    sakura: [0.50, 0.125, 348],
-    glacier: [0.50, 0.12, 212],
-    graphite: [0.50, 0.035, 255],
-    blue: [0.50, 0.16, 248],
-    forest: [0.50, 0.125, 168],
-    sand: [0.50, 0.105, 82],
-    lavender: [0.50, 0.14, 284],
-    slate: [0.50, 0.035, 255]
+const COMBO_ACCENT_RGB = Object.freeze({
+    'aether-blue': { light: [29, 92, 214], dark: [143, 184, 255] },
+    'verbena-sage': { light: [36, 107, 82], dark: [122, 217, 179] },
+    'terracotta-warm': { light: [154, 75, 44], dark: [245, 172, 139] },
+    'iris-prism': { light: [94, 70, 184], dark: [190, 176, 255] },
+    'obsidian-slate': { light: [61, 82, 107], dark: [165, 188, 214] }
 });
-
-function oklchToRgb255(L, C, H) {
-    const hRad = (H * Math.PI) / 180;
-    const a = C * Math.cos(hRad);
-    const b = C * Math.sin(hRad);
-    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
-    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
-    const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
-    const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
-    const toGamma = c => {
-        const clamped = Math.max(0, Math.min(1, c));
-        const encoded = clamped <= 0.0031308
-            ? 12.92 * clamped
-            : 1.055 * (clamped ** (1 / 2.4)) - 0.055;
-        return Math.round(encoded * 255);
-    };
-    return [
-        toGamma(+4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
-        toGamma(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
-        toGamma(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s)
-    ];
-}
 
 export function resolveThemeMode(colorMode = 'system') {
     if (colorMode === 'light' || colorMode === 'dark') return colorMode;
@@ -85,8 +56,8 @@ export function ensureButtonFaces(root = globalThis.document?.body) {
     }
     for (const btn of candidates) {
         const isIcon = btn.classList?.contains('loom-icon-button') || btn.classList?.contains('pasidea-icon-button');
-        if (isIcon) btn.classList?.add('loom-icon-button');
-        else btn.classList?.add('loom-button');
+        if (isIcon) btn.classList?.add('loom-icon-button', 'pasidea-icon-button', 'pasidea-ripple-host');
+        else btn.classList?.add('loom-button', 'pasidea-button', 'pasidea-ripple-host');
         if (!btn.firstChild) continue;
         const existingFace = [...(btn.children || [])].find(ch =>
             ch.classList?.contains('loom-button-face') || ch.classList?.contains('pasidea-button-face')
@@ -212,12 +183,12 @@ export function triggerLuminaSweep(element) {
     const root = globalThis.document?.documentElement;
     if (root?.dataset?.motion === 'reduced') return;
     if (globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-    element.classList.remove('loom-lumina-sweep');
+    element.classList.remove('pasidea-lumina-sweep', 'loom-lumina-sweep');
     void element.offsetWidth;
-    element.classList.add('loom-lumina-sweep');
+    element.classList.add('pasidea-lumina-sweep');
     enforceLuminaBudget();
     setTimeout(() => {
-        element.classList?.remove?.('loom-lumina-sweep');
+        element.classList?.remove?.('pasidea-lumina-sweep', 'loom-lumina-sweep');
         enforceLuminaBudget();
     }, 520);
 }
@@ -230,9 +201,10 @@ export function applyUISystemPreferences(config = userConfig) {
     const themeSetting = ['system', 'light', 'dark'].includes(config.colorMode) ? config.colorMode : 'system';
     const mode = resolveThemeMode(themeSetting);
     const seed = resolveLoomSeed(config.seed || config.colorCombo);
-    const combo = PDS4_COMBO_IDS.includes(config.colorCombo)
+    const combo = PDS5_COMBO_IDS.includes(config.colorCombo)
         ? config.colorCombo
-        : (LOOM_SEED_TO_COMBO[seed] || 'cobalt-silk');
+        : (LOOM_SEED_TO_COMBO[seed] || 'aether-blue');
+    const surface = config.surfaceMode === 'solid' ? 'solid' : 'liquid';
     const density = ['comfortable', 'spacious', 'compact', 'focus'].includes(config.density)
         ? config.density
         : (config.compactLayout ? 'compact' : 'comfortable');
@@ -244,6 +216,7 @@ export function applyUISystemPreferences(config = userConfig) {
     root.dataset.colorMode = mode;
     root.dataset.seed = seed;
     root.dataset.combo = combo;
+    root.dataset.surface = surface;
     root.dataset.density = density;
     root.dataset.comfort = comfort;
     root.dataset.motion = motion;
@@ -262,19 +235,17 @@ export function applyUISystemPreferences(config = userConfig) {
     const font = fontStyles.find(item => item.family === config.fontFamily);
     body.style.setProperty(
         '--ui-clock-font',
-        font && font !== fontStyles[0] ? font.family : 'var(--loom-font-display)'
+        font && font !== fontStyles[0] ? font.family : 'var(--pasidea-font-expressive)'
     );
 
-    const [baseL, baseC, baseH] = SEED_ACCENT_OKLCH[seed] || SEED_ACCENT_OKLCH.cobalt;
-    const effectiveC = comfort === 'quiet' ? Math.min(baseC, 0.06) : baseC;
-    const effectiveL = mode === 'dark' ? 0.78 : baseL;
-    const rgbValues = oklchToRgb255(effectiveL, mode === 'dark' ? effectiveC * 0.95 : effectiveC, baseH);
+    const rgbEntry = COMBO_ACCENT_RGB[combo] || COMBO_ACCENT_RGB['aether-blue'];
+    const rgbValues = mode === 'dark' ? rgbEntry.dark : rgbEntry.light;
     root.style.setProperty('--ui-primary-rgb', rgbValues.join(', '));
     root.style.setProperty('--p-rgb', rgbValues.join(', '));
 
     const computed = getComputedStyle(root);
-    const canvas = (computed.getPropertyValue('--loom-canvas') || computed.getPropertyValue('--pasidea-surface')).trim();
-    root.style.backgroundColor = (hasCustomBackground || hasVariationWallpaper) ? 'transparent' : canvas;
+    const surfaceBg = (computed.getPropertyValue('--pasidea-surface') || computed.getPropertyValue('--loom-canvas')).trim();
+    root.style.backgroundColor = (hasCustomBackground || hasVariationWallpaper) ? 'transparent' : surfaceBg;
 }
 
 function restorePreferences() {
@@ -282,6 +253,7 @@ function restorePreferences() {
 }
 
 export function initUISystem() {
+    initPasideaRuntime();
     restorePreferences();
     ensureButtonFaces(document.body);
     enforceLuminaBudget(document.body);

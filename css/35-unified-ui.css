@@ -938,12 +938,12 @@ body.ui-system :is(.search-suggestion, .suggestion-item):is(:hover, .active, [ar
 
 /* 8. Inputs, Selects, Segmented Controls, Switches & Disclosures (Section 5.4) */
 body.ui-system :is(
-  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input),
+  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input),
   .pasidea-select,
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
   .settings-input:not(#username-input),
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(.keep-check-edit-input),
   select,
   textarea
 ):is(:hover, :focus, :not(:focus)) {
@@ -959,12 +959,12 @@ body.ui-system :is(
 }
 
 body.ui-system :is(
-  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input),
+  .pasidea-input:not(#todo-input):not(#search-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input),
   .pasidea-select,
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
   .settings-input:not(#username-input),
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(.keep-check-edit-input),
   select,
   textarea
 ):focus {

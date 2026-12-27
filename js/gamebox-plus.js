@@ -1,3 +1,12 @@
+/* ==========================================================================
+   LifeTop — PDS5 GameBox 5.0 (Inline Liquid Glass Arcade & Board Suite)
+   Features:
+   - Full-page inline workspace inside the "ゲーム" view (zero modal lock)
+   - Achievement progress bar & KPI dashboard across all 12 titles
+   - Favorites (★ お気に入り) pinning, Category segmented filter, & Real-time search
+   - 1-tap Quick Resume ("直近プレイを再開") & Quick In-Game Title Switcher
+   - Inline collapsible Rules panel (no popover clipping on mobile)
+   ========================================================================== */
 import { createMaterialIcon } from './icons.js?v=9.0';
 import { animateSlideSwitch, runViewTransition, triggerLuminaSweep } from './ui-system.js?v=10-access-plus';
 import { switchGameTab, suspendGames } from './games.js?v=10-access-plus';
@@ -6,6 +15,8 @@ import { FEATURED_RECORDS_KEY, formatFeaturedTime } from './featured-games.js?v=
 const ORBIT_SAVE_KEY = 'lifetop_orbit_progress_v2';
 const EXTRA_RECORDS_KEY = 'lifetop_extra_game_records_v1';
 const MAIN_STATS_KEY = 'lifetop_v4_game_stats';
+const FAV_GAMES_KEY = 'lifetop_gamebox_favs_v5';
+const LAST_GAME_KEY = 'lifetop_gamebox_last_v5';
 
 export const GAMEBOX_TITLES = [
     ['chess', '本格チェス', '本格', 'AI 3段階 · 棋譜', 'account_balance', 'キャスリング・アンパッサン・昇格・王手/詰みを完全実装したフルルール対局。'],
@@ -64,17 +75,47 @@ function readJson(key, fallback) {
     try {
         if (typeof localStorage === 'undefined') return fallback;
         const parsed = JSON.parse(localStorage.getItem(key) || 'null');
-        return parsed && typeof parsed === 'object' ? parsed : fallback;
+        return parsed !== null ? parsed : fallback;
     } catch {
         return fallback;
     }
 }
 
+function getFavoriteSet() {
+    const arr = readJson(FAV_GAMES_KEY, []);
+    return new Set(Array.isArray(arr) ? arr.filter(id => typeof id === 'string') : []);
+}
+
+function saveFavoriteSet(set) {
+    try {
+        localStorage.setItem(FAV_GAMES_KEY, JSON.stringify([...set]));
+    } catch {}
+}
+
+function getLastPlayedId() {
+    try {
+        const val = localStorage.getItem(LAST_GAME_KEY) || '';
+        return GAMEBOX_TITLES.some(([id]) => id === val) ? val : '';
+    } catch {
+        return '';
+    }
+}
+
+function setLastPlayedId(id) {
+    try {
+        localStorage.setItem(LAST_GAME_KEY, id);
+    } catch {}
+}
+
 function getRecordInfo(id) {
-    const mainStats = readJson(MAIN_STATS_KEY, {});
-    const orbitSave = readJson(ORBIT_SAVE_KEY, { cleared: {} });
-    const extra = readJson(EXTRA_RECORDS_KEY, {});
-    const featured = readJson(FEATURED_RECORDS_KEY, {});
+    const rawMain = readJson(MAIN_STATS_KEY, {});
+    const mainStats = rawMain && typeof rawMain === 'object' ? rawMain : {};
+    const rawOrbit = readJson(ORBIT_SAVE_KEY, { cleared: {} });
+    const orbitSave = rawOrbit && typeof rawOrbit === 'object' ? rawOrbit : { cleared: {} };
+    const rawExtra = readJson(EXTRA_RECORDS_KEY, {});
+    const extra = rawExtra && typeof rawExtra === 'object' ? rawExtra : {};
+    const rawFeat = readJson(FEATURED_RECORDS_KEY, {});
+    const featured = rawFeat && typeof rawFeat === 'object' ? rawFeat : {};
 
     if (id === 'chess') {
         const wins = featured.chess?.wins || 0;
@@ -136,8 +177,7 @@ function getRecordInfo(id) {
 }
 
 export function initGameBox() {
-    const dialog = document.getElementById('game-modal');
-    const launch = document.getElementById('gamebox-launch');
+    const host = document.getElementById('gamebox-workspace') || document.getElementById('game-modal');
     const catalog = document.getElementById('gamebox-catalog');
     const featuredSection = document.getElementById('gamebox-featured-section');
     const featuredGrid = document.getElementById('gamebox-featured-grid');
@@ -145,42 +185,76 @@ export function initGameBox() {
     const miniHeading = document.getElementById('gamebox-mini-heading');
     const miniCount = document.getElementById('gamebox-mini-count');
     const grid = document.getElementById('gamebox-grid');
+    const emptyEl = document.getElementById('gamebox-empty-filter');
     const filterTabs = document.getElementById('gamebox-category-tabs');
+    const searchInput = document.getElementById('gamebox-search-input');
     const play = document.getElementById('gamebox-play');
     const titleEl = document.getElementById('game-modal-title');
     const brandMark = document.getElementById('gamebox-brand-mark');
     const activeBadge = document.getElementById('gamebox-active-badge');
     const summaryBadge = document.getElementById('gamebox-summary-badge');
+    const progressFill = document.getElementById('gamebox-achievement-bar');
+    const resumeBtn = document.getElementById('gamebox-resume-btn');
+    const resumeLabel = document.getElementById('gamebox-resume-label');
+    const quickSelect = document.getElementById('gamebox-quick-select');
     const name = document.getElementById('gamebox-game-name');
     const back = document.getElementById('gamebox-back');
     const rulesBtn = document.getElementById('gamebox-rules-btn');
-    const rules = document.getElementById('game-rules');
-    const close = document.getElementById('gamebox-close');
-    if (!dialog || !launch || !catalog || !grid) return;
+    const rulesPanel = document.getElementById('game-rules-panel');
+    if (!host || !catalog || !grid || !play) return;
 
     let currentCategory = '';
+    let searchQuery = '';
     let prevCatIdx = 0;
-    let lastCard;
+    let lastCard = null;
+    let favorites = getFavoriteSet();
 
     const catButtons = filterTabs ? [...filterTabs.querySelectorAll('[data-game-cat]')] : [];
+
+    // Populate quick game switcher dropdown in Play bar
+    if (quickSelect) {
+        quickSelect.innerHTML = GAMEBOX_TITLES.map(([id, title, cat]) =>
+            `<option value="${id}">${title}（${cat}）</option>`
+        ).join('');
+        quickSelect.addEventListener('change', () => {
+            const found = GAMEBOX_TITLES.find(([id]) => id === quickSelect.value);
+            if (found) openGame(found[0], found[1], found[2], null);
+        });
+    }
+
+    function updateResumeButton() {
+        if (!resumeBtn || !resumeLabel) return;
+        const lastId = getLastPlayedId();
+        const found = lastId ? GAMEBOX_TITLES.find(([id]) => id === lastId) : null;
+        if (found) {
+            resumeLabel.textContent = `再開: ${found[1]}`;
+            resumeBtn.hidden = false;
+            resumeBtn.onclick = () => openGame(found[0], found[1], found[2], resumeBtn);
+        } else {
+            resumeBtn.hidden = true;
+        }
+    }
 
     function showCatalog({ restoreFocus = true, animate = true } = {}) {
         const apply = () => {
             suspendGames();
-            if (rules?.matches?.(':popover-open')) rules.hidePopover();
-            dialog.classList.remove('is-playing');
+            if (rulesPanel) rulesPanel.hidden = true;
+            if (rulesBtn) rulesBtn.setAttribute('aria-expanded', 'false');
+            host.classList.remove('is-playing');
             play.hidden = true;
-            back.hidden = true;
+            if (back) back.hidden = true;
+            if (quickSelect?.parentElement) quickSelect.parentElement.hidden = true;
             if (brandMark) brandMark.hidden = false;
             if (rulesBtn) rulesBtn.hidden = true;
             if (activeBadge) activeBadge.hidden = true;
             if (summaryBadge) summaryBadge.hidden = false;
-            if (titleEl) titleEl.innerHTML = 'GameBox <span>+</span>';
+            if (titleEl) titleEl.innerHTML = 'GameBox <span>5.0</span>';
             catalog.hidden = false;
             renderCatalog();
+            updateResumeButton();
             if (animate) animateSlideSwitch(catalog, -1);
             if (restoreFocus) {
-                const focusTarget = lastCard?.isConnected ? lastCard : (catButtons[0] || close);
+                const focusTarget = lastCard?.isConnected ? lastCard : catButtons[0];
                 focusTarget?.focus({ preventScroll: true });
             }
         };
@@ -189,115 +263,178 @@ export function initGameBox() {
     }
 
     function openGame(id, title, category, card) {
-        lastCard = card;
+        if (card) lastCard = card;
+        setLastPlayedId(id);
         runViewTransition(() => {
-            name.textContent = title;
+            if (name) name.textContent = title;
             if (titleEl) titleEl.textContent = title;
             if (brandMark) brandMark.hidden = true;
             if (summaryBadge) summaryBadge.hidden = true;
+            if (resumeBtn) resumeBtn.hidden = true;
             if (activeBadge) {
                 activeBadge.textContent = category === '本格' ? '本格ゲーム' : category;
                 activeBadge.hidden = false;
             }
+            if (quickSelect) {
+                quickSelect.value = id;
+                if (quickSelect.parentElement) quickSelect.parentElement.hidden = false;
+            }
+            if (rulesPanel) rulesPanel.hidden = true;
+            if (rulesBtn) {
+                rulesBtn.hidden = false;
+                rulesBtn.setAttribute('aria-expanded', 'false');
+            }
             catalog.hidden = true;
             play.hidden = false;
-            back.hidden = false;
-            if (rulesBtn) rulesBtn.hidden = false;
-            dialog.classList.add('is-playing');
+            if (back) back.hidden = false;
+            host.classList.add('is-playing');
             switchGameTab(id);
             animateSlideSwitch(play, 1);
-            name.focus({ preventScroll: true });
+            name?.focus?.({ preventScroll: true });
         });
+    }
+
+    function toggleFavorite(id) {
+        if (favorites.has(id)) favorites.delete(id);
+        else favorites.add(id);
+        saveFavoriteSet(favorites);
+        renderCatalog();
     }
 
     function buildGameCard([id, title, category, tag, glyph, description], isShowcase = false) {
         const { label: recordLabel, achieved } = getRecordInfo(id);
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = isShowcase ? 'gamebox-card gamebox-showcase' : 'gamebox-card';
-        card.dataset.gameId = id;
-        card.dataset.gameCat = category;
+        const isFav = favorites.has(id);
+
+        const wrapper = document.createElement('article');
+        wrapper.className = isShowcase
+            ? 'gamebox-card gamebox-showcase pasidea-card pasidea-glass'
+            : 'gamebox-card pasidea-card pasidea-glass';
+        wrapper.dataset.gameId = id;
+        wrapper.dataset.gameCat = category;
+
+        const topBar = document.createElement('div');
+        topBar.className = 'gamebox-card-topbar';
 
         const iconWrap = document.createElement('span');
         iconWrap.className = 'gamebox-card-icon';
         iconWrap.append(createMaterialIcon(glyph));
 
-        const copy = document.createElement('span');
-        copy.className = 'gamebox-card-copy';
+        const badgesWrap = document.createElement('div');
+        badgesWrap.className = 'gamebox-card-badges';
 
         if (isShowcase) {
-            const ribbonRow = document.createElement('span');
-            ribbonRow.className = 'gamebox-showcase-ribbon';
             const crown = document.createElement('span');
-            crown.className = 'gamebox-crown-pill';
+            crown.className = 'pasidea-badge pasidea-badge-primary gamebox-crown-pill';
             crown.textContent = '★ 本格ゲーム';
-            const spec = document.createElement('span');
-            spec.className = 'gamebox-card-tag';
-            spec.textContent = tag;
-            ribbonRow.append(crown, spec);
-            copy.append(ribbonRow);
+            badgesWrap.append(crown);
         }
 
-        const topRow = document.createElement('span');
-        topRow.className = 'gamebox-card-head';
-        const heading = document.createElement('strong');
+        const metaTag = document.createElement('span');
+        metaTag.className = 'pasidea-badge gamebox-card-tag';
+        metaTag.textContent = tag;
+        badgesWrap.append(metaTag);
+
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = `pasidea-icon-button gamebox-fav-btn ${isFav ? 'is-fav' : ''}`;
+        favBtn.setAttribute('aria-pressed', String(isFav));
+        favBtn.setAttribute('aria-label', `${title}をお気に入り${isFav ? 'から外す' : 'に登録'}`);
+        favBtn.title = isFav ? 'お気に入り解除' : 'お気に入り登録';
+        const favFace = document.createElement('span');
+        favFace.className = 'pasidea-button-face';
+        favFace.append(createMaterialIcon('star'));
+        favBtn.append(favFace);
+        favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavorite(id);
+        });
+
+        topBar.append(iconWrap, badgesWrap, favBtn);
+
+        const copy = document.createElement('div');
+        copy.className = 'gamebox-card-copy';
+
+        const heading = document.createElement('h4');
+        heading.className = 'pasidea-heading gamebox-card-title';
         heading.textContent = title;
-        topRow.append(heading);
 
-        if (!isShowcase) {
-            const metaTag = document.createElement('span');
-            metaTag.className = 'gamebox-card-tag';
-            metaTag.textContent = tag;
-            topRow.append(metaTag);
-        }
-
-        const detail = document.createElement('span');
-        detail.className = 'gamebox-card-desc';
+        const detail = document.createElement('p');
+        detail.className = 'pasidea-caption gamebox-card-desc';
         detail.textContent = description;
 
-        const footerRow = document.createElement('span');
+        copy.append(heading, detail);
+
+        const footerRow = document.createElement('div');
         footerRow.className = 'gamebox-card-foot';
+
         const record = document.createElement('span');
-        record.className = `gamebox-card-record ${achieved ? 'is-achieved' : ''}`;
+        record.className = `pasidea-badge ${achieved ? 'pasidea-badge-success is-achieved' : ''} gamebox-card-record`;
         record.textContent = recordLabel;
-        const playCue = document.createElement('span');
-        playCue.className = 'gamebox-card-cta';
-        playCue.append(
-            document.createTextNode(isShowcase ? 'プレイ開始' : category),
+
+        const playBtn = document.createElement('button');
+        playBtn.type = 'button';
+        playBtn.className = `pasidea-button ${isShowcase ? 'pasidea-button-primary' : 'pasidea-button-secondary'} pasidea-ripple-host gamebox-play-cta`;
+        const playFace = document.createElement('span');
+        playFace.className = 'pasidea-button-face';
+        playFace.append(
+            document.createTextNode('プレイ'),
             createMaterialIcon('arrow_forward')
         );
-        footerRow.append(record, playCue);
+        playBtn.append(playFace);
+        playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openGame(id, title, category, playBtn);
+        });
 
-        copy.append(topRow, detail, footerRow);
-        card.append(iconWrap, copy);
-        card.addEventListener('click', () => openGame(id, title, category, card));
-        return card;
+        footerRow.append(record, playBtn);
+        wrapper.append(topBar, copy, footerRow);
+
+        wrapper.addEventListener('click', (e) => {
+            if (e.target.closest('button')) return;
+            openGame(id, title, category, playBtn);
+        });
+        return wrapper;
+    }
+
+    function matchesQuery([id, title, category, tag, , desc]) {
+        if (!searchQuery) return true;
+        const q = searchQuery.toLocaleLowerCase().trim();
+        const hay = `${id} ${title} ${category} ${tag} ${desc}`.toLocaleLowerCase();
+        return q.split(/\s+/).every(tok => hay.includes(tok));
+    }
+
+    function matchesCategory([id, , cat]) {
+        if (!currentCategory) return true;
+        if (currentCategory === 'fav') return favorites.has(id);
+        return cat === currentCategory;
     }
 
     function renderCatalog() {
+        favorites = getFavoriteSet();
         let achievedTotal = 0;
         for (const [id] of GAMEBOX_TITLES) {
             if (getRecordInfo(id).achieved) achievedTotal++;
         }
         if (summaryBadge) {
-            summaryBadge.textContent = achievedTotal > 0
-                ? `全${GAMEBOX_TITLES.length}種 · 記録達成 ${achievedTotal}`
-                : `全${GAMEBOX_TITLES.length}タイトル収録`;
+            summaryBadge.textContent = `全${GAMEBOX_TITLES.length}種 · 達成 ${achievedTotal}/${GAMEBOX_TITLES.length}`;
+        }
+        if (progressFill) {
+            const ratio = achievedTotal / GAMEBOX_TITLES.length;
+            progressFill.style.setProperty('--pasidea-progress-value', String(ratio));
         }
 
-        const featuredItems = GAMEBOX_TITLES.filter(([, , cat]) => cat === '本格');
-        const miniItems = GAMEBOX_TITLES.filter(([, , cat]) => cat !== '本格' && (!currentCategory || cat === currentCategory));
+        const matchedAll = GAMEBOX_TITLES.filter(item => matchesCategory(item) && matchesQuery(item));
+        const featuredItems = matchedAll.filter(([, , cat]) => cat === '本格');
+        const miniItems = matchedAll.filter(([, , cat]) => cat !== '本格');
 
-        const showFeatured = !currentCategory || currentCategory === '本格';
-        const showMini = currentCategory !== '本格';
+        const showFeatured = featuredItems.length > 0;
+        const showMini = miniItems.length > 0;
 
         if (featuredSection && featuredGrid) {
             featuredSection.hidden = !showFeatured;
             featuredGrid.replaceChildren();
-            if (showFeatured) {
-                for (const item of featuredItems) {
-                    featuredGrid.append(buildGameCard(item, true));
-                }
+            for (const item of featuredItems) {
+                featuredGrid.append(buildGameCard(item, true));
             }
         }
 
@@ -305,9 +442,11 @@ export function initGameBox() {
         grid.replaceChildren();
         if (showMini) {
             if (miniHeading) {
-                miniHeading.textContent = currentCategory
-                    ? `${currentCategory}ミニゲーム`
-                    : 'ミニゲームコレクション';
+                miniHeading.textContent = currentCategory === 'fav'
+                    ? 'お気に入りゲーム'
+                    : currentCategory
+                        ? `${currentCategory}ゲーム`
+                        : 'ミニゲームコレクション';
             }
             if (miniCount) {
                 miniCount.textContent = `${miniItems.length}タイトル`;
@@ -315,6 +454,10 @@ export function initGameBox() {
             for (const item of miniItems) {
                 grid.append(buildGameCard(item, false));
             }
+        }
+
+        if (emptyEl) {
+            emptyEl.hidden = showFeatured || showMini;
         }
     }
 
@@ -330,30 +473,69 @@ export function initGameBox() {
                 b.setAttribute('aria-selected', String(i === idx));
             });
             renderCatalog();
-            animateSlideSwitch(nextCat === '本格' && featuredGrid ? featuredGrid : grid, dir);
+            const targetAnim = nextCat === '本格' && featuredGrid ? featuredGrid : grid;
+            animateSlideSwitch(targetAnim, dir);
         });
     });
+
+    searchInput?.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        renderCatalog();
+    });
+
+    rulesBtn?.addEventListener('click', () => {
+        if (!rulesPanel) return;
+        const nextOpen = rulesPanel.hidden;
+        rulesPanel.hidden = !nextOpen;
+        rulesBtn.setAttribute('aria-expanded', String(nextOpen));
+    });
+    document.getElementById('game-rules-close')?.addEventListener('click', () => {
+        if (rulesPanel) rulesPanel.hidden = true;
+        rulesBtn?.setAttribute('aria-expanded', 'false');
+    });
+
+    back?.addEventListener('click', () => showCatalog());
 
     document.addEventListener('lifetop:gamestats', () => {
         if (!catalog.hidden) renderCatalog();
     });
 
-    launch.addEventListener('click', () => {
-        if (dialog.open) return;
-        renderCatalog();
-        dialog.classList.add('active');
-        dialog.showModal();
-        (catButtons[0] || close)?.focus({ preventScroll: true });
+    document.addEventListener('lifetop:view-changed', (e) => {
+        if (e.detail?.view === 'games') {
+            const requestedGame = e.detail?.options?.gameId;
+            if (requestedGame) {
+                const found = GAMEBOX_TITLES.find(([id]) => id === requestedGame);
+                if (found) {
+                    openGame(found[0], found[1], found[2], null);
+                    return;
+                }
+            }
+            if (!play.hidden) return;
+            renderCatalog();
+            updateResumeButton();
+        }
     });
-    close?.addEventListener('click', () => dialog.close());
-    back?.addEventListener('click', () => showCatalog());
-    dialog.addEventListener('close', () => {
-        showCatalog({ restoreFocus: false, animate: false });
-        dialog.classList.remove('active');
-        launch.focus({ preventScroll: true });
+
+    // Global helper for Integrated Search & external shortcuts
+    globalThis.window.openGameBoxGame = (gameId) => {
+        if (typeof globalThis.window.switchAppView === 'function') {
+            globalThis.window.switchAppView('games', { gameId });
+        }
+        if (gameId) {
+            const found = GAMEBOX_TITLES.find(([id]) => id === gameId);
+            if (found) openGame(found[0], found[1], found[2], null);
+        } else {
+            showCatalog({ restoreFocus: false, animate: false });
+        }
+    };
+
+    const legacyLaunch = document.getElementById('gamebox-launch');
+    legacyLaunch?.addEventListener('click', () => {
+        globalThis.window.switchAppView?.('games');
     });
 
     initOrbitRelay();
+    updateResumeButton();
     renderCatalog();
 }
 
@@ -369,7 +551,8 @@ function initOrbitRelay() {
     const stageTabs = document.getElementById('orbit-stage-tabs');
     if (!board) return;
 
-    let progress = readJson(ORBIT_SAVE_KEY, { cleared: {} });
+    const rawProg = readJson(ORBIT_SAVE_KEY, { cleared: {} });
+    let progress = rawProg && typeof rawProg === 'object' ? rawProg : { cleared: {} };
     if (!progress.cleared || typeof progress.cleared !== 'object') progress = { cleared: {} };
 
     let stageIndex = 0;

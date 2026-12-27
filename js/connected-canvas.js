@@ -279,26 +279,25 @@ async function handle(a,id){
  if(a==='flow-discard'){flowDraft=null;return render();}
  if(a==='flow-run')return runFlow(id);if(a==='flow-delete'){if(await confirmDialog({title:'フローを削除しますか？',message:'選択したフローを削除します。この操作は取り消せません。',confirmLabel:'削除する',danger:true}))return mutate(s=>s.flows=s.flows.filter(f=>f.id!==id));return;}
  if(a==='result-feature')return openPanel(id);
- if(a==='result-memo'){await appLifecycle?.close();window.switchUtilityTab?.('memo');($('memo-editor')||$('memo-area'))?.focus();return;}
+ if(a==='result-memo'){await appLifecycle?.close();window.switchAppView?.('memo',{focusId:'keep-search-input'});return;}
  if(a==='result-bookmark'){const url=new URL(id);if(!['https:','http:'].includes(url.protocol))throw Error('このURLは開けません。');window.open(url.href,'_blank','noopener,noreferrer');return;}
- if(a==='result-bm-folder'){await appLifecycle?.close();window.switchBookmarkTab?.('ブックマーク');window.openBookmarkFolder?.(id);$('quick-bookmarks-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
- if(a==='result-bm-cat'){await appLifecycle?.close();window.switchBookmarkTab?.(id);$('quick-bookmarks-card')?.scrollIntoView({behavior:'smooth',block:'nearest'});return;}
+ if(a==='result-bm-folder'){await appLifecycle?.close();window.switchAppView?.('home');window.switchBookmarkTab?.('ブックマーク');window.openBookmarkFolder?.(id);return;}
+ if(a==='result-bm-cat'){await appLifecycle?.close();window.switchAppView?.('home');window.switchBookmarkTab?.(id);return;}
  if(a==='result-game'){
   await appLifecycle?.close();
-  $('gamebox-launch')?.click();
-  setTimeout(()=>{document.querySelector(`#game-modal [data-game-id="${CSS.escape(id)}"]`)?.click();},30);
+  window.openGameBoxGame?.(id);
   return;
  }
  if(a==='result-tool'){
-  if(id==='calendar')return openPanel('calendar');
-  if(id==='add-task')return editTask('');
-  if(id==='add-event')return editEvent('');
+  if(id==='calendar'){await appLifecycle?.close();window.switchAppView?.('schedule');return;}
+  if(id==='add-task'){await appLifecycle?.close();window.switchAppView?.('schedule',{focusId:'todo-input'});return;}
+  if(id==='add-event'){await appLifecycle?.close();window.switchAppView?.('schedule');window.openScheduleEventDialog?.();return;}
   await appLifecycle?.close();
-  if(id==='timer'){window.switchUtilityTab?.('clock');window.switchClockToolTab?.('timer');return;}
-  if(id==='stopwatch'){window.switchUtilityTab?.('clock');window.switchClockToolTab?.('stopwatch');return;}
-  if(id==='add-bookmark'){window.openBookmarkDialog?.('link');return;}
-  if(id==='add-folder'){window.openFolderDialog?.();return;}
-  if(id==='gamebox'){$('gamebox-launch')?.click();return;}
+  if(id==='timer'){window.switchAppView?.('clock');window.switchClockToolTab?.('timer');return;}
+  if(id==='stopwatch'){window.switchAppView?.('clock');window.switchClockToolTab?.('stopwatch');return;}
+  if(id==='add-bookmark'){window.switchAppView?.('home');window.openBookmarkDialog?.('link');return;}
+  if(id==='add-folder'){window.switchAppView?.('home');window.openFolderDialog?.();return;}
+  if(id==='gamebox'){window.openGameBoxGame?.('');return;}
   if(id==='stability'){$('stability-check-open')?.click();return;}
   const openQuickCat=cat=>{
    if(!$('settings-panel')?.classList.contains('active'))window.toggleSettings?.();
@@ -320,7 +319,7 @@ export async function initCanvas(){
  initHomeSummary();
  document.addEventListener('lifetop:calendar-open',()=>{if(state)openPanel('calendar');else{calendarOpenRequested=true;status('カレンダーを読み込んでいます。');}});
  let section;
- section=document.createElement('section');section.className='cc-home ui-scope';section.innerHTML=`<p id="cc-notice" role="status" hidden></p><p id="cc-status" role="status" aria-live="polite"></p>`;document.querySelector('.dashboard-grid').before(section);
+ section=document.createElement('section');section.className='cc-home ui-scope';section.hidden=true;section.innerHTML=`<p id="cc-notice" role="status" hidden></p><p id="cc-status" role="status" aria-live="polite"></p>`;const hostAnchor=document.getElementById('main-content');hostAnchor?.prepend(section);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-cc]');if(!b)return;e.preventDefault();if(b.dataset.cc==='access-home'){document.querySelector('.bookmark-card')?.scrollIntoView({behavior:'auto'});return;}b.disabled=true;Promise.resolve(handle(b.dataset.cc,b.dataset.id)).catch(error=>status(error.message,true)).finally(()=>b.disabled=false);});
  document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const menu=document.querySelector('.cc-row-menu[open]');if(menu){e.preventDefault();e.stopImmediatePropagation();menu.open=false;menu.querySelector('summary').focus();}},true);
  document.addEventListener('toggle',e=>{const menu=e.target;if(!menu.matches?.('.cc-row-menu')||!menu.open)return;document.querySelectorAll('.cc-row-menu[open]').forEach(other=>{if(other!==menu)other.open=false;});const popup=menu.querySelector('.cc-menu-content'),box=menu.querySelector('summary').getBoundingClientRect();popup.style.position='fixed';popup.style.left=Math.max(8,Math.min(box.right-216,innerWidth-224))+'px';popup.style.right='auto';popup.style.top=Math.min(box.bottom+4,innerHeight-popup.offsetHeight-8)+'px';},true);

@@ -186,11 +186,11 @@ function initSettingsCategories() {
     if (releaseNotes) body.append(releaseNotes);
 
     const adaptiveSection = document.createElement('section');
-    adaptiveSection.className = 'settings-section loom-weave pasidea-card pasidea-stack';
+    adaptiveSection.className = 'settings-section loom-weave pasidea-card pasidea-glass pasidea-stack';
     adaptiveSection.innerHTML = `
         <div class="quickpanel-section-head">
-            <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> テーマと快適性</h3>
-            <p class="pasidea-caption settings-help">明暗テーマと画面全体の刺激量を切り替えます</p>
+            <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> テーマ・質感・快適性</h3>
+            <p class="pasidea-caption settings-help">PDS5 の明暗テーマ・Liquid Glass 質感・刺激抑制モードを切り替えます</p>
         </div>
         <fieldset class="pasidea-segmented" id="advanced-colorMode">
             <legend class="pasidea-label">テーマ</legend>
@@ -210,22 +210,36 @@ function initSettingsCategories() {
             </div>
         </fieldset>
 
-        <fieldset class="pasidea-segmented" id="advanced-comfort">
-            <legend class="pasidea-label">認知負荷（Comfort）</legend>
+        <fieldset class="pasidea-segmented" id="advanced-surfaceMode">
+            <legend class="pasidea-label">サーフェス質感（Surface）</legend>
             <div class="pasidea-segmented-track">
-                <label class="pasidea-segment" title="標準の彩度・物理スプリング・流光表現を有効化">
-                    <input type="radio" name="comfort" value="flow" onchange="setAdvancedSetting('comfort',this.value)">
-                    <span>Flow · 標準</span>
+                <label class="pasidea-segment" title="光学的奥行きとエッジ反射を持つ流体ガラス">
+                    <input type="radio" name="surfaceMode" value="liquid" onchange="setAdvancedSetting('surfaceMode',this.value)">
+                    <span>Liquid Glass</span>
                 </label>
-                <label class="pasidea-segment" title="補助情報のコントラストを落とし主作業領域に集中">
-                    <input type="radio" name="comfort" value="focus" onchange="setAdvancedSetting('comfort',this.value)">
-                    <span>Focus · 集中</span>
-                </label>
-                <label class="pasidea-segment" title="彩度とバネの跳ねを抑え刺激を半減">
-                    <input type="radio" name="comfort" value="quiet" onchange="setAdvancedSetting('comfort',this.value)">
-                    <span>Quiet · 静寂</span>
+                <label class="pasidea-segment" title="Material 3 標準の5段階不透明サーフェス">
+                    <input type="radio" name="surfaceMode" value="solid" onchange="setAdvancedSetting('surfaceMode',this.value)">
+                    <span>Solid</span>
                 </label>
             </div>
+        </fieldset>
+
+        <fieldset class="pasidea-choice-group" id="advanced-comfort">
+            <legend class="pasidea-label">快適性モード（Comfort）</legend>
+            <label class="pasidea-choice-card">
+                <input type="radio" name="comfort" value="standard" onchange="setAdvancedSetting('comfort',this.value)">
+                <span class="pasidea-choice-content">
+                    <strong>Standard（標準）</strong>
+                    <span class="pasidea-caption">適度な弾性・Liquid Glass・流光を使用します。</span>
+                </span>
+            </label>
+            <label class="pasidea-choice-card">
+                <input type="radio" name="comfort" value="calm" onchange="setAdvancedSetting('comfort',this.value)">
+                <span class="pasidea-choice-content">
+                    <strong>Calm（刺激抑制）</strong>
+                    <span class="pasidea-caption">透過・光沢・動きを抑え、落ち着いた不透明表示にします。</span>
+                </span>
+            </label>
         </fieldset>
     `;
 

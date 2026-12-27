@@ -29,6 +29,7 @@ export function parseBackup(text) {
     // Backups created before PDS4 or synchronization timing existed remain restorable.
     if (!Object.hasOwn(data, 'syncTiming')) data.syncTiming = DEFAULT_SETTINGS.syncTiming;
     if (!Object.hasOwn(data, 'colorCombo')) data.colorCombo = DEFAULT_SETTINGS.colorCombo;
+    if (!Object.hasOwn(data, 'surfaceMode')) data.surfaceMode = DEFAULT_SETTINGS.surfaceMode;
     if (!Object.hasOwn(data, 'density')) data.density = data.compactLayout ? 'compact' : DEFAULT_SETTINGS.density;
     if (!Object.hasOwn(data, 'comfort')) data.comfort = DEFAULT_SETTINGS.comfort;
     if (!Object.hasOwn(data, 'motionMode')) data.motionMode = data.reduceMotion ? 'reduced' : DEFAULT_SETTINGS.motionMode;
@@ -42,9 +43,10 @@ export function parseBackup(text) {
         searchEngine: ['google', 'bing', 'duckduckgo', 'yahoo'],
         syncTiming: ['every3', 'everyVisit', 'live', 'manual'],
         colorMode: ['system', 'light', 'dark'],
+        surfaceMode: ['liquid', 'solid'],
         colorCombo: [...PDS4_COMBO_IDS, ...LEGACY_COMBO_IDS],
         density: ['comfortable', 'spacious', 'compact', 'focus'],
-        comfort: ['flow', 'focus', 'quiet', 'standard', 'calm'],
+        comfort: ['standard', 'calm', 'flow', 'focus', 'quiet'],
         motionMode: ['standard', 'reduced', 'expressive']
     };
     const allowedFonts = new Set([...fontStyles.map(font => font.family), ...LEGACY_FONT_FAMILIES]);

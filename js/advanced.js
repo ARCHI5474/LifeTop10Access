@@ -13,13 +13,14 @@ const defaults = {
     clockShowSec: false,
     reduceMotion: false,
     motionMode: 'standard',
+    surfaceMode: 'liquid',
     searchShape: 'pill',
     searchEngine: 'google',
     textSize: 'standard',
     highContrast: false,
     compactLayout: false,
     density: 'comfortable',
-    comfort: 'flow',
+    comfort: 'standard',
     colorMode: 'system',
     showNews: true
 };
@@ -44,10 +45,14 @@ export function applyAdvancedSettings() {
             else control.value = userConfig[key];
         }
     }
-    for (const key of ['reduceMotion', 'searchEngine', 'colorMode', 'comfort', 'density', 'textSize', 'motionMode']) {
+    for (const key of ['reduceMotion', 'searchEngine', 'colorMode', 'surfaceMode', 'comfort', 'density', 'textSize', 'motionMode']) {
         const control = document.getElementById('advanced-' + key);
         if (!control) continue;
-        const currentValue = key === 'comfort' ? resolveComfortMode(userConfig.comfort) : userConfig[key];
+        const currentValue = key === 'comfort'
+            ? resolveComfortMode(userConfig.comfort)
+            : key === 'surfaceMode'
+                ? (userConfig.surfaceMode === 'solid' ? 'solid' : 'liquid')
+                : userConfig[key];
         if (control.type === 'checkbox') {
             control.checked = Boolean(currentValue);
         } else if (control.tagName === 'SELECT') {
@@ -84,11 +89,13 @@ export function setAdvancedSetting(key, value) {
         if (!Object.hasOwn(engines, value)) return;
     } else if (key === 'colorMode') {
         if (!['system', 'light', 'dark'].includes(value)) return;
+    } else if (key === 'surfaceMode') {
+        if (!['liquid', 'solid'].includes(value)) return;
     } else if (key === 'density') {
         if (!['comfortable', 'spacious', 'compact', 'focus'].includes(value)) return;
         userConfig.compactLayout = value === 'compact';
     } else if (key === 'comfort') {
-        if (!['flow', 'focus', 'quiet', 'standard', 'calm'].includes(value)) return;
+        if (!['standard', 'calm', 'flow', 'focus', 'quiet'].includes(value)) return;
         value = resolveComfortMode(value);
     } else if (key === 'motionMode') {
         if (!['standard', 'reduced', 'expressive'].includes(value)) return;

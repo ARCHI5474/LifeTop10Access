@@ -59,6 +59,11 @@ export function switchClockToolTab(tool) {
     }
 }
 
+function syncClockDockIndicator() {
+    const dot = globalThis.document?.getElementById?.('dock-dot-clock');
+    if (dot) dot.hidden = !(timerRunning || swRunning);
+}
+
 // ==========================================
 // タイマー機能
 // ==========================================
@@ -70,6 +75,26 @@ export function setTimerPreset(minutes) {
     timerRemaining = timerDuration;
     updateTimerDisplay();
     updateTimerPresets();
+}
+
+export function setCustomTimer(minutesInput, secondsInput) {
+    const mins = Math.max(0, Math.min(180, Math.floor(Number(minutesInput) || 0)));
+    const secs = Math.max(0, Math.min(59, Math.floor(Number(secondsInput) || 0)));
+    const total = mins * 60 + secs;
+    if (total <= 0) return;
+    if (timerRunning) pauseTimer();
+    stopAlarmSound();
+    timerDuration = Math.max(1, Math.min(10800, total));
+    timerRemaining = timerDuration;
+    updateTimerDisplay();
+    updateTimerPresets();
+}
+
+export function applyCustomTimerInputs() {
+    const minEl = globalThis.document?.getElementById?.('timer-custom-min');
+    const secEl = globalThis.document?.getElementById?.('timer-custom-sec');
+    if (!minEl && !secEl) return;
+    setCustomTimer(minEl?.value || 0, secEl?.value || 0);
 }
 
 export function adjustTimer(seconds) {
@@ -140,12 +165,36 @@ function updateTimerDisplay() {
     const m = Math.floor(remaining / 60);
     const s = remaining % 60;
     el.innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+    const ratio = timerDuration > 0 ? Math.max(0, Math.min(1, timerRemaining / timerDuration)) : 0;
+    const pct = ratio * 100;
+
     const bar = document.getElementById('timer-progress-bar');
     if (bar?.style) {
-        const pct = timerDuration > 0 ? Math.max(0, Math.min(100, (timerRemaining / timerDuration) * 100)) : 0;
         bar.style.width = `${pct}%`;
+        bar.style.setProperty?.('--pasidea-progress-value', String(ratio));
         bar.classList?.toggle?.('pasidea-lumina-guide', timerRunning);
     }
+
+    const ring = globalThis.document?.getElementById?.('timer-ring-arc');
+    if (ring?.style) {
+        const circumference = 2 * Math.PI * 104; // r = 104
+        ring.style.strokeDasharray = `${circumference}`;
+        ring.style.strokeDashoffset = `${circumference * (1 - ratio)}`;
+    }
+
+    const etaEl = globalThis.document?.getElementById?.('timer-eta-label');
+    if (etaEl) {
+        if (timerRunning && remaining > 0) {
+            const endDt = new Date(Date.now() + remaining * 1000);
+            etaEl.textContent = `終了予定 ${endDt.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit' })}`;
+        } else {
+            const totalMin = Math.floor(timerDuration / 60);
+            const totalSec = timerDuration % 60;
+            etaEl.textContent = totalSec > 0 ? `設定時間 ${totalMin}分${totalSec}秒` : `設定時間 ${totalMin}分`;
+        }
+    }
+    syncClockDockIndicator();
 }
 
 function updateTimerPresets() {
@@ -155,6 +204,7 @@ function updateTimerPresets() {
 }
 
 function updateTimerButtons() {
+    syncClockDockIndicator();
     const btn = document.getElementById('timer-start-btn');
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(timerRunning));
@@ -308,9 +358,16 @@ function updateSwDisplay() {
     const el = document.getElementById('stopwatch-display');
     if (!el) return;
     el.innerText = formatStopwatchTime(swElapsedTime);
+    const subEl = globalThis.document?.getElementById?.('stopwatch-current-lap');
+    if (subEl) {
+        const prevTotal = swLaps.length > 0 ? swLaps[0].totalMs : 0;
+        const curLap = Math.max(0, swElapsedTime - prevTotal);
+        subEl.textContent = `現在ラップ ${formatStopwatchTime(curLap)}`;
+    }
 }
 
 function updateSwButtons() {
+    syncClockDockIndicator();
     const btn = document.getElementById('sw-start-btn');
     if (!btn) return;
     btn.setAttribute('aria-pressed', String(swRunning));
@@ -329,28 +386,46 @@ function formatStopwatchTime(ms) {
 
 function renderLapList() {
     const container = document.getElementById('stopwatch-laps');
+    const statsStrip = globalThis.document?.getElementById?.('stopwatch-stats-strip');
     if (!container) return;
     if (swLaps.length === 0) {
         container.innerHTML = '';
+        if (statsStrip) {
+            statsStrip.innerHTML = '';
+            statsStrip.hidden = true;
+        }
         return;
     }
     let minLapMs = Infinity;
     let maxLapMs = -Infinity;
-    if (swLaps.length >= 2) {
-        for (const l of swLaps) {
-            if (l.lapMs < minLapMs) minLapMs = l.lapMs;
-            if (l.lapMs > maxLapMs) maxLapMs = l.lapMs;
-        }
+    let sumLapMs = 0;
+    for (const l of swLaps) {
+        sumLapMs += l.lapMs;
+        if (l.lapMs < minLapMs) minLapMs = l.lapMs;
+        if (l.lapMs > maxLapMs) maxLapMs = l.lapMs;
+    }
+    if (statsStrip) {
+        const avgMs = sumLapMs / swLaps.length;
+        statsStrip.hidden = false;
+        statsStrip.innerHTML = `
+            <div class="pds5-sw-stat"><span class="pasidea-caption">記録数</span><strong class="pasidea-number">${swLaps.length}回</strong></div>
+            <div class="pds5-sw-stat"><span class="pasidea-caption">最速ラップ</span><strong class="pasidea-number">${formatStopwatchTime(minLapMs)}</strong></div>
+            <div class="pds5-sw-stat"><span class="pasidea-caption">平均ラップ</span><strong class="pasidea-number">${formatStopwatchTime(avgMs)}</strong></div>
+        `;
     }
     container.innerHTML = swLaps.map(lap => {
         const isBest = swLaps.length >= 2 && lap.lapMs === minLapMs;
         const isSlowest = swLaps.length >= 2 && lap.lapMs === maxLapMs && minLapMs !== maxLapMs;
-        const badge = isBest ? '<span class="lap-badge best">最速</span>' : isSlowest ? '<span class="lap-badge slow">最遅</span>' : '';
+        const badge = isBest
+            ? '<span class="pasidea-badge pasidea-badge-success lap-badge best">最速</span>'
+            : isSlowest
+                ? '<span class="pasidea-badge pasidea-badge-warning lap-badge slow">最遅</span>'
+                : '';
         return `
         <div class="sw-lap-item ${isBest ? 'is-best-lap' : ''} ${isSlowest ? 'is-slow-lap' : ''}">
             <span class="lap-num">ラップ ${lap.num} ${badge}</span>
-            <span class="lap-split">${formatStopwatchTime(lap.lapMs)}</span>
-            <span class="lap-total">${formatStopwatchTime(lap.totalMs)}</span>
+            <span class="lap-split pasidea-number">${formatStopwatchTime(lap.lapMs)}</span>
+            <span class="lap-total pasidea-number">${formatStopwatchTime(lap.totalMs)}</span>
         </div>
     `;
     }).join('');

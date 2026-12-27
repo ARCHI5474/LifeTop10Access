@@ -1,9 +1,10 @@
 <!DOCTYPE html>
+<html lang="ja" data-theme="system" data-combo="aether-blue" data-surface="liquid" data-density="comfortable" data-comfort="standard">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LifeTop10 LTS Access</title>
-    <meta name="description" content="Google検索、よく使うサイト、タスク、メモ、時計をひとつに。毎日に役立つスタートページ、LifeTop。">
+    <meta name="description" content="Google検索、よく使うサイト、予定・タスク、Keepメモ、時計、GameBoxをひとつに。迷わない、透き通るUI — LifeTop。">
     <link rel="icon" type="image/png" href="icons/icon-192.png">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
     <script>
@@ -16,32 +17,30 @@
                 var theme = setting === 'system'
                     ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
                     : setting;
-                var seedMap = {
-                    'cobalt-silk': 'cobalt', 'emerald-dew': 'emerald', 'coral-bloom': 'coral',
-                    'iris-velvet': 'iris', 'amber-honey': 'amber', 'sakura-quartz': 'sakura',
-                    'glacier-cyan': 'glacier', 'graphite-ink': 'graphite',
-                    cobalt: 'cobalt', emerald: 'emerald', coral: 'coral', iris: 'iris',
-                    amber: 'amber', sakura: 'sakura', glacier: 'glacier', graphite: 'graphite',
-                    'blue-breeze': 'cobalt', 'forest-calm': 'emerald', 'sand-milk': 'amber',
-                    'lavender-mist': 'iris', 'slate-modern': 'graphite',
-                    blue: 'cobalt', forest: 'emerald', sand: 'amber', lavender: 'iris', slate: 'graphite'
-                };
                 var comboMap = {
-                    cobalt: 'cobalt-silk', emerald: 'emerald-dew', coral: 'coral-bloom',
-                    iris: 'iris-velvet', amber: 'amber-honey', sakura: 'sakura-quartz',
-                    glacier: 'glacier-cyan', graphite: 'graphite-ink'
+                    'aether-blue': 'aether-blue',
+                    'verbena-sage': 'verbena-sage',
+                    'terracotta-warm': 'terracotta-warm',
+                    'iris-prism': 'iris-prism',
+                    'obsidian-slate': 'obsidian-slate',
+                    aether: 'aether-blue', verbena: 'verbena-sage', terracotta: 'terracotta-warm',
+                    iris: 'iris-prism', obsidian: 'obsidian-slate',
+                    'cobalt-silk': 'aether-blue', 'glacier-cyan': 'aether-blue', 'blue-breeze': 'aether-blue', cobalt: 'aether-blue', blue: 'aether-blue', glacier: 'aether-blue',
+                    'emerald-dew': 'verbena-sage', 'forest-calm': 'verbena-sage', emerald: 'verbena-sage', forest: 'verbena-sage',
+                    'coral-bloom': 'terracotta-warm', 'amber-honey': 'terracotta-warm', 'sand-milk': 'terracotta-warm', coral: 'terracotta-warm', amber: 'terracotta-warm', sand: 'terracotta-warm',
+                    'iris-velvet': 'iris-prism', 'sakura-quartz': 'iris-prism', 'lavender-mist': 'iris-prism', sakura: 'iris-prism', lavender: 'iris-prism',
+                    'graphite-ink': 'obsidian-slate', 'slate-modern': 'obsidian-slate', graphite: 'obsidian-slate', slate: 'obsidian-slate'
                 };
-                var seed = seedMap[cfg.seed || cfg.colorCombo] || 'cobalt';
-                var comfort = cfg.comfort === 'focus'
-                    ? 'focus'
-                    : (cfg.comfort === 'quiet' || cfg.comfort === 'calm') ? 'quiet' : 'flow';
+                var combo = comboMap[cfg.colorCombo || cfg.seed] || 'aether-blue';
+                var surface = cfg.surfaceMode === 'solid' ? 'solid' : 'liquid';
+                var comfort = (cfg.comfort === 'calm' || cfg.comfort === 'quiet') ? 'calm' : 'standard';
                 var osReduced = Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
                 var isReduced = Boolean(osReduced || cfg.reduceMotion === true || cfg.motionMode === 'reduced');
                 root.dataset.theme = theme;
                 root.dataset.themeSetting = setting;
                 root.dataset.colorMode = theme;
-                root.dataset.seed = seed;
-                root.dataset.combo = comboMap[seed] || 'cobalt-silk';
+                root.dataset.combo = combo;
+                root.dataset.surface = surface;
                 root.dataset.density = ['comfortable', 'spacious', 'compact', 'focus'].includes(cfg.density)
                     ? cfg.density
                     : (cfg.compactLayout ? 'compact' : 'comfortable');
@@ -53,12 +52,18 @@
         })();
     </script>
     <link rel="preload" href="icons/material/material-symbols-outlined.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="css/pasidea-loom-1.0.css?v=1.0.0">
-    <link rel="stylesheet" href="css/style.css?v=loom1">
-    <link rel="stylesheet" href="css/35-unified-ui.css?v=loom1">
-    <link rel="stylesheet" href="css/gamebox-plus.css?v=loom1">
+    <link rel="stylesheet" href="css/pasidea-5.0.css?v=5.0.1">
+    <link rel="stylesheet" href="css/style.css?v=pds5.1">
+    <link rel="stylesheet" href="css/35-unified-ui.css?v=pds5.1">
+    <link rel="stylesheet" href="css/gamebox-plus.css?v=pds5.1">
+    <link rel="stylesheet" href="css/pds5-app.css?v=5.0.1">
 </head>
-<body id="top" class="ui-system ui-scope">
+<body id="top" class="ui-system ui-scope" data-active-view="home">
+<div class="pasidea-ambient-canvas" aria-hidden="true">
+    <div class="pasidea-orb pasidea-orb-1"></div>
+    <div class="pasidea-orb pasidea-orb-2"></div>
+</div>
+
 <a class="loom-skip-link pasidea-skip-link" href="#main-content">メインコンテンツへ移動</a>
 
 <!-- 起動時のブランドシーケンス -->
@@ -72,20 +77,24 @@
             <div class="loading-emblem"><img class="loading-icon" src="icons/icon-192.png" alt="" width="64" height="64" decoding="async"></div>
         </div>
         <span class="loading-logo">LifeTop<span class="loading-logo-dot" aria-hidden="true">.</span></span>
-        <p class="loading-tagline">全部ここで。</p>
+        <p class="loading-tagline">迷わない、透き通るUI。</p>
         <div class="loading-status"><span class="loading-status-dot" aria-hidden="true"></span><span class="loading-label">あなたのスタートページを準備しています</span></div>
-        <p class="loading-release">LifeTop10 LTS Access · Pasidea Loom 1.0</p>
+        <p class="loading-release">LifeTop10 LTS Access · Pasidea DesignSystem 5.0</p>
     </div>
 </div>
 
 <!-- 背景のオーバーレイ -->
 <div class="bg-overlay" id="bg-overlay"></div>
 
-<!-- ヘッダーエリア：Pasidea Loom Topbar -->
+<!-- ヘッダーエリア：Pasidea DesignSystem 5.0 Topbar -->
 <header class="loom-topbar pasidea-topbar dashboard-header">
     <div class="loom-topbar-inner pasidea-topbar-inner">
         <div class="header-left pasidea-actions">
-            <button type="button" class="loom-button pasidea-button pasidea-button-outline user-badge" data-variant="outline" id="user-badge" onclick="openUsernameSettings()" title="ユーザープロフィールを開く" aria-label="ユーザープロフィールを開く">
+            <a href="#home" class="pds5-brand-lockup" onclick="event.preventDefault(); switchAppView('home')">
+                <img src="icons/icon-192.png" alt="" width="28" height="28" class="pds5-brand-logo" decoding="async">
+                <strong class="pasidea-brand-title">LifeTop</strong>
+            </a>
+            <button type="button" class="loom-button pasidea-button pasidea-button-outline pasidea-ripple-host user-badge" data-variant="outline" id="user-badge" onclick="openUsernameSettings()" title="ユーザープロフィールを開く" aria-label="ユーザープロフィールを開く">
                 <span class="loom-button-face pasidea-button-face">
                     <span class="user-avatar" aria-hidden="true">
                         <span class="material-symbols-outlined">person</span>
@@ -95,14 +104,14 @@
             </button>
         </div>
         <div class="header-right pasidea-actions">
-            <button type="button" class="loom-button pasidea-button pasidea-button-secondary gamebox-launch" data-variant="subtle" id="gamebox-launch" aria-haspopup="dialog" aria-controls="game-modal">
+            <button type="button" class="loom-button pasidea-button pasidea-button-secondary pasidea-ripple-host pds5-smart-search-btn" data-cc="panel" data-id="search" title="統合検索 (Ctrl + K)" aria-label="統合検索を開く">
                 <span class="loom-button-face pasidea-button-face">
-                    <span class="material-symbols-outlined" aria-hidden="true">sports_esports</span>
-                    <span>GameBox +</span>
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <span class="pds5-topbar-btn-label">統合検索</span>
+                    <kbd class="pds5-kbd-pill" aria-hidden="true">Ctrl K</kbd>
                 </span>
             </button>
-            <!-- 設定トリガー -->
-            <button type="button" class="loom-icon-button pasidea-icon-button icon-btn" onclick="toggleSettings()" title="Quickパネル" aria-label="Quickパネル" aria-controls="settings-panel" aria-expanded="false">
+            <button type="button" class="loom-icon-button pasidea-icon-button pasidea-ripple-host icon-btn" onclick="toggleSettings()" title="Quickパネル（設定）" aria-label="Quickパネル" aria-controls="settings-panel" aria-expanded="false">
                 <span class="loom-button-face pasidea-button-face">
                     <span class="material-symbols-outlined" aria-hidden="true">settings</span>
                 </span>
@@ -113,324 +122,51 @@
 
 <div class="modal-overlay" id="settings-overlay" onclick="toggleSettings()"></div>
 
-<dialog class="game-modal gamebox-plus loom-float" id="game-modal" aria-labelledby="game-modal-title">
-    <div class="game-modal-card gamebox-shell">
-        <header class="gamebox-bar">
-            <div class="gamebox-brand">
-                <button type="button" class="pasidea-button pasidea-button-secondary gamebox-back-btn" id="gamebox-back" hidden>
-                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>一覧へ</span></span>
-                </button>
-                <span class="gamebox-brand-mark" id="gamebox-brand-mark" aria-hidden="true">
-                    <span class="material-symbols-outlined">sports_esports</span>
-                </span>
-                <div class="gamebox-title-stack">
-                    <h2 id="game-modal-title" class="pasidea-title">GameBox <span>+</span></h2>
-                </div>
-                <span id="gamebox-active-badge" class="pasidea-badge pasidea-badge-primary gamebox-active-badge" hidden></span>
-                <span id="gamebox-summary-badge" class="loom-badge loom-badge-accent gamebox-summary-badge">全12種</span>
-            </div>
-            <div class="gamebox-bar-actions">
-                <button type="button" class="pasidea-button pasidea-button-outline gamebox-rules-btn" id="gamebox-rules-btn" popovertarget="game-rules" hidden>
-                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">info</span><span>遊び方</span></span>
-                </button>
-                <button type="button" class="pasidea-icon-button icon-btn" id="gamebox-close" aria-label="閉じる">
-                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
-                </button>
-            </div>
-        </header>
-        <section id="gamebox-catalog" class="gamebox-catalog" aria-label="ゲーム一覧">
-            <div class="gamebox-hero-banner">
-                <div class="gamebox-hero-copy">
-                    <span class="gamebox-eyebrow">OFFLINE ARCADE &amp; BOARD SUITE</span>
-                    <h3 class="gamebox-hero-heading">本格ゲーム2種と10の定番ミニゲーム</h3>
-                    <p class="gamebox-hero-sub">通信不要・自動ハイスコア保存。じっくり思考するフルルール対局から短時間リフレッシュまで。</p>
-                </div>
-                <div class="gamebox-filter-tabs pasidea-segmented-track" id="gamebox-category-tabs" role="tablist" aria-label="ジャンル">
-                    <button type="button" class="gamebox-filter-btn pasidea-segment active" data-game-cat="" role="tab" aria-selected="true">すべて</button>
-                    <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="本格" role="tab" aria-selected="false">本格</button>
-                    <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="パズル" role="tab" aria-selected="false">パズル</button>
-                    <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="ボード" role="tab" aria-selected="false">ボード</button>
-                    <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="アクション" role="tab" aria-selected="false">アクション</button>
-                </div>
-            </div>
+<!-- ==========================================================================
+     メインワークスペース（5画面：ホーム / 予定 / メモ / 時計 / ゲーム）
+     ========================================================================== -->
+<main id="main-content" class="pasidea-page-container dashboard-content pds5-main-workspace">
 
-            <div id="gamebox-featured-section" class="gamebox-section">
-                <div class="gamebox-section-head">
-                    <h3 class="gamebox-section-title">本格ゲーム</h3>
-                    <span class="gamebox-section-caption">フルルール実装 · AI思考エンジン &amp; 一意解パズル</span>
-                </div>
-                <div id="gamebox-featured-grid" class="gamebox-featured-grid"></div>
-            </div>
-
-            <div id="gamebox-mini-section" class="gamebox-section">
-                <div class="gamebox-section-head">
-                    <h3 class="gamebox-section-title" id="gamebox-mini-heading">ミニゲームコレクション</h3>
-                    <span class="gamebox-section-caption" id="gamebox-mini-count">10タイトル</span>
-                </div>
-                <div id="gamebox-grid" class="gamebox-grid"></div>
-            </div>
-        </section>
-        <section id="gamebox-play" class="gamebox-play" aria-labelledby="gamebox-game-name" hidden>
-            <h3 id="gamebox-game-name" class="pasidea-sr-only" tabindex="-1"></h3>
-            <div id="game-rules" popover class="game-rules">
-                <h3 class="pasidea-heading">遊び方</h3>
-                <p id="game-rules-text" class="pasidea-body"></p>
-                <button type="button" class="pasidea-button pasidea-button-secondary tonal-btn" popovertarget="game-rules" popovertargetaction="hide">
-                    <span class="pasidea-button-face">閉じる</span>
-                </button>
-            </div>
-            <div class="game-modal-body">
-                <div data-extra-games></div>
-                <section class="game-pane" data-game-pane="orbit" hidden>
-                    <div class="game-layout">
-                        <div class="game-stage-wrap"><div id="orbit-board" role="group" aria-label="軌道リレーの盤面"></div></div>
-                        <div class="game-sidebar">
-                            <div class="game-stats-grid">
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">STAGE</span>
-                                    <strong class="game-stat-val pasidea-number" id="orbit-stage-num">1 / 5</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">STEPS</span>
-                                    <strong class="game-stat-val pasidea-number" id="orbit-steps">0</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">TARGET</span>
-                                    <strong class="game-stat-val pasidea-number" id="orbit-par">12手</strong>
-                                </div>
-                            </div>
-                            <div class="game-option-group">
-                                <span class="game-option-label pasidea-label">ステージ選択</span>
-                                <div class="game-segmented pasidea-segmented-track" id="orbit-stage-tabs"></div>
-                            </div>
-                            <p id="orbit-status" class="game-status-banner pasidea-caption" role="status"></p>
-                            <div class="game-action-row pasidea-actions">
-                                <button type="button" class="pasidea-button pasidea-button-primary" id="orbit-next" hidden><span class="pasidea-button-face">次のステージ</span></button>
-                                <button type="button" class="pasidea-button pasidea-button-secondary tonal-btn" id="orbit-undo"><span class="pasidea-button-face">1手戻す</span></button>
-                                <button type="button" class="pasidea-button pasidea-button-outline tonal-btn" id="orbit-reset"><span class="pasidea-button-face">最初から</span></button>
-                            </div>
-                        </div>
+    <!-- ======================================================================
+         1. ホーム画面：日時表示 + Google検索枠 + Quickアクセス
+         ====================================================================== -->
+    <section id="view-home" class="pds5-view is-active-view" data-app-view="home" aria-label="ホーム">
+        <div class="pds5-view-stack">
+            <!-- 日時表示 & Google検索枠 -->
+            <section class="hero-section pds5-home-hero pasidea-card pasidea-glass" aria-label="日時とGoogle検索">
+                <div class="hero-copy pds5-hero-datetime">
+                    <div class="hero-meta-row">
+                        <div id="date-display" class="pasidea-badge pasidea-badge-primary hero-date-pill pasidea-number">2026年12月28日 (月)</div>
+                        <div id="greeting" class="pasidea-title">ようこそ</div>
                     </div>
-                </section>
-                <!-- 1. ヘビゲーム (Snake) -->
-                <div class="game-pane active" data-game-pane="snake" role="tabpanel">
-                    <div class="game-layout">
-                        <div class="game-stage-wrap snake-stage-wrap">
-                            <canvas id="snake-canvas" tabindex="0" aria-describedby="snake-status-msg" width="520" height="520" aria-label="ヘビゲーム画面"></canvas>
-                        </div>
-                        <div class="game-sidebar">
-                            <div class="game-stats-grid">
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">SCORE</span>
-                                    <strong class="game-stat-val pasidea-number" id="snake-score">0</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">BEST</span>
-                                    <strong class="game-stat-val pasidea-number" id="snake-best">0</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">LENGTH</span>
-                                    <strong class="game-stat-val pasidea-number" id="snake-length">3</strong>
-                                </div>
-                            </div>
-
-                            <div class="game-option-group">
-                                <span class="game-option-label pasidea-label">モード選択</span>
-                                <div class="game-segmented pasidea-segmented-track">
-                                    <button type="button" class="game-seg-btn pasidea-segment active" data-snake-mode="normal" aria-pressed="true" onclick="setSnakeMode('normal')">ノーマル</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-snake-mode="fast" aria-pressed="false" onclick="setSnakeMode('fast')">高速</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-snake-mode="portal" aria-pressed="false" onclick="setSnakeMode('portal')">壁ワープ</button>
-                                </div>
-                            </div>
-
-                            <div class="game-action-row pasidea-actions">
-                                <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" id="snake-start-btn" onclick="startOrToggleSnake()">
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>
-                                </button>
-                                <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" onclick="restartSnakeGame()" title="最初からやり直す">
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> リセット</span>
-                                </button>
-                            </div>
-
-                            <!-- タッチ＆マウス用十字コントローラー -->
-                            <div class="snake-dpad" aria-label="方向コントローラー">
-                                <button type="button" class="dpad-btn up" onclick="setSnakeDirection('up')" aria-label="上へ"><span class="material-symbols-outlined">keyboard_arrow_up</span></button>
-                                <button type="button" class="dpad-btn left" onclick="setSnakeDirection('left')" aria-label="左へ"><span class="material-symbols-outlined">keyboard_arrow_left</span></button>
-                                <button type="button" class="dpad-btn right" onclick="setSnakeDirection('right')" aria-label="右へ"><span class="material-symbols-outlined">keyboard_arrow_right</span></button>
-                                <button type="button" class="dpad-btn down" onclick="setSnakeDirection('down')" aria-label="下へ"><span class="material-symbols-outlined">keyboard_arrow_down</span></button>
-                            </div>
-
-                            <p class="game-status-banner pasidea-caption" id="snake-status-msg" role="status">スタートまたは方向キーを押して開始</p>
-                        </div>
+                    <div id="clock-container">
+                        <div id="clock" class="loom-tabular pasidea-number">00:00</div>
+                        <div id="clock-sec" class="loom-tabular pasidea-number">00</div>
                     </div>
                 </div>
 
-                <!-- 2. スライドパズル (Sliding Puzzle) -->
-                <div class="game-pane" data-game-pane="puzzle" role="tabpanel" hidden>
-                    <div class="game-layout">
-                        <div class="game-stage-wrap puzzle-stage-wrap">
-                            <div class="puzzle-board" id="puzzle-board" tabindex="0" role="group" aria-label="スライドパズル盤面"></div>
-                        </div>
-                        <div class="game-sidebar">
-                            <div class="game-stats-grid">
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">MOVES</span>
-                                    <strong class="game-stat-val pasidea-number" id="puzzle-moves">0手</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">TIME</span>
-                                    <strong class="game-stat-val pasidea-number" id="puzzle-time">00:00</strong>
-                                </div>
-                                <div class="game-stat-box">
-                                    <span class="game-stat-label pasidea-caption">BEST</span>
-                                    <strong class="game-stat-val pasidea-number" id="puzzle-best">未記録</strong>
-                                </div>
-                            </div>
-
-                            <div class="game-option-group">
-                                <span class="game-option-label pasidea-label">難易度（盤面サイズ）</span>
-                                <div class="game-segmented pasidea-segmented-track">
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-puzzle-size="3" aria-pressed="false" onclick="setPuzzleSize(3)">3×3 (8)</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment active" data-puzzle-size="4" aria-pressed="true" onclick="setPuzzleSize(4)">4×4 (15)</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-puzzle-size="5" aria-pressed="false" onclick="setPuzzleSize(5)">5×5 (24)</button>
-                                </div>
-                            </div>
-
-                            <div class="game-action-row pasidea-actions">
-                                <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" onclick="initPuzzleBoard()">
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">shuffle</span> シャッフル</span>
-                                </button>
-                                <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" onclick="showPuzzleHint()">
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> ヒント</span>
-                                </button>
-                            </div>
-
-                            <div class="puzzle-progress-wrap">
-                                <div class="puzzle-progress-meta pasidea-caption">
-                                    <span>整列率</span>
-                                    <strong id="puzzle-progress-label" class="pasidea-number">0%</strong>
-                                </div>
-                                <div class="pasidea-progress" aria-hidden="true">
-                                    <div class="pasidea-progress-bar" id="puzzle-progress-bar" style="width: 0%;"></div>
-                                </div>
-                            </div>
-
-                            <p class="game-status-banner pasidea-caption" id="puzzle-status-msg" role="status">タイルをタップしてスライド</p>
-                        </div>
+                <div class="hero-action-dock pds5-hero-search-wrap">
+                    <div class="search-container">
+                        <form action="https://www.google.com/search" method="get" class="search-form" id="search-form">
+                            <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+                            <input id="search-input" type="search" name="q" class="search-bar" placeholder="Googleで検索" aria-label="検索キーワード" autocomplete="off">
+                            <kbd class="search-key-hint" aria-hidden="true" title="/ キーで検索にフォーカス">/</kbd>
+                            <button type="button" id="search-clear-btn" class="loom-icon-button pasidea-icon-button search-clear-btn close-action" aria-label="検索キーワードをクリア" title="クリア" hidden>
+                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
+                            </button>
+                            <button type="submit" class="loom-button pasidea-button pasidea-button-primary search-button" aria-label="Googleで検索">
+                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
+                            </button>
+                        </form>
                     </div>
                 </div>
+            </section>
 
-                <!-- 3. オセロ (Othello / Reversi) -->
-                <div class="game-pane" data-game-pane="othello" role="tabpanel" hidden>
-                    <div class="game-layout">
-                        <div class="game-stage-wrap othello-stage-wrap">
-                            <div class="othello-board" id="othello-board" tabindex="0" role="group" aria-label="オセロ盤面"></div>
-                        </div>
-                        <div class="game-sidebar">
-                            <div class="othello-score-card">
-                                <div class="othello-score-side">
-                                    <span class="othello-disc-icon disc-black"></span>
-                                    <div>
-                                        <span class="game-stat-label pasidea-caption">黒（先手）</span>
-                                        <strong class="game-stat-val pasidea-number" id="othello-black-count">2</strong>
-                                    </div>
-                                </div>
-                                <div class="othello-score-side">
-                                    <span class="othello-disc-icon disc-white"></span>
-                                    <div>
-                                        <span class="game-stat-label pasidea-caption">白（後手）</span>
-                                        <strong class="game-stat-val pasidea-number" id="othello-white-count">2</strong>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="othello-ratio-bar pasidea-progress" aria-hidden="true">
-                                <div class="othello-ratio-fill pasidea-progress-bar" id="othello-ratio-fill" style="width: 50%;"></div>
-                            </div>
-
-                            <div class="game-option-group">
-                                <span class="game-option-label pasidea-label">対戦モード・AI強さ</span>
-                                <div class="game-segmented pasidea-segmented-track">
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="easy" aria-pressed="false" onclick="setOthelloMode('easy')">よわい</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment active" data-othello-mode="normal" aria-pressed="true" onclick="setOthelloMode('normal')">ふつう</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="hard" aria-pressed="false" onclick="setOthelloMode('hard')">つよい</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="2p" aria-pressed="false" onclick="setOthelloMode('2p')">2人対戦</button>
-                                </div>
-                            </div>
-
-                            <div class="game-option-group">
-                                <span class="game-option-label pasidea-label">あなたの手番（AI対戦時）</span>
-                                <div class="game-segmented pasidea-segmented-track">
-                                    <button type="button" class="game-seg-btn pasidea-segment active" data-othello-color="1" aria-pressed="true" onclick="setOthelloPlayerColor(1)">黒（先手）</button>
-                                    <button type="button" class="game-seg-btn pasidea-segment" data-othello-color="-1" aria-pressed="false" onclick="setOthelloPlayerColor(-1)">白（後手）</button>
-                                </div>
-                            </div>
-
-                            <div class="game-action-row pasidea-actions">
-                                <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" onclick="initOthelloGame()">
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> 新規対局</span>
-                                </button>
-                                <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" id="othello-undo-btn" onclick="undoOthelloMove()" disabled>
-                                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">undo</span> 待った</span>
-                                </button>
-                            </div>
-
-                            <div class="game-record-line pasidea-caption">
-                                <span>AI通算戦績:</span>
-                                <strong id="othello-record">0勝 0敗 0分</strong>
-                            </div>
-
-                            <p class="game-status-banner pasidea-caption" id="othello-status-msg" role="status">黒の番 — 置ける場所に裏返せる枚数が表示されます</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </div>
-</dialog>
-
-<!-- メインダッシュボード：Pasidea Loom 1.0 Bento Workspace -->
-<main id="main-content" class="pasidea-page-container pasidea-stack dashboard-content">
-    <!-- ヒーローエリア（時計・検索・クイックステータスドック） -->
-    <section class="hero-section loom-hero-stage" aria-label="時計と検索">
-        <div class="hero-copy">
-            <div class="hero-meta-row">
-                <div id="date-display" class="pasidea-caption hero-date-pill loom-tabular">2026年12月23日 (水)</div>
-                <div id="greeting" class="pasidea-title">ようこそ</div>
-            </div>
-            <div id="clock-container">
-                <div id="clock" class="loom-tabular pasidea-number">00:00</div>
-                <div id="clock-sec" class="loom-tabular pasidea-number">00</div>
-            </div>
-        </div>
-
-        <div class="hero-action-dock">
-            <div class="search-container">
-                <form action="https://www.google.com/search" method="get" class="search-form" id="search-form">
-                    <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
-                    <input id="search-input" type="search" name="q" class="search-bar" placeholder="Googleで検索" aria-label="検索キーワード" autocomplete="off">
-                    <kbd class="search-key-hint" aria-hidden="true" title="/ キーで検索にフォーカス">/</kbd>
-                    <button type="button" id="search-clear-btn" class="loom-icon-button pasidea-icon-button search-clear-btn close-action" aria-label="検索キーワードをクリア" title="クリア" hidden>
-                        <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
-                    </button>
-                    <button type="submit" class="loom-button pasidea-button pasidea-button-primary search-button" aria-label="Googleで検索">
-                        <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></span>
-                    </button>
-                </form>
-            </div>
-            <!-- 今日の情報・クイック起動リボン -->
-            <section class="weather-summary-row home-quick-strip" data-role="ambient" aria-label="今日の情報とクイック起動"></section>
-        </div>
-    </section>
-
-    <!-- コンテンツグリッド（Quickアクセス + 分離独立したQuickタスク・Quickメモ・Quickクロック） -->
-    <div class="container">
-        <div class="dashboard-grid pasidea-grid loom-bento-grid">
-
-            <!-- 1. Quickアクセス（フルワイド・ラウンチパッド） -->
-            <section class="card loom-weave pasidea-card glass-card bookmark-card" id="quick-bookmarks-card" aria-labelledby="card-title-bookmarks">
+            <!-- Quickアクセス -->
+            <section class="card pasidea-card pasidea-glass glass-card bookmark-card" id="quick-bookmarks-card" aria-labelledby="card-title-bookmarks">
                 <div class="card-header pasidea-card-header bookmark-card-header">
                     <div class="card-title-group">
-                        <h3 id="card-title-bookmarks" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">bookmarks</span> Quickアクセス</h3>
+                        <h2 id="card-title-bookmarks" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">bookmarks</span> Quickアクセス</h2>
                         <span class="pasidea-caption card-subtitle">よく使うサイトとカテゴリ集</span>
                     </div>
                     <div class="bookmark-header-controls pasidea-actions" id="bookmark-actions-row">
@@ -465,22 +201,79 @@
                     </button>
                 </div>
             </section>
+        </div>
+    </section>
 
-            <!-- 2. Quickタスク（独立カード） -->
-            <section class="card loom-weave pasidea-card glass-card todo-card" id="quick-todo-card" aria-labelledby="card-title-todo">
+    <!-- ======================================================================
+         2. 予定画面：カレンダー + タスク
+         ====================================================================== -->
+    <section id="view-schedule" class="pds5-view" data-app-view="schedule" aria-label="予定とタスク" hidden>
+        <div class="pds5-view-stack">
+            <!-- カレンダーカード -->
+            <section class="pasidea-card pasidea-glass pds5-schedule-card" id="schedule-calendar-card" aria-labelledby="schedule-period-heading">
+                <header class="pds5-schedule-head">
+                    <div class="pds5-schedule-title-wrap">
+                        <span class="pasidea-badge pasidea-badge-primary">CALENDAR</span>
+                        <h2 id="schedule-period-heading" class="pasidea-title">2026年 12月</h2>
+                        <p id="schedule-period-meta" class="pasidea-caption">予定とタスク期限を一目で確認</p>
+                    </div>
+                    <div class="pasidea-actions pds5-schedule-controls">
+                        <div class="pds5-cal-nav-group">
+                            <button type="button" class="pasidea-icon-button pasidea-ripple-host" id="schedule-prev-btn" aria-label="前の期間">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></span>
+                            </button>
+                            <button type="button" class="pasidea-button pasidea-button-secondary pasidea-ripple-host" id="schedule-today-btn">
+                                <span class="pasidea-button-face">今日</span>
+                            </button>
+                            <button type="button" class="pasidea-icon-button pasidea-ripple-host" id="schedule-next-btn" aria-label="次の期間">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></span>
+                            </button>
+                        </div>
+                        <div class="pasidea-segmented-track pds5-cal-view-switch" role="tablist" aria-label="カレンダー表示切替">
+                            <button type="button" class="pasidea-segment active" role="tab" aria-selected="true" data-schedule-view="month">月</button>
+                            <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-schedule-view="week">週</button>
+                            <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-schedule-view="day">日</button>
+                            <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-schedule-view="list">一覧</button>
+                        </div>
+                        <button type="button" class="pasidea-button pasidea-button-primary pasidea-ripple-host" id="schedule-add-event-btn">
+                            <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>予定を追加</span></span>
+                        </button>
+                    </div>
+                </header>
+
+                <div class="pds5-calendar-split">
+                    <div id="schedule-calendar-stage" class="pds5-calendar-stage"></div>
+                    <aside id="schedule-day-agenda" class="pds5-day-agenda" aria-label="選択日の予定と期限"></aside>
+                </div>
+            </section>
+
+            <!-- タスクカード -->
+            <section class="card pasidea-card pasidea-glass glass-card todo-card pds5-tasks-card" id="quick-todo-card" aria-labelledby="card-title-todo">
                 <div class="card-header pasidea-card-header todo-card-header">
-                    <h3 id="card-title-todo" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> Quickタスク</h3>
-                    <span id="todo-card-badge" class="loom-badge pasidea-badge pasidea-badge-primary loom-tabular">0件</span>
+                    <div class="pasidea-actions">
+                        <h2 id="card-title-todo" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> タスク</h2>
+                        <span id="todo-card-badge" class="pasidea-badge pasidea-badge-primary pasidea-number">0件</span>
+                    </div>
+                    <div class="pasidea-segmented-track pds5-todo-filter-bar" role="tablist" aria-label="タスク絞り込み">
+                        <button type="button" class="pasidea-segment active" role="tab" aria-selected="true" data-todo-filter="all" onclick="setTodoFilter('all')">すべて</button>
+                        <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-todo-filter="active" onclick="setTodoFilter('active')">未完了</button>
+                        <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-todo-filter="due" onclick="setTodoFilter('due')">期限あり</button>
+                        <button type="button" class="pasidea-segment" role="tab" aria-selected="false" data-todo-filter="completed" onclick="setTodoFilter('completed')">完了</button>
+                    </div>
                 </div>
                 <div id="todo-tab-content" class="tab-content active quick-panel-body">
-                    <div class="todo-input-wrapper">
-                        <input type="text" id="todo-input" class="pasidea-input" placeholder="タスクを追加…" aria-label="新しいタスク" maxlength="500" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode!==229) addTodo()">
+                    <div class="todo-input-wrapper pds5-todo-composer">
+                        <input type="text" id="todo-input" class="pasidea-input" placeholder="新しいタスクを入力…" aria-label="新しいタスク" maxlength="500" onkeydown="if(event.key==='Enter' &amp;&amp; !event.isComposing &amp;&amp; event.keyCode!==229) addTodo()">
+                        <input type="date" id="todo-due-input" class="pasidea-input pds5-todo-date-input" aria-label="タスクの期限（任意）" title="期限日（カレンダーに連携表示）">
+                        <button type="button" id="todo-priority-toggle" class="pasidea-button pasidea-button-outline pds5-todo-prio-toggle" data-toggle-tile aria-pressed="false" title="重要タスクに設定" aria-label="重要マーク">
+                            <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">star</span><span>重要</span></span>
+                        </button>
                         <button type="button" class="loom-button pasidea-button pasidea-button-primary todo-add-btn" onclick="addTodo()" aria-label="タスクを追加">
                             <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>追加</span></span>
                         </button>
                     </div>
                     <div class="quicklife-status-bar" id="todo-summary-bar" hidden>
-                        <span class="pasidea-caption loom-tabular" id="todo-summary-count"></span>
+                        <span class="pasidea-caption pasidea-number" id="todo-summary-count"></span>
                         <button type="button" class="loom-button pasidea-button pasidea-button-text quicklife-clear-btn" id="todo-clear-completed-btn" onclick="clearCompletedTodos()" hidden>
                             <span class="loom-button-face pasidea-button-face">完了済みを整理</span>
                         </button>
@@ -494,74 +287,184 @@
                     </div>
                 </div>
             </section>
+        </div>
+    </section>
 
-            <!-- 3. Quickメモ（独立カード） -->
-            <section class="card loom-weave pasidea-card glass-card memo-card" id="quick-memo-card" aria-labelledby="card-title-memo">
-                <div class="card-header pasidea-card-header memo-card-header">
-                    <h3 id="card-title-memo" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span> Quickメモ</h3>
-                    <span id="memo-save-status" class="loom-badge pasidea-badge" role="status">自動保存</span>
+    <!-- ======================================================================
+         3. メモ画面：Google Keep風 多機能メモ（PDS5準拠）
+         ====================================================================== -->
+    <section id="view-memo" class="pds5-view" data-app-view="memo" aria-label="メモ" hidden>
+        <div class="pds5-view-stack" id="quick-memo-card">
+            <!-- トップヘッダー・検索・表示切替 -->
+            <header class="pasidea-card pasidea-glass keep-top-toolbar">
+                <div class="keep-brand-row">
+                    <div class="keep-brand-title-group">
+                        <span class="keep-brand-icon" aria-hidden="true"><span class="material-symbols-outlined">lightbulb</span></span>
+                        <div>
+                            <h2 id="card-title-memo" class="pasidea-title">Keepメモ</h2>
+                            <span id="memo-save-status" class="pasidea-caption" role="status">自動保存</span>
+                        </div>
+                    </div>
+                    <div class="keep-search-bar">
+                        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                        <input type="search" id="keep-search-input" class="keep-search-field" placeholder="メモ・リスト・ラベルを検索…" aria-label="メモを検索" autocomplete="off">
+                        <button type="button" id="keep-search-clear" class="pasidea-icon-button" aria-label="検索をクリア" hidden>
+                            <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
+                        </button>
+                    </div>
+                    <div class="pasidea-segmented-track keep-layout-switch" role="group" aria-label="メモの表示レイアウト">
+                        <button type="button" class="pasidea-segment active" data-keep-view="grid" aria-pressed="true" title="グリッド表示">
+                            <span class="material-symbols-outlined" aria-hidden="true">grid_view</span><span>グリッド</span>
+                        </button>
+                        <button type="button" class="pasidea-segment" data-keep-view="list" aria-pressed="false" title="リスト表示">
+                            <span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span><span>リスト</span>
+                        </button>
+                    </div>
                 </div>
-                <div id="memo-tab-content" class="tab-content active quick-panel-body">
-                    <div class="memo-sheet">
+
+                <!-- ラベル＆ステータス絞り込みピルバー -->
+                <div id="keep-filter-bar" class="keep-filter-bar" role="toolbar" aria-label="メモのラベルとフォルダ"></div>
+            </header>
+
+            <!-- 展開式クイック作成バー（Google Keep Composer） -->
+            <section id="keep-composer-shell" class="keep-composer-shell pasidea-card pasidea-glass" data-note-color="default" aria-label="新しいメモを作成">
+                <!-- 折りたたみ時 -->
+                <div id="keep-composer-collapsed" class="keep-composer-collapsed">
+                    <button type="button" id="keep-quick-take" class="keep-quick-take-btn">
+                        <span>メモを入力...</span>
+                    </button>
+                    <div class="pasidea-actions">
+                        <button type="button" id="keep-quick-checklist-btn" class="pasidea-icon-button" title="新しいチェックリスト" aria-label="新しいチェックリストを作成">
+                            <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check_box</span></span>
+                        </button>
+                        <button type="button" id="keep-quick-pinned-btn" class="pasidea-icon-button" title="固定メモを新規作成" aria-label="固定メモを新規作成">
+                            <span class="pasidea-button-face"><svg class="pasidea-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H8v2l2 2v5l-3 3v2h4v4l1 1 1-1v-4h4v-2l-3-3V7l2-2V3Z"/></svg></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 展開時 -->
+                <div id="keep-composer-expanded" class="keep-composer-expanded" hidden>
+                    <div class="keep-compose-head">
+                        <input type="text" id="keep-compose-title" class="pasidea-input keep-title-input" placeholder="タイトル" aria-label="メモのタイトル" maxlength="200">
+                        <button type="button" id="keep-compose-pin" class="pasidea-icon-button keep-pin-btn" aria-pressed="false" aria-label="メモを上部に固定" title="上部に固定">
+                            <span class="pasidea-button-face"><svg class="pasidea-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H8v2l2 2v5l-3 3v2h4v4l1 1 1-1v-4h4v-2l-3-3V7l2-2V3Z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <!-- テキストモード -->
+                    <div id="keep-compose-text-wrap" class="keep-compose-text-wrap">
                         <div class="memo-toolbar" id="memo-toolbar" role="toolbar" aria-label="メモの文字装飾">
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="bold" onclick="formatMemo('bold')" title="太字 (Ctrl+B)" aria-label="太字" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_bold</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="bold" onclick="formatMemo('bold')" title="太字 (Ctrl+B)" aria-label="太字">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_bold</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="italic" onclick="formatMemo('italic')" title="斜体 (Ctrl+I)" aria-label="斜体" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_italic</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="italic" onclick="formatMemo('italic')" title="斜体 (Ctrl+I)" aria-label="斜体">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_italic</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="underline" onclick="formatMemo('underline')" title="下線 (Ctrl+U)" aria-label="下線" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_underlined</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="underline" onclick="formatMemo('underline')" title="下線 (Ctrl+U)" aria-label="下線">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_underlined</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="strikeThrough" onclick="formatMemo('strikeThrough')" title="取り消し線" aria-label="取り消し線" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">strikethrough_s</span></span>
-                            </button>
-                            <span class="memo-tool-divider" aria-hidden="true"></span>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="heading" onclick="formatMemo('heading')" title="見出し" aria-label="見出し" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">title</span></span>
-                            </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="highlight" onclick="formatMemo('highlight')" title="マーカー" aria-label="蛍光マーカー">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">ink_highlighter</span></span>
-                            </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="foreColor" onclick="formatMemo('foreColor')" title="文字色" aria-label="文字色変更">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_color_text</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="strikeThrough" onclick="formatMemo('strikeThrough')" title="取り消し線" aria-label="取り消し線">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">strikethrough_s</span></span>
                             </button>
                             <span class="memo-tool-divider" aria-hidden="true"></span>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="insertUnorderedList" onclick="formatMemo('insertUnorderedList')" title="箇条書き" aria-label="箇条書きリスト" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="heading" onclick="formatMemo('heading')" title="見出し" aria-label="見出し">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">title</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="insertOrderedList" onclick="formatMemo('insertOrderedList')" title="番号リスト" aria-label="番号付きリスト" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_list_numbered</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="highlight" onclick="formatMemo('highlight')" title="マーカー" aria-label="蛍光マーカー">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">ink_highlighter</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="checklist" onclick="formatMemo('checklist')" title="チェック項目" aria-label="チェック項目">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check_box</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="insertUnorderedList" onclick="formatMemo('insertUnorderedList')" title="箇条書き" aria-label="箇条書きリスト">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="quote" onclick="formatMemo('quote')" title="引用" aria-label="引用ブロック" aria-pressed="false">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_quote</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="quote" onclick="formatMemo('quote')" title="引用" aria-label="引用ブロック">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_quote</span></span>
                             </button>
-                            <button type="button" class="loom-icon-button pasidea-icon-button memo-tool-btn" data-memo-cmd="removeFormat" onclick="formatMemo('removeFormat')" title="装飾クリア" aria-label="装飾をクリア">
-                                <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_clear</span></span>
+                            <button type="button" class="pasidea-icon-button memo-tool-btn" data-memo-cmd="removeFormat" onclick="formatMemo('removeFormat')" title="装飾クリア" aria-label="装飾をクリア">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_clear</span></span>
                             </button>
                         </div>
-                        <div id="memo-editor" class="memo-editor pasidea-textarea is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Quickメモ" data-placeholder="メモを入力…"></div>
-                        <textarea id="memo-area" aria-label="Quickメモ（プレーンテキスト）" hidden></textarea>
-                        <div class="memo-footer">
-                            <span id="memo-count" class="pasidea-caption loom-tabular pasidea-number">0文字</span>
-                            <div class="memo-footer-right pasidea-actions">
-                                <button type="button" class="loom-button pasidea-button pasidea-button-secondary memo-copy-btn" onclick="copyMemoContent()" title="メモをコピー" aria-label="メモをコピー">
-                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span><span>コピー</span></span>
-                                </button>
-                            </div>
+                        <div id="memo-editor" class="memo-editor pasidea-textarea is-empty" contenteditable="true" role="textbox" aria-multiline="true" aria-label="メモ本文" data-placeholder="メモを入力… (Ctrl+Enterで保存)"></div>
+                        <textarea id="memo-area" aria-label="メモ（プレーンテキスト互換）" hidden></textarea>
+                    </div>
+
+                    <!-- チェックリストモード -->
+                    <div id="keep-compose-list-wrap" class="keep-compose-list-wrap" hidden>
+                        <div id="keep-compose-checklist" class="keep-checklist-box"></div>
+                    </div>
+
+                    <!-- 付与中ラベル表示 -->
+                    <div id="keep-compose-active-labels" class="keep-active-labels-row" hidden></div>
+
+                    <!-- 背景色パレットトレイ -->
+                    <div id="keep-compose-color-tray" class="keep-compose-tray" hidden></div>
+
+                    <!-- ラベル選択トレイ -->
+                    <div id="keep-compose-label-tray" class="keep-compose-tray" hidden></div>
+
+                    <!-- コンポーザーフッター -->
+                    <div class="keep-compose-footer">
+                        <div class="pasidea-actions">
+                            <button type="button" id="keep-compose-mode-btn" class="pasidea-button pasidea-button-secondary">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check_box</span><span id="keep-compose-mode-label">リスト表示</span></span>
+                            </button>
+                            <button type="button" id="keep-compose-color-btn" class="pasidea-button pasidea-button-outline">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">contrast</span><span>背景色</span></span>
+                            </button>
+                            <button type="button" id="keep-compose-label-btn" class="pasidea-button pasidea-button-outline">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">bookmarks</span><span>ラベル</span></span>
+                            </button>
+                            <span id="memo-count" class="pasidea-caption pasidea-number">0文字</span>
+                        </div>
+                        <div class="pasidea-actions">
+                            <button type="button" id="keep-compose-cancel-btn" class="pasidea-button pasidea-button-text">
+                                <span class="pasidea-button-face">キャンセル</span>
+                            </button>
+                            <button type="button" id="keep-compose-save-btn" class="pasidea-button pasidea-button-primary">
+                                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check</span><span>保存</span></span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 4. Quickクロック（独立カード） -->
-            <section class="card loom-weave pasidea-card glass-card clock-card" id="quick-clock-card" aria-labelledby="card-title-clock">
+            <!-- ゴミ箱表示時の案内バナー -->
+            <div id="keep-trash-banner" class="pasidea-banner pasidea-banner-warning keep-trash-banner" hidden>
+                <div class="keep-trash-banner-row">
+                    <div>
+                        <strong>ゴミ箱内のメモ</strong>
+                        <p class="pasidea-caption">「復元」で元のメモ一覧に戻せます。</p>
+                    </div>
+                    <button type="button" id="keep-empty-trash-btn" class="pasidea-button pasidea-button-danger">
+                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">delete</span><span>ゴミ箱を空にする</span></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- メモ一覧ボード（固定済み / その他） -->
+            <div id="keep-notes-board" class="keep-notes-board" data-layout="grid"></div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         4. 時計画面：タイマー + ストップウォッチ
+         ====================================================================== -->
+    <section id="view-clock" class="pds5-view" data-app-view="clock" aria-label="時計ツール" hidden>
+        <div class="pds5-view-stack">
+            <section class="card pasidea-card pasidea-glass glass-card clock-card pds5-clock-card" id="quick-clock-card" aria-labelledby="card-title-clock">
                 <div class="card-header pasidea-card-header clock-card-header">
-                    <h3 id="card-title-clock" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">timer</span> Quickクロック</h3>
-                    <span class="pasidea-caption">タイマー・計測</span>
+                    <div>
+                        <h2 id="card-title-clock" class="pasidea-title"><span class="material-symbols-outlined" aria-hidden="true">timer</span> 時計・計測</h2>
+                        <span class="pasidea-caption">カウントダウンタイマーと高精度ラップ対応ストップウォッチ</span>
+                    </div>
+                    <div class="clock-tool-switch pasidea-segmented-track pds5-clock-mode-tabs" role="tablist" aria-label="クロック機能">
+                        <button type="button" class="tool-tab-btn pasidea-segment active" id="tool-tab-timer" role="tab" aria-selected="true" aria-controls="clock-timer-pane" onclick="switchClockToolTab('timer')">
+                            <span class="material-symbols-outlined" aria-hidden="true">timer</span><span>タイマー</span>
+                        </button>
+                        <button type="button" class="tool-tab-btn pasidea-segment" id="tool-tab-sw" role="tab" aria-selected="false" aria-controls="clock-stopwatch-pane" tabindex="-1" onclick="switchClockToolTab('stopwatch')">
+                            <span class="material-symbols-outlined" aria-hidden="true">pace</span><span>ストップウォッチ</span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- タイマー終了アラーム通知 -->
@@ -576,86 +479,659 @@
                 </div>
 
                 <div id="clock-tab-content" class="tab-content active quick-panel-body">
-                    <div class="clock-tool-switch pasidea-segmented-track" role="tablist" aria-label="クロック機能">
-                        <button type="button" class="tool-tab-btn pasidea-segment active" id="tool-tab-timer" role="tab" aria-selected="true" aria-controls="clock-timer-pane" onclick="switchClockToolTab('timer')">
-                            <span class="material-symbols-outlined" aria-hidden="true">timer</span><span>タイマー</span>
-                        </button>
-                        <button type="button" class="tool-tab-btn pasidea-segment" id="tool-tab-sw" role="tab" aria-selected="false" aria-controls="clock-stopwatch-pane" tabindex="-1" onclick="switchClockToolTab('stopwatch')">
-                            <span class="material-symbols-outlined" aria-hidden="true">pace</span><span>ストップウォッチ</span>
-                        </button>
-                    </div>
-
-                    <div class="clock-panes-stage">
+                    <div class="clock-panes-stage pds5-clock-stage-host">
                         <!-- タイマーパネル -->
                         <div class="clock-tool-pane active" id="clock-timer-pane" role="tabpanel" aria-labelledby="tool-tab-timer">
-                            <div class="clock-stage">
-                                <div class="clock-time-display loom-tabular pasidea-number" id="timer-display" role="timer" aria-label="タイマーの残り時間" aria-live="off">05:00</div>
+                            <div class="pds5-timer-hero">
+                                <div class="pds5-timer-ring-box">
+                                    <svg class="pds5-timer-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+                                        <circle class="pds5-timer-ring-track" cx="120" cy="120" r="104"></circle>
+                                        <circle class="pds5-timer-ring-arc" id="timer-ring-arc" cx="120" cy="120" r="104"></circle>
+                                    </svg>
+                                    <div class="pds5-timer-ring-inner">
+                                        <div class="clock-time-display pasidea-number" id="timer-display" role="timer" aria-label="タイマーの残り時間" aria-live="off">05:00</div>
+                                        <span id="timer-eta-label" class="pasidea-caption">設定時間 5分</span>
+                                    </div>
+                                </div>
                                 <div class="timer-progress-track pasidea-progress" aria-hidden="true">
                                     <div class="timer-progress-fill pasidea-progress-bar" id="timer-progress-bar" style="width: 100%;"></div>
                                 </div>
                             </div>
 
-                            <div class="timer-presets">
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="60" aria-pressed="false" onclick="setTimerPreset(1)"><span class="loom-button-face pasidea-button-face">1分</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="180" aria-pressed="false" onclick="setTimerPreset(3)"><span class="loom-button-face pasidea-button-face">3分</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="300" aria-pressed="true" onclick="setTimerPreset(5)"><span class="loom-button-face pasidea-button-face">5分</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="600" aria-pressed="false" onclick="setTimerPreset(10)"><span class="loom-button-face pasidea-button-face">10分</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn pomodoro" data-duration="1500" aria-pressed="false" onclick="setTimerPreset(25)"><span class="loom-button-face pasidea-button-face">25分</span></button>
-                            </div>
+                            <div class="pds5-clock-controls-col">
+                                <div class="clock-primary-row pds5-clock-main-actions">
+                                    <button type="button" class="loom-button pasidea-button pasidea-button-primary ctrl-btn primary-ctrl" id="timer-start-btn" aria-pressed="false" onclick="toggleTimer()">
+                                        <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>
+                                    </button>
+                                    <button type="button" class="loom-button pasidea-button pasidea-button-secondary ctrl-btn" onclick="resetTimer()" title="リセット" aria-label="タイマーをリセット">
+                                        <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">replay</span><span>リセット</span></span>
+                                    </button>
+                                </div>
 
-                            <div class="clock-primary-row">
-                                <button type="button" class="loom-button pasidea-button pasidea-button-primary ctrl-btn primary-ctrl" id="timer-start-btn" aria-pressed="false" onclick="toggleTimer()">
-                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>
-                                </button>
-                                <button type="button" class="loom-icon-button pasidea-icon-button ctrl-btn text-ctrl" onclick="resetTimer()" title="リセット" aria-label="タイマーをリセット">
-                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">replay</span></span>
-                                </button>
-                            </div>
+                                <div class="pds5-clock-group">
+                                    <span class="pasidea-label">プリセット</span>
+                                    <div class="timer-presets pds5-timer-presets">
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="60" aria-pressed="false" onclick="setTimerPreset(1)"><span class="loom-button-face pasidea-button-face">1分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="180" aria-pressed="false" onclick="setTimerPreset(3)"><span class="loom-button-face pasidea-button-face">3分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="300" aria-pressed="true" onclick="setTimerPreset(5)"><span class="loom-button-face pasidea-button-face">5分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="600" aria-pressed="false" onclick="setTimerPreset(10)"><span class="loom-button-face pasidea-button-face">10分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="900" aria-pressed="false" onclick="setTimerPreset(15)"><span class="loom-button-face pasidea-button-face">15分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn pomodoro" data-duration="1500" aria-pressed="false" onclick="setTimerPreset(25)"><span class="loom-button-face pasidea-button-face">25分 集中</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="2700" aria-pressed="false" onclick="setTimerPreset(45)"><span class="loom-button-face pasidea-button-face">45分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline timer-preset-btn" data-duration="3600" aria-pressed="false" onclick="setTimerPreset(60)"><span class="loom-button-face pasidea-button-face">60分</span></button>
+                                    </div>
+                                </div>
 
-                            <div class="clock-adjust-row">
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(-60)" aria-label="タイマーを1分減らす"><span class="loom-button-face pasidea-button-face">-1分</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(-10)" aria-label="タイマーを10秒減らす"><span class="loom-button-face pasidea-button-face">-10秒</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(10)" aria-label="タイマーを10秒増やす"><span class="loom-button-face pasidea-button-face">+10秒</span></button>
-                                <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(60)" aria-label="タイマーを1分増やす"><span class="loom-button-face pasidea-button-face">+1分</span></button>
+                                <div class="pds5-clock-group">
+                                    <span class="pasidea-label">微調整 &amp; 時間指定</span>
+                                    <div class="clock-adjust-row">
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(-60)" aria-label="タイマーを1分減らす"><span class="loom-button-face pasidea-button-face">-1分</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(-10)" aria-label="タイマーを10秒減らす"><span class="loom-button-face pasidea-button-face">-10秒</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(10)" aria-label="タイマーを10秒増やす"><span class="loom-button-face pasidea-button-face">+10秒</span></button>
+                                        <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn secondary-ctrl" onclick="adjustTimer(60)" aria-label="タイマーを1分増やす"><span class="loom-button-face pasidea-button-face">+1分</span></button>
+                                    </div>
+                                    <div class="pds5-custom-timer-row">
+                                        <label class="pds5-custom-time-field">
+                                            <input type="number" id="timer-custom-min" class="pasidea-input pasidea-number" min="0" max="180" value="5" aria-label="カスタム分">
+                                            <span class="pasidea-caption">分</span>
+                                        </label>
+                                        <label class="pds5-custom-time-field">
+                                            <input type="number" id="timer-custom-sec" class="pasidea-input pasidea-number" min="0" max="59" value="0" aria-label="カスタム秒">
+                                            <span class="pasidea-caption">秒</span>
+                                        </label>
+                                        <button type="button" class="pasidea-button pasidea-button-secondary" onclick="applyCustomTimerInputs()">
+                                            <span class="pasidea-button-face">時間をセット</span>
+                                        </button>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
                         <!-- ストップウォッチパネル -->
                         <div class="clock-tool-pane" id="clock-stopwatch-pane" role="tabpanel" aria-labelledby="tool-tab-sw" inert>
-                            <div class="clock-stage">
-                                <div class="clock-time-display loom-tabular pasidea-number" id="stopwatch-display" role="timer" aria-label="ストップウォッチの経過時間" aria-live="off">00:00.00</div>
+                            <div class="pds5-sw-hero">
+                                <div class="clock-time-display pasidea-number" id="stopwatch-display" role="timer" aria-label="ストップウォッチの経過時間" aria-live="off">00:00.00</div>
+                                <span id="stopwatch-current-lap" class="pasidea-caption pasidea-number">現在ラップ 00:00.00</span>
                             </div>
 
-                            <div class="clock-primary-row">
-                                <button type="button" class="loom-button pasidea-button pasidea-button-secondary ctrl-btn secondary-ctrl" onclick="recordLap()" aria-label="ラップを記録">
-                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">flag</span> ラップ</span>
-                                </button>
+                            <div class="clock-primary-row pds5-clock-main-actions">
                                 <button type="button" class="loom-button pasidea-button pasidea-button-primary ctrl-btn primary-ctrl" id="sw-start-btn" aria-pressed="false" onclick="toggleStopwatch()">
                                     <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>
                                 </button>
-                                <button type="button" class="loom-icon-button pasidea-icon-button ctrl-btn text-ctrl" onclick="resetStopwatch()" title="リセット" aria-label="ストップウォッチをリセット">
-                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">replay</span></span>
+                                <button type="button" class="loom-button pasidea-button pasidea-button-secondary ctrl-btn secondary-ctrl" onclick="recordLap()" aria-label="ラップを記録">
+                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">flag</span> ラップ</span>
+                                </button>
+                                <button type="button" class="loom-button pasidea-button pasidea-button-outline ctrl-btn" onclick="resetStopwatch()" title="リセット" aria-label="ストップウォッチをリセット">
+                                    <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">replay</span><span>リセット</span></span>
                                 </button>
                             </div>
 
+                            <div id="stopwatch-stats-strip" class="pds5-sw-stats-strip" hidden></div>
                             <div class="stopwatch-laps-wrapper" id="stopwatch-laps"></div>
                         </div>
                     </div>
                 </div>
             </section>
-
         </div>
-    </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ゲーム画面：刷新 GameBox 5.0（PDS5 インラインスイート）
+         ====================================================================== -->
+    <section id="view-games" class="pds5-view" data-app-view="games" aria-label="GameBox" hidden>
+        <div class="gamebox-plus pds5-gamebox-workspace" id="gamebox-workspace">
+            <header class="gamebox-bar pasidea-card pasidea-glass">
+                <div class="gamebox-brand">
+                    <button type="button" class="pasidea-button pasidea-button-secondary gamebox-back-btn" id="gamebox-back" hidden>
+                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>一覧へ戻る</span></span>
+                    </button>
+                    <span class="gamebox-brand-mark" id="gamebox-brand-mark" aria-hidden="true">
+                        <span class="material-symbols-outlined">sports_esports</span>
+                    </span>
+                    <div class="gamebox-title-stack">
+                        <h2 id="game-modal-title" class="pasidea-title">GameBox <span>5.0</span></h2>
+                    </div>
+                    <span id="gamebox-active-badge" class="pasidea-badge pasidea-badge-primary gamebox-active-badge" hidden></span>
+                    <span id="gamebox-summary-badge" class="pasidea-badge pasidea-badge-primary gamebox-summary-badge">全12種</span>
+                </div>
+                <div class="gamebox-bar-actions">
+                    <button type="button" class="pasidea-button pasidea-button-primary" id="gamebox-resume-btn" hidden>
+                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span><span id="gamebox-resume-label">直近プレイを再開</span></span>
+                    </button>
+                    <div class="pds5-gamebox-quick-switch" hidden>
+                        <select id="gamebox-quick-select" class="pasidea-select" aria-label="別のゲームへ切り替え"></select>
+                    </div>
+                    <button type="button" class="pasidea-button pasidea-button-outline gamebox-rules-btn" id="gamebox-rules-btn" aria-expanded="false" aria-controls="game-rules-panel" hidden>
+                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">info</span><span>遊び方</span></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- カタログ一覧 -->
+            <section id="gamebox-catalog" class="gamebox-catalog" aria-label="ゲーム一覧">
+                <div class="gamebox-hero-banner pasidea-card pasidea-glass">
+                    <div class="gamebox-hero-copy">
+                        <span class="gamebox-eyebrow">PASIDEA GAMEBOX 5.0 · OFFLINE SUITE</span>
+                        <h3 class="gamebox-hero-heading">本格対局・論理パズルから定番アーケードまで全12種</h3>
+                        <p class="gamebox-hero-sub">完全オフライン動作・ハイスコア自動保存・お気に入り登録対応。</p>
+                        <div class="pasidea-progress pds5-gamebox-progress" aria-label="ゲーム記録達成度">
+                            <div class="pasidea-progress-bar" id="gamebox-achievement-bar" style="--pasidea-progress-value: 0;"></div>
+                        </div>
+                    </div>
+                    <div class="pds5-gamebox-filter-stack">
+                        <div class="keep-search-bar pds5-gamebox-search-bar">
+                            <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                            <input type="search" id="gamebox-search-input" class="keep-search-field pds5-gamebox-search-field" placeholder="ゲーム名・ジャンルを検索…" aria-label="ゲームを検索" autocomplete="off">
+                        </div>
+                        <div class="gamebox-filter-tabs pasidea-segmented-track" id="gamebox-category-tabs" role="tablist" aria-label="ジャンル">
+                            <button type="button" class="gamebox-filter-btn pasidea-segment active" data-game-cat="" role="tab" aria-selected="true">すべて</button>
+                            <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="fav" role="tab" aria-selected="false">★ お気に入り</button>
+                            <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="本格" role="tab" aria-selected="false">本格</button>
+                            <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="パズル" role="tab" aria-selected="false">パズル</button>
+                            <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="ボード" role="tab" aria-selected="false">ボード</button>
+                            <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="アクション" role="tab" aria-selected="false">アクション</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="gamebox-featured-section" class="gamebox-section">
+                    <div class="gamebox-section-head">
+                        <h3 class="gamebox-section-title">本格ゲーム</h3>
+                        <span class="gamebox-section-caption pasidea-caption">フルルール実装 · AI思考エンジン &amp; 一意解パズル</span>
+                    </div>
+                    <div id="gamebox-featured-grid" class="gamebox-featured-grid"></div>
+                </div>
+
+                <div id="gamebox-mini-section" class="gamebox-section">
+                    <div class="gamebox-section-head">
+                        <h3 class="gamebox-section-title" id="gamebox-mini-heading">ミニゲームコレクション</h3>
+                        <span class="gamebox-section-caption pasidea-caption" id="gamebox-mini-count">10タイトル</span>
+                    </div>
+                    <div id="gamebox-grid" class="gamebox-grid"></div>
+                </div>
+
+                <div id="gamebox-empty-filter" class="pasidea-empty pasidea-glass" hidden>
+                    <span class="material-symbols-outlined pds5-empty-glyph" aria-hidden="true">sports_esports</span>
+                    <h3 class="pasidea-title">該当するゲームがありません</h3>
+                    <p class="pasidea-body">検索ワードまたはカテゴリ条件を変更してください。</p>
+                </div>
+            </section>
+
+            <!-- プレイステージ -->
+            <section id="gamebox-play" class="gamebox-play" aria-labelledby="gamebox-game-name" hidden>
+                <h3 id="gamebox-game-name" class="pasidea-sr-only" tabindex="-1"></h3>
+                <div id="game-rules-panel" class="pasidea-card pasidea-glass pds5-game-rules-banner" hidden>
+                    <div class="pasidea-card-header">
+                        <h4 class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">info</span> 遊び方・ルール</h4>
+                        <button type="button" id="game-rules-close" class="pasidea-button pasidea-button-secondary">
+                            <span class="pasidea-button-face">閉じる</span>
+                        </button>
+                    </div>
+                    <p id="game-rules-text" class="pasidea-body"></p>
+                </div>
+
+                <div class="game-modal-body pasidea-card pasidea-glass pds5-game-stage-card">
+                    <div data-extra-games></div>
+
+                    <!-- 軌道リレー -->
+                    <section class="game-pane" data-game-pane="orbit" hidden>
+                        <div class="game-layout">
+                            <div class="game-stage-wrap"><div id="orbit-board" role="group" aria-label="軌道リレーの盤面"></div></div>
+                            <div class="game-sidebar">
+                                <div class="game-stats-grid">
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">STAGE</span>
+                                        <strong class="game-stat-val pasidea-number" id="orbit-stage-num">1 / 5</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">STEPS</span>
+                                        <strong class="game-stat-val pasidea-number" id="orbit-steps">0</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">TARGET</span>
+                                        <strong class="game-stat-val pasidea-number" id="orbit-par">12手</strong>
+                                    </div>
+                                </div>
+                                <div class="game-option-group">
+                                    <span class="game-option-label pasidea-label">ステージ選択</span>
+                                    <div class="game-segmented pasidea-segmented-track" id="orbit-stage-tabs"></div>
+                                </div>
+                                <p id="orbit-status" class="game-status-banner pasidea-caption" role="status"></p>
+                                <div class="game-action-row pasidea-actions">
+                                    <button type="button" class="pasidea-button pasidea-button-primary" id="orbit-next" hidden><span class="pasidea-button-face">次のステージ</span></button>
+                                    <button type="button" class="pasidea-button pasidea-button-secondary tonal-btn" id="orbit-undo"><span class="pasidea-button-face">1手戻す</span></button>
+                                    <button type="button" class="pasidea-button pasidea-button-outline tonal-btn" id="orbit-reset"><span class="pasidea-button-face">最初から</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ヘビゲーム -->
+                    <div class="game-pane active" data-game-pane="snake" role="tabpanel">
+                        <div class="game-layout">
+                            <div class="game-stage-wrap snake-stage-wrap">
+                                <canvas id="snake-canvas" tabindex="0" aria-describedby="snake-status-msg" width="520" height="520" aria-label="ヘビゲーム画面"></canvas>
+                            </div>
+                            <div class="game-sidebar">
+                                <div class="game-stats-grid">
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">SCORE</span>
+                                        <strong class="game-stat-val pasidea-number" id="snake-score">0</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">BEST</span>
+                                        <strong class="game-stat-val pasidea-number" id="snake-best">0</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">LENGTH</span>
+                                        <strong class="game-stat-val pasidea-number" id="snake-length">3</strong>
+                                    </div>
+                                </div>
+                                <div class="game-option-group">
+                                    <span class="game-option-label pasidea-label">モード選択</span>
+                                    <div class="game-segmented pasidea-segmented-track">
+                                        <button type="button" class="game-seg-btn pasidea-segment active" data-snake-mode="normal" aria-pressed="true" onclick="setSnakeMode('normal')">ノーマル</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-snake-mode="fast" aria-pressed="false" onclick="setSnakeMode('fast')">高速</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-snake-mode="portal" aria-pressed="false" onclick="setSnakeMode('portal')">壁ワープ</button>
+                                    </div>
+                                </div>
+                                <div class="game-action-row pasidea-actions">
+                                    <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" id="snake-start-btn" onclick="startOrToggleSnake()">
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">play_arrow</span> スタート</span>
+                                    </button>
+                                    <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" onclick="restartSnakeGame()" title="最初からやり直す">
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">refresh</span> リセット</span>
+                                    </button>
+                                </div>
+                                <div class="snake-dpad" aria-label="方向コントローラー">
+                                    <button type="button" class="dpad-btn up" onclick="setSnakeDirection('up')" aria-label="上へ"><span class="material-symbols-outlined">keyboard_arrow_up</span></button>
+                                    <button type="button" class="dpad-btn left" onclick="setSnakeDirection('left')" aria-label="左へ"><span class="material-symbols-outlined">keyboard_arrow_left</span></button>
+                                    <button type="button" class="dpad-btn right" onclick="setSnakeDirection('right')" aria-label="右へ"><span class="material-symbols-outlined">keyboard_arrow_right</span></button>
+                                    <button type="button" class="dpad-btn down" onclick="setSnakeDirection('down')" aria-label="下へ"><span class="material-symbols-outlined">keyboard_arrow_down</span></button>
+                                </div>
+                                <p class="game-status-banner pasidea-caption" id="snake-status-msg" role="status">スタートまたは方向キーを押して開始</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- スライドパズル -->
+                    <div class="game-pane" data-game-pane="puzzle" role="tabpanel" hidden>
+                        <div class="game-layout">
+                            <div class="game-stage-wrap puzzle-stage-wrap">
+                                <div class="puzzle-board" id="puzzle-board" tabindex="0" role="group" aria-label="スライドパズル盤面"></div>
+                            </div>
+                            <div class="game-sidebar">
+                                <div class="game-stats-grid">
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">MOVES</span>
+                                        <strong class="game-stat-val pasidea-number" id="puzzle-moves">0手</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">TIME</span>
+                                        <strong class="game-stat-val pasidea-number" id="puzzle-time">00:00</strong>
+                                    </div>
+                                    <div class="game-stat-box">
+                                        <span class="game-stat-label pasidea-caption">BEST</span>
+                                        <strong class="game-stat-val pasidea-number" id="puzzle-best">未記録</strong>
+                                    </div>
+                                </div>
+                                <div class="game-option-group">
+                                    <span class="game-option-label pasidea-label">難易度（盤面サイズ）</span>
+                                    <div class="game-segmented pasidea-segmented-track">
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-puzzle-size="3" aria-pressed="false" onclick="setPuzzleSize(3)">3×3 (8)</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment active" data-puzzle-size="4" aria-pressed="true" onclick="setPuzzleSize(4)">4×4 (15)</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-puzzle-size="5" aria-pressed="false" onclick="setPuzzleSize(5)">5×5 (24)</button>
+                                    </div>
+                                </div>
+                                <div class="game-action-row pasidea-actions">
+                                    <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" onclick="initPuzzleBoard()">
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">shuffle</span> シャッフル</span>
+                                    </button>
+                                    <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" onclick="showPuzzleHint()">
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">lightbulb</span> ヒント</span>
+                                    </button>
+                                </div>
+                                <div class="puzzle-progress-wrap">
+                                    <div class="puzzle-progress-meta pasidea-caption">
+                                        <span>整列率</span>
+                                        <strong id="puzzle-progress-label" class="pasidea-number">0%</strong>
+                                    </div>
+                                    <div class="pasidea-progress" aria-hidden="true">
+                                        <div class="pasidea-progress-bar" id="puzzle-progress-bar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                                <p class="game-status-banner pasidea-caption" id="puzzle-status-msg" role="status">タイルをタップしてスライド</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- オセロ -->
+                    <div class="game-pane" data-game-pane="othello" role="tabpanel" hidden>
+                        <div class="game-layout">
+                            <div class="game-stage-wrap othello-stage-wrap">
+                                <div class="othello-board" id="othello-board" tabindex="0" role="group" aria-label="オセロ盤面"></div>
+                            </div>
+                            <div class="game-sidebar">
+                                <div class="othello-score-card">
+                                    <div class="othello-score-side">
+                                        <span class="othello-disc-icon disc-black"></span>
+                                        <div>
+                                            <span class="game-stat-label pasidea-caption">黒（先手）</span>
+                                            <strong class="game-stat-val pasidea-number" id="othello-black-count">2</strong>
+                                        </div>
+                                    </div>
+                                    <div class="othello-score-side">
+                                        <span class="othello-disc-icon disc-white"></span>
+                                        <div>
+                                            <span class="game-stat-label pasidea-caption">白（後手）</span>
+                                            <strong class="game-stat-val pasidea-number" id="othello-white-count">2</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="othello-ratio-bar pasidea-progress" aria-hidden="true">
+                                    <div class="othello-ratio-fill pasidea-progress-bar" id="othello-ratio-fill" style="width: 50%;"></div>
+                                </div>
+                                <div class="game-option-group">
+                                    <span class="game-option-label pasidea-label">対戦モード・AI強さ</span>
+                                    <div class="game-segmented pasidea-segmented-track">
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="easy" aria-pressed="false" onclick="setOthelloMode('easy')">よわい</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment active" data-othello-mode="normal" aria-pressed="true" onclick="setOthelloMode('normal')">ふつう</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="hard" aria-pressed="false" onclick="setOthelloMode('hard')">つよい</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-othello-mode="2p" aria-pressed="false" onclick="setOthelloMode('2p')">2人対戦</button>
+                                    </div>
+                                </div>
+                                <div class="game-option-group">
+                                    <span class="game-option-label pasidea-label">あなたの手番（AI対戦時）</span>
+                                    <div class="game-segmented pasidea-segmented-track">
+                                        <button type="button" class="game-seg-btn pasidea-segment active" data-othello-color="1" aria-pressed="true" onclick="setOthelloPlayerColor(1)">黒（先手）</button>
+                                        <button type="button" class="game-seg-btn pasidea-segment" data-othello-color="-1" aria-pressed="false" onclick="setOthelloPlayerColor(-1)">白（後手）</button>
+                                    </div>
+                                </div>
+                                <div class="game-action-row pasidea-actions">
+                                    <button type="button" class="pasidea-button pasidea-button-primary primary-btn game-main-btn" onclick="initOthelloGame()">
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> 新規対局</span>
+                                    </button>
+                                    <button type="button" class="pasidea-button pasidea-button-secondary secondary-btn game-sub-btn" id="othello-undo-btn" onclick="undoOthelloMove()" disabled>
+                                        <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">undo</span> 待った</span>
+                                    </button>
+                                </div>
+                                <div class="game-record-line pasidea-caption">
+                                    <span>AI通算戦績:</span>
+                                    <strong id="othello-record">0勝 0敗 0分</strong>
+                                </div>
+                                <p class="game-status-banner pasidea-caption" id="othello-status-msg" role="status">黒の番 — 置ける場所に裏返せる枚数が表示されます</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </section>
+
 </main>
 
-<!-- 設定サイドパネル -->
-<div class="settings-panel loom-float" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" inert>
+<!-- ==========================================================================
+     画面下部 カプセル型メニューバー（全画面サイズ常時フローティング配置）
+     項目：ホーム / 予定 / メモ / 時計 / ゲーム
+     ========================================================================== -->
+<nav id="lifetop-capsule-dock" class="pasidea-bottom-nav pasidea-glass-pill lifetop-capsule-dock" aria-label="メインメニュー">
+    <button type="button" class="pasidea-bottom-nav-item pasidea-ripple-host is-active" data-nav-target="home" aria-current="page">
+        <span class="pasidea-button-face pds5-dock-face">
+            <svg class="pasidea-icon pds5-dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5Z"/>
+            </svg>
+            <span class="pds5-dock-label">ホーム</span>
+        </span>
+    </button>
+    <button type="button" class="pasidea-bottom-nav-item pasidea-ripple-host" data-nav-target="schedule">
+        <span class="pasidea-button-face pds5-dock-face">
+            <span class="pds5-dock-icon-wrap">
+                <svg class="pasidea-icon pds5-dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" rx="3"/>
+                    <path d="M8 2v4M16 2v4M3 9h18M9 14l2 2 4-4"/>
+                </svg>
+                <span id="dock-badge-schedule" class="pds5-dock-badge pasidea-number" hidden>0</span>
+            </span>
+            <span class="pds5-dock-label">予定</span>
+        </span>
+    </button>
+    <button type="button" class="pasidea-bottom-nav-item pasidea-ripple-host" data-nav-target="memo">
+        <span class="pasidea-button-face pds5-dock-face">
+            <span class="pds5-dock-icon-wrap">
+                <svg class="pasidea-icon pds5-dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.5.4.8 1 .8 1.7V16h6v-.7c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3Z"/>
+                </svg>
+                <span id="dock-badge-memo" class="pds5-dock-badge pasidea-number" hidden>0</span>
+            </span>
+            <span class="pds5-dock-label">メモ</span>
+        </span>
+    </button>
+    <button type="button" class="pasidea-bottom-nav-item pasidea-ripple-host" data-nav-target="clock">
+        <span class="pasidea-button-face pds5-dock-face">
+            <span class="pds5-dock-icon-wrap">
+                <svg class="pasidea-icon pds5-dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="13" r="8"/>
+                    <path d="M12 9v4l2.5 2.5M9 2h6"/>
+                </svg>
+                <span id="dock-dot-clock" class="pds5-dock-live-dot" aria-label="計測中" hidden></span>
+            </span>
+            <span class="pds5-dock-label">時計</span>
+        </span>
+    </button>
+    <button type="button" class="pasidea-bottom-nav-item pasidea-ripple-host" data-nav-target="games">
+        <span class="pasidea-button-face pds5-dock-face">
+            <svg class="pasidea-icon pds5-dock-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="6" width="20" height="12" rx="6"/>
+                <path d="M8 10v4M6 12h4M15.5 11h.01M18 13h.01"/>
+            </svg>
+            <span class="pds5-dock-label">ゲーム</span>
+        </span>
+    </button>
+</nav>
+
+<!-- ==========================================================================
+     PDS5 ダイアログ群：予定編集 / Keepメモ編集 / ラベル管理
+     ========================================================================== -->
+
+<!-- 予定の追加・編集ダイアログ -->
+<dialog id="schedule-event-dialog" class="pasidea-dialog pasidea-glass pds5-modal-dialog" aria-labelledby="schedule-dialog-heading">
+    <form id="schedule-event-form" class="pasidea-stack">
+        <header class="pasidea-card-header">
+            <h2 id="schedule-dialog-heading" class="pasidea-title">新しい予定を追加</h2>
+            <button type="button" id="schedule-event-close-btn" class="pasidea-icon-button" aria-label="閉じる">
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
+            </button>
+        </header>
+
+        <div class="pasidea-field">
+            <label for="schedule-ev-title">タイトル</label>
+            <input id="schedule-ev-title" name="title" type="text" class="pasidea-input" placeholder="例：定例ミーティング" maxlength="200" required>
+        </div>
+
+        <label class="pasidea-settings-row">
+            <span class="pasidea-settings-description">
+                <strong>終日の予定</strong>
+                <span class="pasidea-caption">時刻を指定せず1日単位で登録します</span>
+            </span>
+            <input type="checkbox" name="allDay" class="pasidea-switch" role="switch">
+        </label>
+
+        <div class="pds5-form-two-col">
+            <div class="pasidea-field">
+                <label for="schedule-ev-start">開始日時</label>
+                <input id="schedule-ev-start" name="start" type="datetime-local" class="pasidea-input" required>
+            </div>
+            <div class="pasidea-field">
+                <label for="schedule-ev-end">終了日時</label>
+                <input id="schedule-ev-end" name="end" type="datetime-local" class="pasidea-input" required>
+            </div>
+        </div>
+
+        <div class="pds5-form-two-col">
+            <div class="pasidea-field">
+                <label for="schedule-ev-category">カテゴリ</label>
+                <select id="schedule-ev-category" name="category" class="pasidea-select">
+                    <option value="予定">予定</option>
+                    <option value="仕事">仕事</option>
+                    <option value="プライベート">プライベート</option>
+                    <option value="締切">締切</option>
+                    <option value="記念日">記念日</option>
+                </select>
+            </div>
+            <div class="pasidea-field">
+                <label for="schedule-ev-repeat">繰り返し</label>
+                <select id="schedule-ev-repeat" name="repeat" class="pasidea-select">
+                    <option value="none">なし</option>
+                    <option value="daily">毎日</option>
+                    <option value="weekly">毎週</option>
+                    <option value="monthly">毎月</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pasidea-field">
+            <label for="schedule-ev-location">場所（任意）</label>
+            <input id="schedule-ev-location" name="location" type="text" class="pasidea-input" placeholder="例：オンライン / 第1会議室" maxlength="120">
+        </div>
+
+        <div class="pasidea-field">
+            <label for="schedule-ev-desc">メモ（任意）</label>
+            <textarea id="schedule-ev-desc" name="description" rows="2" class="pasidea-textarea" placeholder="補足事項を入力..." maxlength="1000"></textarea>
+        </div>
+
+        <p id="schedule-event-error" class="pasidea-error-text" role="alert" hidden></p>
+
+        <footer class="pds5-dialog-footer">
+            <button type="button" id="schedule-event-delete-btn" class="pasidea-button pasidea-button-danger" hidden>
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">delete</span><span>削除</span></span>
+            </button>
+            <div class="pasidea-actions pds5-dialog-footer-end">
+                <button type="button" id="schedule-event-cancel-btn" class="pasidea-button pasidea-button-text">
+                    <span class="pasidea-button-face">キャンセル</span>
+                </button>
+                <button type="submit" class="pasidea-button pasidea-button-primary">
+                    <span class="pasidea-button-face">保存する</span>
+                </button>
+            </div>
+        </footer>
+    </form>
+</dialog>
+
+<!-- Keepメモ 詳細編集ダイアログ -->
+<dialog id="keep-edit-dialog" class="pasidea-dialog pasidea-glass pds5-keep-modal" data-note-color="default" aria-labelledby="keep-modal-heading">
+    <div class="pasidea-stack">
+        <header class="keep-compose-head">
+            <h2 id="keep-modal-heading" class="pasidea-sr-only">メモを編集</h2>
+            <input type="text" id="keep-modal-title" class="pasidea-input keep-title-input" placeholder="タイトル" aria-label="メモのタイトル" maxlength="200">
+            <button type="button" id="keep-modal-pin" class="pasidea-icon-button keep-pin-btn" aria-pressed="false" aria-label="上部に固定" title="上部に固定">
+                <span class="pasidea-button-face"><svg class="pasidea-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3H8v2l2 2v5l-3 3v2h4v4l1 1 1-1v-4h4v-2l-3-3V7l2-2V3Z"/></svg></span>
+            </button>
+            <button type="button" id="keep-modal-close-btn" class="pasidea-icon-button" aria-label="保存して閉じる" title="閉じる">
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
+            </button>
+        </header>
+
+        <div id="keep-modal-text-stage" class="keep-compose-text-wrap">
+            <div class="memo-toolbar" role="toolbar" aria-label="文字装飾">
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="bold" title="太字" aria-label="太字">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_bold</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="italic" title="斜体" aria-label="斜体">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_italic</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="underline" title="下線" aria-label="下線">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_underlined</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="strikeThrough" title="取り消し線" aria-label="取り消し線">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">strikethrough_s</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="heading" title="見出し" aria-label="見出し">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">title</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="highlight" title="マーカー" aria-label="マーカー">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">ink_highlighter</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="insertUnorderedList" title="箇条書き" aria-label="箇条書き">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_list_bulleted</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="quote" title="引用" aria-label="引用">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_quote</span></span>
+                </button>
+                <button type="button" class="pasidea-icon-button memo-tool-btn" data-modal-fmt="removeFormat" title="装飾クリア" aria-label="装飾クリア">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">format_clear</span></span>
+                </button>
+            </div>
+            <div id="keep-modal-editor" class="memo-editor pasidea-textarea" contenteditable="true" role="textbox" aria-multiline="true" aria-label="メモ本文" data-placeholder="メモを入力…"></div>
+        </div>
+
+        <div id="keep-modal-list-stage" class="keep-compose-list-wrap" hidden>
+            <div id="keep-modal-checklist" class="keep-checklist-box"></div>
+        </div>
+
+        <div id="keep-modal-active-labels" class="keep-active-labels-row" hidden></div>
+
+        <div class="keep-modal-settings-box">
+            <span class="pasidea-caption">背景色</span>
+            <div id="keep-modal-colors"></div>
+        </div>
+
+        <details class="pasidea-disclosure keep-modal-labels-disclosure">
+            <summary>
+                <span>ラベルを編集・追加</span>
+                <svg class="pasidea-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </summary>
+            <div class="pasidea-disclosure-content" id="keep-modal-labels"></div>
+        </details>
+
+        <footer class="keep-compose-footer">
+            <div class="pasidea-actions">
+                <button type="button" id="keep-modal-mode-btn" class="pasidea-button pasidea-button-secondary">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check_box</span><span id="keep-modal-mode-label">リストに変換</span></span>
+                </button>
+                <button type="button" id="keep-modal-copy-btn" class="pasidea-button pasidea-button-outline">
+                    <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">content_copy</span><span>コピー</span></span>
+                </button>
+                <span id="keep-modal-meta" class="pasidea-caption pasidea-number">0文字</span>
+            </div>
+            <button type="button" id="keep-modal-save-btn" class="pasidea-button pasidea-button-primary">
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">check</span><span>完了</span></span>
+            </button>
+        </footer>
+    </div>
+</dialog>
+
+<!-- Keepメモ ラベル管理ダイアログ -->
+<dialog id="keep-labels-dialog" class="pasidea-dialog pasidea-glass pds5-modal-dialog" aria-labelledby="keep-labels-dialog-title">
+    <div class="pasidea-stack">
+        <header class="pasidea-card-header">
+            <h2 id="keep-labels-dialog-title" class="pasidea-title">ラベルの管理</h2>
+            <button type="button" id="keep-labels-dialog-close" class="pasidea-icon-button" aria-label="閉じる">
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
+            </button>
+        </header>
+        <form id="keep-manager-add-form" class="keep-label-picker-add">
+            <input type="text" id="keep-manager-new-label" class="pasidea-input" placeholder="新しいラベル名を作成..." maxlength="24" aria-label="新しいラベル名">
+            <button type="submit" class="pasidea-button pasidea-button-primary">
+                <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">add</span><span>作成</span></span>
+            </button>
+        </form>
+        <div id="keep-manager-label-list" class="keep-manager-list"></div>
+        <footer class="pds5-dialog-footer-end pasidea-actions">
+            <button type="button" id="keep-labels-dialog-done" class="pasidea-button pasidea-button-primary">
+                <span class="pasidea-button-face">完了</span>
+            </button>
+        </footer>
+    </div>
+</dialog>
+
+<!-- 設定サイドパネル（Quickパネル） -->
+<div class="settings-panel loom-float pasidea-glass" id="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settings-title" inert>
     <div class="settings-header popup-modal-header">
         <div class="quickpanel-brand">
             <span class="quickpanel-brand-icon" aria-hidden="true"><span class="material-symbols-outlined">dashboard_customize</span></span>
             <div class="quickpanel-brand-copy">
                 <h2 id="settings-title" class="pasidea-title">Quickパネル</h2>
-                <p class="pasidea-caption">空間・配色・表示をカスタマイズ</p>
+                <p class="pasidea-caption">PDS5 質感・配色・表示をカスタマイズ</p>
             </div>
         </div>
         <button type="button" class="loom-icon-button pasidea-icon-button icon-btn close-action" aria-label="設定を閉じる" title="閉じる" onclick="toggleSettings()">
@@ -723,11 +1199,11 @@
             </div>
         </div>
 
-        <!-- カラーコンビ -->
+        <!-- カラーコンビ (PDS5 新5種) -->
         <div class="settings-section loom-weave pasidea-card pasidea-stack" data-setting-category="appearance">
             <div class="quickpanel-section-head">
-                <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">contrast</span> カラーコンビ</h3>
-                <p class="pasidea-caption settings-help">8種の知覚均等パレットから空間の色調を選択します</p>
+                <h3 class="pasidea-heading settings-label"><span class="material-symbols-outlined" aria-hidden="true">contrast</span> カラーコンビ（PDS5）</h3>
+                <p class="pasidea-caption settings-help">Solid / Liquid Glass の双方で透明感と可読性を両立する新5種パレット</p>
             </div>
             <div class="pasidea-choice-group color-combo-grid" id="color-combos"></div>
         </div>
@@ -809,15 +1285,15 @@
             <div class="stability-quick-head">
                 <div class="quickpanel-section-head">
                     <h3 class="pasidea-heading settings-label" id="stability-settings-title"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> 安定性チェック</h3>
-                    <p class="pasidea-caption settings-help">描画フレーム波形・イベント応答・端末保存I/O・DOM効率・Loom対応の5軸を約3秒でリアルタイム診断します。</p>
+                    <p class="pasidea-caption settings-help">描画フレーム波形・イベント応答・端末保存I/O・DOM効率・PDS5対応の5軸を約3秒でリアルタイム診断します。</p>
                 </div>
                 <span id="stability-last-pill" class="loom-badge pasidea-badge loom-tabular">未計測</span>
             </div>
             <div class="stability-axis-pills" aria-hidden="true">
-                <span class="loom-badge">描画FPS・ジッター</span>
-                <span class="loom-badge">応答レイテンシ</span>
-                <span class="loom-badge">保存I/O・容量</span>
-                <span class="loom-badge">DOM・エンジン</span>
+                <span class="pasidea-badge">描画FPS・ジッター</span>
+                <span class="pasidea-badge">応答レイテンシ</span>
+                <span class="pasidea-badge">保存I/O・容量</span>
+                <span class="pasidea-badge">DOM・エンジン</span>
             </div>
             <div class="pasidea-actions">
                 <button type="button" class="loom-button pasidea-button pasidea-button-secondary tonal-btn stability-check-trigger" id="stability-check-open" aria-haspopup="dialog" aria-controls="stability-check">
@@ -848,7 +1324,7 @@
 
         <section class="settings-about pasidea-card pasidea-stack" aria-labelledby="settings-about-title" data-setting-category="advanced">
             <h3 id="settings-about-title" class="pasidea-heading">情報</h3>
-            <p class="settings-about-version pasidea-body">LifeTop10 LTS Access · Pasidea Loom 1.0</p>
+            <p class="settings-about-version pasidea-body">LifeTop10 LTS Access · Pasidea DesignSystem 5.0</p>
             <details class="pasidea-disclosure environment-info">
                 <summary>
                     <span>推奨環境・対応環境</span>
@@ -857,13 +1333,10 @@
                 <div class="pasidea-disclosure-content pasidea-stack">
                     <p>推奨：Windows・macOSの最新版Chrome／Edge。PCでは幅1280px以上、スマートフォンでは幅390px以上が見やすい構成です。</p>
                     <dl>
-                        <dt>PCブラウザ</dt><dd>Chrome・Edge・Firefox・Safariの現行安定版を対応対象としています。SafariはmacOS版が対象です。</dd>
-                        <dt>スマートフォン・タブレット</dt><dd>AndroidのChrome、iPhone・iPadのSafariの現行版。タッチ操作に対応し、幅320pxからレイアウトを調整します。横向きの狭い画面ではスクロールをご利用ください。</dd>
-                        <dt>端末内保存</dt><dd>タスク・メモ・ブックマーク・設定はすべてこのブラウザの端末内に保存されます。外部API通信・クラウド同期・バックアップ出力は停止しています。ブラウザのデータ削除で端末の保存内容も消えます。</dd>
-                        <dt>制限がある環境</dt><dd>プライベートブラウズでは保存内容が終了時に失われることがあります。SNSなどのアプリ内ブラウザでは通常のChromeやSafariで開き直してください。古いブラウザ、Internet Explorer、JavaScript無効、サイトデータ保存禁止、file://での直接起動は対象外です。</dd>
-                        <dt>操作と見やすさ</dt><dd>キーボード・マウス・タッチ操作に対応。Quickパネルでテーマ・カラーコンビ・快適性モード・情報密度・文字サイズを変更できます。</dd>
+                        <dt>PCブラウザ</dt><dd>Chrome・Edge・Firefox・Safariの現行安定版を対応対象としています。</dd>
+                        <dt>スマートフォン・タブレット</dt><dd>AndroidのChrome、iPhone・iPadのSafariの現行版。タッチ操作に対応し、幅320pxからレイアウトを自動調整します。</dd>
+                        <dt>端末内保存</dt><dd>予定・タスク・Keepメモ・ブックマーク・設定はすべてこのブラウザの端末内に保存されます。</dd>
                     </dl>
-                    <p class="pasidea-caption settings-help">上記は設計上の対応対象です。すべてのOS・端末の組み合わせで実機検証済みという意味ではありません。</p>
                 </div>
             </details>
         </section>
@@ -872,17 +1345,17 @@
 
 <footer class="app-footer">
     <span class="footer-brand"><img class="footer-brand-icon" src="icons/icon-192.png" alt="" width="20" height="20" decoding="async">LifeTop</span>
-    <span>全部ここで。</span>
+    <span>迷わない、透き通るUI。</span>
 </footer>
 <div id="storage-status" class="storage-status" data-role="ambient" role="status" hidden></div>
 
-<dialog id="stability-check" class="pasidea-dialog loom-float sync-guide stability-check" data-agency="observing" aria-labelledby="stability-check-title" aria-describedby="stability-check-description">
+<dialog id="stability-check" class="pasidea-dialog pasidea-glass loom-float sync-guide stability-check" data-agency="observing" aria-labelledby="stability-check-title" aria-describedby="stability-check-description">
     <div class="stability-dialog-shell pasidea-stack">
         <header class="stability-dialog-header">
             <div class="stability-title-group">
                 <span class="stability-eyebrow">REALTIME SYSTEM DIAGNOSTICS</span>
                 <h2 id="stability-check-title" class="pasidea-title">安定性チェック</h2>
-                <p id="stability-check-description" class="pasidea-caption">約3秒で描画フレーム安定度・操作応答・端末ストレージI/O・DOM負荷・空間エンジン対応を総合診断します。</p>
+                <p id="stability-check-description" class="pasidea-caption">約3秒で描画フレーム安定度・操作応答・端末ストレージI/O・DOM負荷・PDS5エンジン対応を総合診断します。</p>
             </div>
             <button type="button" class="loom-icon-button pasidea-icon-button icon-btn" id="stability-check-head-close" aria-label="閉じる" title="閉じる">
                 <span class="loom-button-face pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">close</span></span>
@@ -911,7 +1384,7 @@
                 <div class="stability-waveform" id="stability-waveform" aria-hidden="true"></div>
                 <div id="stability-check-acting-region" class="loom-acting-bar stability-acting-bar" hidden>
                     <div id="stability-check-progress" class="loom-progress pasidea-progress" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="安定性チェックの進行状況">
-                        <div id="stability-check-progress-bar" class="loom-progress-bar pasidea-progress-bar loom-lumina-flow" style="inline-size: 0%;"></div>
+                        <div id="stability-check-progress-bar" class="loom-progress-bar pasidea-progress-bar pasidea-lumina-guide" style="inline-size: 0%;"></div>
                     </div>
                     <button type="button" class="loom-button pasidea-button pasidea-button-secondary" data-variant="subtle" id="stability-check-stop">
                         <span class="loom-button-face pasidea-button-face">計測を停止</span>
@@ -932,7 +1405,7 @@
 
 <div class="modal-overlay" id="bookmark-dialog-overlay" onclick="closeBookmarkDialog()"></div>
 <div class="popup-modal" id="bookmark-dialog" role="dialog" aria-modal="true" aria-labelledby="bookmark-dialog-title" inert>
-    <div class="popup-modal-card loom-float">
+    <div class="popup-modal-card pasidea-glass loom-float">
         <div class="popup-modal-header">
             <div>
                 <h3 id="bookmark-dialog-title" class="pasidea-title">Quickアクセスを追加</h3>
@@ -977,7 +1450,7 @@
                                 <strong id="bm-folder-live-name">新しいフォルダ</strong>
                                 <span class="pasidea-caption">Quickアクセス · メイン一覧に作成</span>
                             </div>
-                            <span class="loom-badge loom-badge-accent">0サイト</span>
+                            <span class="pasidea-badge pasidea-badge-primary">0サイト</span>
                         </div>
                         <ul class="bm-folder-preview-tips">
                             <li><span class="material-symbols-outlined">check_circle</span><span>ドラッグ＆ドロップまたは編集モードからサイトを整理できます</span></li>
@@ -995,8 +1468,8 @@
     </div>
 </div>
 
-<div id="pasidea-toast-region" class="pasidea-toast-region loom-ambient" data-role="ambient" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="pasidea-toast-region" class="pasidea-toast-region pasidea-glass-pill loom-ambient" data-role="ambient" role="status" aria-live="polite" aria-atomic="true"></div>
 
-<script type="module" src="./js/main.js?v=10-access-details"></script>
+<script type="module" src="./js/main.js?v=pds5"></script>
 </body>
 </html>

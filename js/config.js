@@ -10,6 +10,8 @@ const UPDATE_CONFIG = {
 
 const STORAGE_KEY = 'lifetop_v1_0_data';
 const themes = [
+    "#1D5CD6", "#246B52", "#9A4B2C", "#5E46B8", "#3D526B",
+    "#8FB8FF", "#7AD9B3", "#F5AC8B", "#BEB0FF", "#A5BCD6",
     "#1E56C8", "#0F766E", "#B84A27", "#6941C6", "#8A5A19",
     "#A63A6C", "#0E6F8C", "#475063", "#2457B8", "#286A4B",
     "#845B32", "#634EA0", "#3D5673",
@@ -95,7 +97,15 @@ const bgGradients = {
     'gradient-cherry': '#441B26'
 };
 
-const PDS4_COMBO_IDS = [
+const PDS5_COMBO_IDS = [
+    'aether-blue',
+    'verbena-sage',
+    'terracotta-warm',
+    'iris-prism',
+    'obsidian-slate'
+];
+const PDS4_COMBO_IDS = PDS5_COMBO_IDS;
+const LEGACY_COMBO_IDS = Object.freeze([
     'cobalt-silk',
     'emerald-dew',
     'coral-bloom',
@@ -103,153 +113,135 @@ const PDS4_COMBO_IDS = [
     'amber-honey',
     'sakura-quartz',
     'glacier-cyan',
-    'graphite-ink'
-];
-const LEGACY_COMBO_IDS = Object.freeze([
+    'graphite-ink',
     'blue-breeze',
     'forest-calm',
     'sand-milk',
     'lavender-mist',
     'slate-modern'
 ]);
-const LOOM_SEED_IDS = ['cobalt', 'emerald', 'coral', 'iris', 'amber', 'sakura', 'glacier', 'graphite'];
-const LOOM_COMFORT_MODES = ['flow', 'focus', 'quiet'];
+const LOOM_SEED_IDS = ['aether', 'verbena', 'terracotta', 'iris', 'obsidian'];
+const PDS5_COMFORT_MODES = ['standard', 'calm'];
+const LOOM_COMFORT_MODES = PDS5_COMFORT_MODES;
+const PDS5_SURFACE_MODES = ['liquid', 'solid'];
 
 const LOOM_COMBO_TO_SEED = Object.freeze({
-    'cobalt-silk': 'cobalt',
-    'emerald-dew': 'emerald',
-    'coral-bloom': 'coral',
-    'iris-velvet': 'iris',
-    'amber-honey': 'amber',
-    'sakura-quartz': 'sakura',
-    'glacier-cyan': 'glacier',
-    'graphite-ink': 'graphite',
-    cobalt: 'cobalt',
-    emerald: 'emerald',
-    coral: 'coral',
+    'aether-blue': 'aether',
+    'verbena-sage': 'verbena',
+    'terracotta-warm': 'terracotta',
+    'iris-prism': 'iris',
+    'obsidian-slate': 'obsidian',
+    aether: 'aether',
+    verbena: 'verbena',
+    terracotta: 'terracotta',
     iris: 'iris',
-    amber: 'amber',
-    sakura: 'sakura',
-    glacier: 'glacier',
-    graphite: 'graphite',
-    'blue-breeze': 'cobalt',
-    'forest-calm': 'emerald',
-    'sand-milk': 'amber',
+    obsidian: 'obsidian',
+    'cobalt-silk': 'aether',
+    'emerald-dew': 'verbena',
+    'coral-bloom': 'terracotta',
+    'iris-velvet': 'iris',
+    'amber-honey': 'terracotta',
+    'sakura-quartz': 'iris',
+    'glacier-cyan': 'aether',
+    'graphite-ink': 'obsidian',
+    cobalt: 'aether',
+    emerald: 'verbena',
+    coral: 'terracotta',
+    amber: 'terracotta',
+    sakura: 'iris',
+    glacier: 'aether',
+    graphite: 'obsidian',
+    'blue-breeze': 'aether',
+    'forest-calm': 'verbena',
+    'sand-milk': 'terracotta',
     'lavender-mist': 'iris',
-    'slate-modern': 'graphite',
-    blue: 'cobalt',
-    forest: 'emerald',
-    sand: 'amber',
+    'slate-modern': 'obsidian',
+    blue: 'aether',
+    forest: 'verbena',
+    sand: 'terracotta',
     lavender: 'iris',
-    slate: 'graphite'
+    slate: 'obsidian'
 });
 
 const LOOM_SEED_TO_COMBO = Object.freeze({
-    cobalt: 'cobalt-silk',
-    emerald: 'emerald-dew',
-    coral: 'coral-bloom',
-    iris: 'iris-velvet',
-    amber: 'amber-honey',
-    sakura: 'sakura-quartz',
-    glacier: 'glacier-cyan',
-    graphite: 'graphite-ink',
-    blue: 'cobalt-silk',
-    forest: 'emerald-dew',
-    sand: 'amber-honey',
-    lavender: 'iris-velvet',
-    slate: 'graphite-ink'
+    aether: 'aether-blue',
+    verbena: 'verbena-sage',
+    terracotta: 'terracotta-warm',
+    iris: 'iris-prism',
+    obsidian: 'obsidian-slate',
+    cobalt: 'aether-blue',
+    emerald: 'verbena-sage',
+    coral: 'terracotta-warm',
+    amber: 'terracotta-warm',
+    sakura: 'iris-prism',
+    glacier: 'aether-blue',
+    graphite: 'obsidian-slate',
+    blue: 'aether-blue',
+    forest: 'verbena-sage',
+    sand: 'terracotta-warm',
+    lavender: 'iris-prism',
+    slate: 'obsidian-slate'
 });
 
 function resolveLoomSeed(value) {
-    return LOOM_COMBO_TO_SEED[value] || 'cobalt';
+    return LOOM_COMBO_TO_SEED[value] || 'aether';
 }
 
 function resolveComfortMode(value) {
-    if (value === 'focus') return 'focus';
-    if (value === 'quiet' || value === 'calm') return 'quiet';
-    return 'flow';
+    if (value === 'calm' || value === 'quiet') return 'calm';
+    return 'standard';
 }
 
 const colorCombos = [
     {
-        id: 'cobalt-silk',
-        seed: 'cobalt',
-        hue: 248,
-        chroma: 0.16,
-        name: 'コバルトシルク',
-        desc: '澄み切った深蒼と透明感の基準空間',
+        id: 'aether-blue',
+        seed: 'aether',
+        name: 'Aether Blue',
+        desc: '透明感・誠実・迷わない標準配色',
         bgType: 'canvas-clean',
-        theme: '#1E56C8'
+        theme: '#1D5CD6',
+        lightPrimary: '#1D5CD6',
+        darkPrimary: '#8FB8FF'
     },
     {
-        id: 'emerald-dew',
-        seed: 'emerald',
-        hue: 168,
-        chroma: 0.125,
-        name: 'エメラルドデュー',
-        desc: '朝露のように瑞々しいティールグリーン',
+        id: 'verbena-sage',
+        seed: 'verbena',
+        name: 'Verbena Sage',
+        desc: '静謐・自然・長時間の閲覧や記録',
         bgType: 'canvas-clean',
-        theme: '#0F766E'
+        theme: '#246B52',
+        lightPrimary: '#246B52',
+        darkPrimary: '#7AD9B3'
     },
     {
-        id: 'coral-bloom',
-        seed: 'coral',
-        hue: 32,
-        chroma: 0.135,
-        name: 'コーラルブルーム',
-        desc: '陽だまりのように温かく華やぐコーラル',
+        id: 'terracotta-warm',
+        seed: 'terracotta',
+        name: 'Terracotta Warm',
+        desc: '温もり・知性・ライフスタイルや日記',
         bgType: 'canvas-clean',
-        theme: '#B84A27'
+        theme: '#9A4B2C',
+        lightPrimary: '#9A4B2C',
+        darkPrimary: '#F5AC8B'
     },
     {
-        id: 'iris-velvet',
+        id: 'iris-prism',
         seed: 'iris',
-        hue: 284,
-        chroma: 0.14,
-        name: 'アイリスベルベット',
-        desc: '創造性を引き出す知的なアイリス紫',
+        name: 'Iris Prism',
+        desc: '創造性・洗練・AI対話や創作ツール',
         bgType: 'canvas-clean',
-        theme: '#6941C6'
+        theme: '#5E46B8',
+        lightPrimary: '#5E46B8',
+        darkPrimary: '#BEB0FF'
     },
     {
-        id: 'amber-honey',
-        seed: 'amber',
-        hue: 82,
-        chroma: 0.105,
-        name: 'アンバーハニー',
-        desc: '琥珀と蜂蜜のぬくもりある生活空間',
+        id: 'obsidian-slate',
+        seed: 'obsidian',
+        name: 'Obsidian Slate',
+        desc: '高集中・無彩色寄り・管理や業務画面',
         bgType: 'canvas-clean',
-        theme: '#8A5A19'
-    },
-    {
-        id: 'sakura-quartz',
-        seed: 'sakura',
-        hue: 348,
-        chroma: 0.125,
-        name: 'サクラクォーツ',
-        desc: '水晶のように柔らかく上品なローズ',
-        bgType: 'canvas-clean',
-        theme: '#A63A6C'
-    },
-    {
-        id: 'glacier-cyan',
-        seed: 'glacier',
-        hue: 212,
-        chroma: 0.12,
-        name: 'グレイシャーシアン',
-        desc: '氷河の空気のように涼やかなアクア',
-        bgType: 'canvas-clean',
-        theme: '#0E6F8C'
-    },
-    {
-        id: 'graphite-ink',
-        seed: 'graphite',
-        hue: 255,
-        chroma: 0.035,
-        name: 'グラファイトインク',
-        desc: '墨と黒鉛の静けさで集中する無彩色',
-        bgType: 'canvas-clean',
-        theme: '#475063'
+        theme: '#3D526B',
+        lightPrimary: '#3D526B',
+        darkPrimary: '#A5BCD6'
     }
 ];
 
@@ -456,13 +448,14 @@ let userConfig = {
         { id: 1, text: "LifeTopを自分好みに設定する", completed: false }
     ],
     theme: colorCombos[0].theme,
-    colorCombo: "cobalt-silk",
+    colorCombo: "aether-blue",
+    surfaceMode: "liquid",
     fontFamily: fontStyles[0].family,
     bgType: "canvas-clean",
     bgImage: "",
     colorMode: "system",
     density: "comfortable",
-    comfort: "flow",
+    comfort: "standard",
     motionMode: "standard",
     clock12h: false,
     clockShowSec: false,
@@ -477,6 +470,9 @@ let userConfig = {
     showYoutube: true,
     searchEngine: "google",
     syncTiming: 'every3',
+    keepNotes: [],
+    keepLabels: ['仕事', '個人', 'アイデア', '買い物'],
+    keepViewMode: 'grid',
     healthLog: {
         meals: {},
         medications: []
@@ -484,25 +480,22 @@ let userConfig = {
 };
 
 // Personal content is kept when resetting preferences.
-export const DEFAULT_CONTENT = JSON.parse(JSON.stringify({memo:userConfig.memo, memoHtml:userConfig.memoHtml, bookmarks:userConfig.bookmarks, todoList:userConfig.todoList}));
+export const DEFAULT_CONTENT = JSON.parse(JSON.stringify({memo:userConfig.memo, memoHtml:userConfig.memoHtml, keepNotes:userConfig.keepNotes, keepLabels:userConfig.keepLabels, bookmarks:userConfig.bookmarks, todoList:userConfig.todoList}));
 const DEFAULT_SETTINGS = Object.freeze(Object.fromEntries(
     Object.entries(userConfig).filter(([key, value]) =>
-        !['memo', 'memoHtml'].includes(key) && typeof value !== 'object')
+        !['memo', 'memoHtml', 'keepViewMode'].includes(key) && typeof value !== 'object')
 ));
 
 function inferLegacyCombo(parsed) {
-    if (PDS4_COMBO_IDS.includes(parsed.colorCombo)) return parsed.colorCombo;
+    if (PDS5_COMBO_IDS.includes(parsed.colorCombo)) return parsed.colorCombo;
     if (LOOM_COMBO_TO_SEED[parsed.colorCombo]) return LOOM_SEED_TO_COMBO[LOOM_COMBO_TO_SEED[parsed.colorCombo]];
     if (LOOM_SEED_TO_COMBO[parsed.seed]) return LOOM_SEED_TO_COMBO[parsed.seed];
     const bg = parsed.bgType || '';
-    if (['loom-komorebi', 'loom-aurora', 'gradient-matcha', 'gradient-aurora', 'gradient-leaf', 'gradient-teal', 'gradient-cyber'].includes(bg)) return 'emerald-dew';
-    if (['loom-dawn', 'gradient-sunset', 'gradient-sunrise', 'gradient-cherry'].includes(bg)) return 'coral-bloom';
-    if (['loom-dune', 'loom-paper', 'gradient-cocoa', 'gradient-citrus'].includes(bg)) return 'amber-honey';
-    if (['loom-twilight', 'loom-cosmos', 'gradient-lavender', 'gradient-plum', 'gradient-indigo'].includes(bg)) return 'iris-velvet';
-    if (['loom-sakura', 'gradient-rose', 'gradient-berry'].includes(bg)) return 'sakura-quartz';
-    if (['loom-fjord', 'gradient-deepsea', 'gradient-neon'].includes(bg)) return 'glacier-cyan';
-    if (['loom-monolith', 'gradient-dark', 'gradient-midnight'].includes(bg)) return 'graphite-ink';
-    return 'cobalt-silk';
+    if (['loom-komorebi', 'loom-aurora', 'gradient-matcha', 'gradient-aurora', 'gradient-leaf', 'gradient-teal', 'gradient-cyber'].includes(bg)) return 'verbena-sage';
+    if (['loom-dawn', 'loom-dune', 'loom-paper', 'gradient-sunset', 'gradient-sunrise', 'gradient-cherry', 'gradient-cocoa', 'gradient-citrus'].includes(bg)) return 'terracotta-warm';
+    if (['loom-twilight', 'loom-cosmos', 'loom-sakura', 'gradient-lavender', 'gradient-plum', 'gradient-indigo', 'gradient-rose', 'gradient-berry'].includes(bg)) return 'iris-prism';
+    if (['loom-monolith', 'gradient-dark', 'gradient-midnight'].includes(bg)) return 'obsidian-slate';
+    return 'aether-blue';
 }
 
 function mergeUserConfig(parsed) {
@@ -594,22 +587,63 @@ function mergeUserConfig(parsed) {
     const resolvedDensity = ['comfortable', 'spacious', 'compact', 'focus'].includes(parsed.density)
         ? parsed.density
         : (parsed.compactLayout === true ? 'compact' : 'comfortable');
-    const resolvedComfort = ['flow', 'focus', 'quiet', 'standard', 'calm'].includes(parsed.comfort)
+    const resolvedComfort = ['standard', 'calm', 'flow', 'focus', 'quiet'].includes(parsed.comfort)
         ? resolveComfortMode(parsed.comfort)
-        : 'flow';
+        : 'standard';
+    const resolvedSurface = ['liquid', 'solid'].includes(parsed.surfaceMode) ? parsed.surfaceMode : 'liquid';
     const resolvedColorMode = ['system', 'light', 'dark'].includes(parsed.colorMode) ? parsed.colorMode : 'system';
+
+    const VALID_NOTE_COLORS = ['default', 'aether', 'verbena', 'terracotta', 'amber', 'iris', 'rose', 'slate'];
+    const safeKeepNotes = Array.isArray(parsed.keepNotes)
+        ? parsed.keepNotes
+            .filter(n => n && typeof n === 'object' && typeof n.id === 'string' && n.id.trim())
+            .slice(0, 1000)
+            .map(n => ({
+                id: n.id.trim().slice(0, 80),
+                title: typeof n.title === 'string' ? n.title.slice(0, 200) : '',
+                type: n.type === 'checklist' ? 'checklist' : 'text',
+                content: typeof n.content === 'string' ? n.content.slice(0, 20000) : '',
+                html: typeof n.html === 'string' ? n.html.slice(0, 40000) : '',
+                items: Array.isArray(n.items)
+                    ? n.items
+                        .filter(it => it && typeof it === 'object' && typeof it.text === 'string')
+                        .slice(0, 200)
+                        .map((it, idx) => ({
+                            id: typeof it.id === 'string' && it.id ? it.id : `item_${idx}`,
+                            text: it.text.slice(0, 500),
+                            checked: Boolean(it.checked)
+                        }))
+                    : [],
+                color: VALID_NOTE_COLORS.includes(n.color) ? n.color : 'default',
+                pinned: Boolean(n.pinned),
+                archived: Boolean(n.archived),
+                trashed: Boolean(n.trashed),
+                labels: Array.isArray(n.labels)
+                    ? [...new Set(n.labels.filter(l => typeof l === 'string' && l.trim()).map(l => l.trim().slice(0, 30)))].slice(0, 12)
+                    : [],
+                createdAt: Number.isFinite(n.createdAt) ? n.createdAt : Date.now(),
+                updatedAt: Number.isFinite(n.updatedAt) ? n.updatedAt : Date.now()
+            }))
+        : [];
+    const safeKeepLabels = Array.isArray(parsed.keepLabels)
+        ? [...new Set(parsed.keepLabels.filter(l => typeof l === 'string' && l.trim()).map(l => l.trim().slice(0, 30)))].slice(0, 40)
+        : userConfig.keepLabels;
 
     userConfig = {
         ...userConfig,
         ...parsed,
         memo: typeof parsed.memo === 'string' ? parsed.memo : userConfig.memo,
         memoHtml: typeof parsed.memoHtml === 'string' ? parsed.memoHtml : '',
+        keepNotes: safeKeepNotes,
+        keepLabels: safeKeepLabels,
+        keepViewMode: parsed.keepViewMode === 'list' ? 'list' : 'grid',
         bookmarks: safeBookmarks,
         todoList: safeTodos,
         theme: themes.includes(parsed.theme) || colorCombos.some(combo => combo.theme === parsed.theme)
             ? parsed.theme
             : (colorCombos.find(c => c.id === resolvedCombo)?.theme || userConfig.theme),
         colorCombo: resolvedCombo,
+        surfaceMode: resolvedSurface,
         fontFamily: fontStyles.some(font => font.family === parsed.fontFamily)
             ? parsed.fontFamily
             : userConfig.fontFamily,
@@ -647,6 +681,9 @@ function mergeUserConfig(parsed) {
 export {
     UPDATE_CONFIG,
     STORAGE_KEY,
+    PDS5_COMBO_IDS,
+    PDS5_COMFORT_MODES,
+    PDS5_SURFACE_MODES,
     PDS4_COMBO_IDS,
     LEGACY_COMBO_IDS,
     LEGACY_FONT_FAMILIES,

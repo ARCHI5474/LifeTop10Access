@@ -2,7 +2,7 @@
    Strictly adheres to LOOM-COL-001 (100% --loom-* OKLCH tokens, zero raw hex/rgb/hsl)
    and LOOM-LAY-001 / LOOM-LAY-002 (@container driven, zero numeric z-index). */
 
-body #game-modal.gamebox-plus {
+body .gamebox-plus {
   --gamebox-gap: var(--loom-space-16);
   --loom-chess-frame: oklch(32% 0.036 62);
   --loom-chess-sq-light: oklch(91.5% 0.028 84);
@@ -13,6 +13,9 @@ body #game-modal.gamebox-plus {
   --loom-chess-piece-w-shadow: oklch(16% 0.02 250 / 88%);
   --loom-chess-piece-b: oklch(18% 0.02 255);
   --loom-chess-piece-b-halo: oklch(98% 0.008 86 / 82%);
+}
+
+body #game-modal.gamebox-plus {
   inset: 0 !important;
   top: 0 !important;
   bottom: 0 !important;
@@ -38,7 +41,7 @@ body #game-modal.gamebox-plus:not([open]) { display: none; }
 body #game-modal.gamebox-plus[open] { display: block; }
 #game-modal.gamebox-plus::backdrop { background: var(--pasidea-scrim); }
 
-body #game-modal.gamebox-plus .gamebox-shell {
+body .gamebox-plus .gamebox-shell {
   display: flex;
   flex-direction: column;
   gap: var(--pasidea-space-16);
@@ -408,13 +411,13 @@ body #game-modal.gamebox-plus .gamebox-shell {
   min-height: 0;
 }
 
-body #game-modal.gamebox-plus .game-modal-body {
+body .gamebox-plus .game-modal-body {
   flex: 1 1 0;
   min-height: 0;
   overflow: auto;
 }
 
-body #game-modal.gamebox-plus .game-stage-wrap {
+body .gamebox-plus .game-stage-wrap {
   background: var(--pasidea-surface-container-low);
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
   border-radius: var(--pasidea-radius-lg);
@@ -422,24 +425,24 @@ body #game-modal.gamebox-plus .game-stage-wrap {
   box-shadow: none;
 }
 
-body #game-modal.gamebox-plus .game-sidebar {
+body .gamebox-plus .game-sidebar {
   justify-content: flex-start;
   overflow-y: auto;
   padding-inline-end: var(--pasidea-space-4);
   gap: var(--pasidea-space-12);
 }
 
-body #game-modal.gamebox-plus .game-stats-grid {
+body .gamebox-plus .game-stats-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--pasidea-space-8);
 }
 
-body #game-modal.gamebox-plus .go-stats-grid {
+body .gamebox-plus .go-stats-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-body #game-modal.gamebox-plus .game-stat-box {
+body .gamebox-plus .game-stat-box {
   padding: var(--pasidea-space-8);
   border-radius: var(--pasidea-radius-md);
   background: var(--pasidea-surface-container);
@@ -447,8 +450,8 @@ body #game-modal.gamebox-plus .game-stat-box {
   box-shadow: none;
 }
 
-body #game-modal.gamebox-plus .game-status-banner,
-body #game-modal.gamebox-plus .extra-game-status {
+body .gamebox-plus .game-status-banner,
+body .gamebox-plus .extra-game-status {
   margin: 0;
   padding: var(--pasidea-space-12);
   border-radius: var(--pasidea-radius-md);
@@ -459,25 +462,25 @@ body #game-modal.gamebox-plus .extra-game-status {
   text-align: center;
 }
 
-body #game-modal.gamebox-plus .game-sidebar .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
+body .gamebox-plus .game-sidebar .pasidea-button:not([hidden]):is(:hover, :not(:hover), :active) {
   min-block-size: 42px !important;
   min-inline-size: 0 !important;
 }
 
-body #game-modal.gamebox-plus .game-sidebar .pasidea-button > .pasidea-button-face {
+body .gamebox-plus .game-sidebar .pasidea-button > .pasidea-button-face {
   min-block-size: 42px;
   padding: var(--pasidea-space-8) var(--pasidea-space-12);
   font-size: var(--pasidea-text-caption);
   white-space: nowrap;
 }
 
-body #game-modal.gamebox-plus .game-segmented {
+body .gamebox-plus .game-segmented {
   flex-wrap: nowrap;
   padding: var(--pasidea-space-4);
   gap: var(--pasidea-space-4);
 }
 
-body #game-modal.gamebox-plus .game-seg-btn:is(:hover, :not(:hover)) {
+body .gamebox-plus .game-seg-btn:is(:hover, :not(:hover)) {
   min-block-size: 38px !important;
   min-inline-size: 0 !important;
   padding-inline: var(--pasidea-space-8);
@@ -534,13 +537,13 @@ body #game-modal.gamebox-plus .game-seg-btn:is(:hover, :not(:hover)) {
 }
 
 /* 2. Snake D-Pad */
-body #game-modal.gamebox-plus .snake-dpad {
+body .gamebox-plus .snake-dpad {
   grid-template-columns: repeat(3, 44px);
   grid-template-rows: repeat(2, 44px);
   gap: var(--pasidea-space-4);
 }
 
-body #game-modal.gamebox-plus .snake-dpad .dpad-btn {
+body .gamebox-plus .snake-dpad .dpad-btn {
   inline-size: 44px;
   block-size: 44px;
   min-block-size: 0;
@@ -563,13 +566,13 @@ body #game-modal.gamebox-plus .snake-dpad .dpad-btn {
   align-items: center;
 }
 
-body #game-modal.gamebox-plus .puzzle-board {
+body .gamebox-plus .puzzle-board {
   background: var(--pasidea-surface-container);
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
   border-radius: var(--pasidea-radius-lg);
 }
 
-body #game-modal.gamebox-plus .puzzle-tile:not(.is-blank) {
+body .gamebox-plus .puzzle-tile:not(.is-blank) {
   background: var(--pasidea-surface-container-lowest);
   color: var(--pasidea-on-surface);
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
@@ -577,20 +580,20 @@ body #game-modal.gamebox-plus .puzzle-tile:not(.is-blank) {
   box-shadow: var(--pasidea-elevation-soft);
 }
 
-body #game-modal.gamebox-plus .puzzle-tile.is-correct {
+body .gamebox-plus .puzzle-tile.is-correct {
   background: var(--pasidea-primary-container);
   color: var(--pasidea-on-primary-container);
   border-color: var(--pasidea-primary);
 }
 
-body #game-modal.gamebox-plus .puzzle-tile.is-hint {
+body .gamebox-plus .puzzle-tile.is-hint {
   border: 2px solid var(--pasidea-warning) !important;
   background: var(--pasidea-warning-container) !important;
   color: var(--pasidea-on-warning-container) !important;
   animation: none !important;
 }
 
-body #game-modal.gamebox-plus .puzzle-tile.is-blank {
+body .gamebox-plus .puzzle-tile.is-blank {
   background: var(--pasidea-surface-container-high);
   border: var(--pasidea-border-width) dashed var(--pasidea-outline);
   border-radius: var(--pasidea-radius-md);
@@ -598,18 +601,18 @@ body #game-modal.gamebox-plus .puzzle-tile.is-blank {
 }
 
 /* 4. Othello Board & Ratio Bar */
-body #game-modal.gamebox-plus .othello-ratio-bar {
+body .gamebox-plus .othello-ratio-bar {
   display: block !important;
   block-size: 8px;
 }
 
-body #game-modal.gamebox-plus .othello-score-card {
+body .gamebox-plus .othello-score-card {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--pasidea-space-8);
 }
 
-body #game-modal.gamebox-plus .othello-score-side {
+body .gamebox-plus .othello-score-side {
   display: flex;
   align-items: center;
   gap: var(--pasidea-space-8);
@@ -619,24 +622,24 @@ body #game-modal.gamebox-plus .othello-score-side {
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
 }
 
-body #game-modal.gamebox-plus .othello-board {
+body .gamebox-plus .othello-board {
   background: var(--pasidea-board-felt-frame);
   border: 3px solid var(--pasidea-board-felt-frame);
   border-radius: var(--pasidea-radius-lg);
   box-shadow: var(--pasidea-elevation-raised);
 }
 
-body #game-modal.gamebox-plus .othello-cell {
+body .gamebox-plus .othello-cell {
   background: var(--pasidea-board-felt-cell);
   border-color: var(--pasidea-board-felt-line);
 }
 
-body #game-modal.gamebox-plus .othello-cell.is-playable {
+body .gamebox-plus .othello-cell.is-playable {
   background: var(--pasidea-board-felt-playable);
 }
 
 /* 5. Authentic 9x9 Goban (囲碁) */
-body #game-modal.gamebox-plus #go-board.go-goban {
+body .gamebox-plus #go-board.go-goban {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-template-rows: repeat(9, minmax(0, 1fr));
@@ -719,7 +722,7 @@ body #game-modal.gamebox-plus #go-board.go-goban {
 }
 
 /* 6. Authentic Shogi Ban & Pentagonal Koma (将棋) */
-body #game-modal.gamebox-plus #shogi-board.shogi-ban {
+body .gamebox-plus #shogi-board.shogi-ban {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-template-rows: repeat(9, minmax(0, 1fr));
@@ -785,7 +788,7 @@ body #game-modal.gamebox-plus #shogi-board.shogi-ban {
   color: var(--pasidea-board-koma-promoted);
 }
 
-body #game-modal.gamebox-plus .extra-board button[data-owner="-1"] {
+body .gamebox-plus .extra-board button[data-owner="-1"] {
   transform: none !important;
 }
 
@@ -857,7 +860,7 @@ body #game-modal.gamebox-plus .extra-board button[data-owner="-1"] {
 }
 
 /* 7. Hit & Blow Console & Keypad */
-body #game-modal.gamebox-plus [data-game-pane="hitblow"].active {
+body .gamebox-plus [data-game-pane="hitblow"].active {
   display: block;
   height: 100%;
 }
@@ -905,7 +908,7 @@ body #game-modal.gamebox-plus [data-game-pane="hitblow"].active {
   border-color: var(--pasidea-primary);
 }
 
-body #game-modal.gamebox-plus #hit-form.hit-form {
+body .gamebox-plus #hit-form.hit-form {
   display: grid !important;
   grid-template-columns: minmax(0, 1fr) !important;
   gap: var(--pasidea-space-12) !important;
@@ -965,14 +968,14 @@ body #game-modal.gamebox-plus #hit-form.hit-form {
   padding: var(--pasidea-space-8);
 }
 
-body #game-modal.gamebox-plus .hit-history {
+body .gamebox-plus .hit-history {
   inline-size: 100%;
   height: auto;
   border-collapse: separate;
   border-spacing: 0 var(--pasidea-space-4);
 }
 
-body #game-modal.gamebox-plus #hit-history {
+body .gamebox-plus #hit-history {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: none;
@@ -980,7 +983,7 @@ body #game-modal.gamebox-plus #hit-history {
   max-height: none;
 }
 
-body #game-modal.gamebox-plus #hit-history tr {
+body .gamebox-plus #hit-history tr {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -991,13 +994,13 @@ body #game-modal.gamebox-plus #hit-history tr {
   border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
 }
 
-body #game-modal.gamebox-plus #hit-history tr.is-solved {
+body .gamebox-plus #hit-history tr.is-solved {
   background: var(--pasidea-success-container);
   color: var(--pasidea-on-success-container);
   border-color: var(--pasidea-success);
 }
 
-body #game-modal.gamebox-plus #hit-history td {
+body .gamebox-plus #hit-history td {
   position: static !important;
   font-size: var(--pasidea-text-label) !important;
 }
@@ -1040,7 +1043,7 @@ body #game-modal.gamebox-plus #hit-history td {
 }
 
 /* 8. Casual Boards: Tic-Tac-Toe, Memory Match & Lights Out */
-body #game-modal.gamebox-plus .casual-board button {
+body .gamebox-plus .casual-board button {
   border-radius: var(--pasidea-radius-lg);
   border: 2px solid var(--pasidea-outline-variant);
   background: var(--pasidea-surface-container-lowest);
@@ -1051,49 +1054,49 @@ body #game-modal.gamebox-plus .casual-board button {
 }
 
 /* Tic-Tac-Toe */
-body #game-modal.gamebox-plus .casual-board-tictactoe button.is-o {
+body .gamebox-plus .casual-board-tictactoe button.is-o {
   color: var(--pasidea-primary);
   background: var(--pasidea-primary-container);
   border-color: var(--pasidea-primary);
 }
-body #game-modal.gamebox-plus .casual-board-tictactoe button.is-x {
+body .gamebox-plus .casual-board-tictactoe button.is-x {
   color: var(--pasidea-on-secondary-container);
   background: var(--pasidea-secondary-container);
   border-color: var(--pasidea-secondary);
 }
-body #game-modal.gamebox-plus .casual-board-tictactoe button.is-win-cell {
+body .gamebox-plus .casual-board-tictactoe button.is-win-cell {
   background: var(--pasidea-primary) !important;
   color: var(--pasidea-on-primary) !important;
 }
 
 /* Memory Match */
-body #game-modal.gamebox-plus .casual-board-memory button:not(.is-open) {
+body .gamebox-plus .casual-board-memory button:not(.is-open) {
   background: var(--pasidea-surface-container-high);
   border-style: solid;
 }
-body #game-modal.gamebox-plus .casual-board-memory button:not(.is-open)::after {
+body .gamebox-plus .casual-board-memory button:not(.is-open)::after {
   content: "✦";
   font-size: 1.25rem;
   color: var(--pasidea-on-surface-variant);
   opacity: 0.45;
 }
-body #game-modal.gamebox-plus .casual-board-memory button.is-open {
+body .gamebox-plus .casual-board-memory button.is-open {
   background: var(--pasidea-primary-container);
   color: var(--pasidea-on-primary-container);
   border-color: var(--pasidea-primary);
 }
-body #game-modal.gamebox-plus .casual-board-memory button.is-matched {
+body .gamebox-plus .casual-board-memory button.is-matched {
   background: var(--pasidea-primary);
   color: var(--pasidea-on-primary);
   border-color: var(--pasidea-primary);
 }
 
 /* Lights Out */
-body #game-modal.gamebox-plus .casual-board-lights button {
+body .gamebox-plus .casual-board-lights button {
   background: var(--pasidea-surface-container);
   position: relative;
 }
-body #game-modal.gamebox-plus .casual-board-lights button::after {
+body .gamebox-plus .casual-board-lights button::after {
   content: "";
   inline-size: 36%;
   block-size: 36%;
@@ -1102,17 +1105,17 @@ body #game-modal.gamebox-plus .casual-board-lights button::after {
   margin: auto;
   display: block;
 }
-body #game-modal.gamebox-plus .casual-board-lights button.is-lit {
+body .gamebox-plus .casual-board-lights button.is-lit {
   background: var(--pasidea-primary);
   border-color: var(--pasidea-primary);
   box-shadow: var(--pasidea-elevation-raised);
 }
-body #game-modal.gamebox-plus .casual-board-lights button.is-lit::after {
+body .gamebox-plus .casual-board-lights button.is-lit::after {
   background: var(--pasidea-on-primary);
 }
 
 /* 9. Authentic Game 1: Grand Chess (本格チェス 8×8) */
-body #game-modal.gamebox-plus .chess-stage-wrap {
+body .gamebox-plus .chess-stage-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1395,16 +1398,19 @@ body #game-modal.gamebox-plus .chess-stage-wrap {
 }
 
 /* 10. Authentic Game 2: Sudoku Master (本格数独 9×9) */
-body #game-modal.gamebox-plus .sudoku-stage-wrap {
-  display: grid;
-  place-items: center;
+body .gamebox-plus .sudoku-stage-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .sudoku-board {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   grid-template-rows: repeat(9, minmax(0, 1fr));
-  inline-size: min(100%, 468px);
+  inline-size: 100%;
+  max-inline-size: 468px;
   aspect-ratio: 1;
   border: 2.5px solid var(--loom-ink);
   border-radius: var(--loom-radius-md);
@@ -1505,7 +1511,7 @@ body #game-modal.gamebox-plus .sudoku-stage-wrap {
   gap: var(--loom-space-8);
 }
 
-body #game-modal.gamebox-plus .sudoku-note-toggle.is-note-on {
+body .gamebox-plus .sudoku-note-toggle.is-note-on {
   --button-bg: var(--loom-accent) !important;
   --button-fg: var(--loom-on-accent) !important;
 }
