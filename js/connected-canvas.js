@@ -11,9 +11,9 @@ import {uiButton,icon} from './canvas-ui.js?v=10.0-ui8';
 import {openUIDialog, confirmDialog} from './ui-dialog.js';
 import {showToast, setAgencyState} from './ui-system.js?v=10-access-plus';
 import {renderCalendar} from './canvas-calendar-ui.js?v=10.0-ui3';
-import {GAMEBOX_TITLES} from './gamebox-plus.js?v=1';
+import {getActiveGameBoxTitles} from './gamebox-plus.js?v=1';
 import {SEARCH_KIND_META, buildSearchCatalog, queryIntegratedSearch, highlightSearchText} from './integrated-search.js?v=1.0';
-const titles={workspace:'ファイル',tasks:'Quickタスク',calendar:'カレンダー',search:'統合検索 · Smart Search',actions:'Quick Actions',flow:'Smart Flow',storage:'保存・復元'};
+const titles={workspace:'ファイル',tasks:'タスク',calendar:'カレンダー',search:'検索',actions:'クイック操作',flow:'自動化',storage:'保存・復元'};
 let state,panel='search',project='',folder='',trash=false,calendarView='month',anchor=new Date(),calendarOpenRequested=false,searchTimer,workspaceScope='files',statusTimer;
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID();
 const renderLegacyTasks=()=>{if($('todo-list'))renderTodoList();};
@@ -73,19 +73,17 @@ function render(){if(!state||!$('cc-dialog')?.open)return;$('cc-title').textCont
  if(panel==='search'){
  const kindKeys=['','task','memo','bookmark','event','game','tool'];
  if(state.projects.some(p=>!p.deletedAt)||state.files.some(f=>!f.deletedAt))kindKeys.push('workspace');
- root.innerHTML=`<header class="cc-page-heading cc-search-heading"><div><p class="cc-eyebrow">INTEGRATED SMART SEARCH</p><h2>LifeTop全体を、ひとつの検索で即起動。</h2><p class="cc-secondary">タスク・メモ・Quickアクセス（全カテゴリ160種＋フォルダ）・予定・GameBox+12種・各設定を横断検索します。</p></div><div class="cc-shortcut-badges" aria-hidden="true"><kbd>↑↓</kbd><span>選択</span><kbd>Enter</kbd><span>実行</span><kbd>Ctrl K</kbd></div></header>
- <div class="cc-search-box-wrap">
+ root.innerHTML=`<div class="cc-search-box-wrap">
    <div class="cc-search-input cc-search-capsule">
      ${icon('search')}
-     <input id="cc-query" type="search" autocomplete="off" placeholder="サイト名、タスク、メモの内容、ゲーム名、設定名を入力…" aria-label="統合検索キーワード" value="${esc(searchQuery)}">
-     <button type="button" id="cc-query-clear" class="cc-query-clear" aria-label="キーワードをクリア" ${searchQuery?'':'hidden'}>${icon('close')}</button>
+     <input id="cc-query" type="search" autocomplete="off" placeholder="サイト・予定・タスク・メモ・ゲームを検索…" aria-label="検索キーワード" value="${esc(searchQuery)}">
+     <button type="button" id="cc-query-clear" class="cc-query-clear" aria-label="クリア" ${searchQuery?'':'hidden'}>${icon('close')}</button>
    </div>
    <select id="cc-search-kind" class="cc-sr-only" aria-label="検索対象">${kindKeys.map(k=>`<option value="${k}" ${searchKind===k?'selected':''}>${SEARCH_KIND_META[k].label}</option>`).join('')}</select>
  </div>
- <div id="cc-kind-chips" class="cc-kind-chips" role="tablist" aria-label="検索カテゴリ絞り込み"></div>
+ <div id="cc-kind-chips" class="cc-kind-chips" role="tablist" aria-label="カテゴリ絞り込み"></div>
  <div class="cc-search-meta-bar">
    <p id="cc-result-count" class="cc-search-count" role="status"></p>
-   <span class="cc-search-hint">スペース区切りで複数キーワードAND検索</span>
  </div>
  <div id="cc-results" class="cc-search-results" role="listbox" aria-label="検索結果"></div>`;
  searchResults(searchQuery);
@@ -161,7 +159,7 @@ function searchResults(query){
   projects:state.projects,
   folders:state.folders,
   files:state.files,
-  games:GAMEBOX_TITLES
+  games:getActiveGameBoxTitles()
  });
  const kind=$('cc-search-kind')?.value??searchKind;
  const res=queryIntegratedSearch(catalog,{query,kind,limit:80});
@@ -180,8 +178,8 @@ function searchResults(query){
  }
 
  $('cc-result-count').textContent=res.hasQuery
-  ?`「${query.trim()}」に一致: ${res.total}件${res.total>80?'（上位80件を表示）':''}`
-  :`クイック起動・登録済み項目: ${res.total}件（キーワード入力で全160サイト・ゲーム・メモ全文も検索）`;
+  ?`${res.total}件`
+  :`おすすめ ${res.total}件`;
 
  if(!res.items.length){
   $('cc-results').innerHTML=`<div class="cc-empty">${icon('search')}<h4>一致する項目が見つかりません</h4><p>別のキーワードを試すか、上のカテゴリタブを「すべて」に切り替えてください。</p></div>`;
@@ -312,7 +310,7 @@ async function handle(a,id){
 }
 async function reminders(){if(!state)return;const now=Date.now(),due=[];for(const event of state.events)for(const occurrence of eventOccurrences(event,new Date(now-86400000),new Date(now+86400000)))for(const offset of [1440,60,10]){const at=+new Date(occurrence.start)-offset*60000,key=event.id+occurrence.start+offset;if(at<=now&&at>now-60000&&!state.notifications.includes(key))due.push({key,title:event.title,offset});}if(!due.length)return;try{await mutate(s=>s.notifications=[...s.notifications,...due.map(x=>x.key)].slice(-1000));for(const item of due){$('cc-notice').textContent=`予定: ${item.title}（${item.offset}分前）`;$('cc-notice').hidden=false;if('Notification'in window&&Notification.permission==='granted')new Notification('LifeTop Calendar',{body:item.title});if(state.sound){try{const ac=new AudioContext(),o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.15);o.onended=()=>ac.close();}catch{}}}}catch(e){status(e.message,true);}}
 function mountCanvasApp(){
- const d=document.createElement('dialog');d.id='cc-dialog';d.className='cc-dialog cc-app-view cc-app-popup ui-scope';d.dataset.theme=document.body.dataset.theme||'dark';d.innerHTML=`<header class="cc-app-header"><div class="cc-app-brand">${icon('search')}<div><small>LifeTop</small><h1 id="cc-title">Smart Search</h1></div></div><button class="cc-control cc-icon pasidea-icon-button" type="button" data-cc="close" aria-label="閉じる"><span class="pasidea-button-face">${icon('close')}</span></button></header><div class="cc-app-shell"><section class="cc-app-main"><p id="cc-dialog-status" class="cc-app-status" role="status" aria-live="polite"></p><div id="cc-body"><p class="cc-loading" role="status">作業データを読み込んでいます…</p></div></section></div>`;d.setAttribute('aria-labelledby','cc-title');document.body.append(d);
+ const d=document.createElement('dialog');d.id='cc-dialog';d.className='cc-dialog cc-app-view cc-app-popup ui-scope';d.dataset.theme=document.body.dataset.theme||'dark';d.innerHTML=`<header class="cc-app-header"><div class="cc-app-brand">${icon('search')}<h1 id="cc-title">検索</h1></div><button class="cc-control cc-icon pasidea-icon-button" type="button" data-cc="close" aria-label="閉じる"><span class="pasidea-button-face">${icon('close')}</span></button></header><div class="cc-app-shell"><section class="cc-app-main"><p id="cc-dialog-status" class="cc-app-status" role="status" aria-live="polite"></p><div id="cc-body"><p class="cc-loading" role="status">読み込み中…</p></div></section></div>`;d.setAttribute('aria-labelledby','cc-title');document.body.append(d);
 return d;
 }
 export async function initCanvas(){

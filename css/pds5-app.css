@@ -18,10 +18,93 @@ body.ui-system :is(.pasidea-button, .pasidea-icon-button, .pasidea-bottom-nav-it
   pointer-events: none !important;
 }
 
+body.ui-system .pasidea-topbar.dashboard-header {
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-line-subtle) !important;
+}
+
+body.ui-system .pasidea-topbar-inner {
+  max-inline-size: min(1160px, 100%) !important;
+  min-block-size: 60px !important;
+  padding-inline: var(--pasidea-space-24) !important;
+}
+
 body.ui-system .pasidea-topbar-inner,
 body.ui-system .header-left,
 body.ui-system .header-right {
   flex-wrap: nowrap !important;
+}
+
+body.ui-system .header-right {
+  gap: var(--pasidea-space-8) !important;
+}
+
+/* Balanced Topbar Pill & Icon Controls (48px hit target, crisp unified 40px visual pill) */
+body.ui-system .header-right > :is(.pds5-smart-search-btn, #user-badge):not([hidden]):is(:hover, :not(:hover), :active) {
+  min-block-size: var(--pasidea-control-height) !important;
+  padding-block: 4px !important;
+  padding-inline: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+body.ui-system .header-right > :is(.pds5-smart-search-btn, #user-badge) > .pasidea-button-face {
+  min-block-size: 40px !important;
+  block-size: 40px !important;
+  padding-inline: var(--pasidea-space-16) !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  color: var(--pasidea-on-surface) !important;
+  font-size: var(--pasidea-text-label) !important;
+  font-weight: 600 !important;
+  gap: 6px !important;
+  box-shadow: none !important;
+}
+
+body.ui-system .header-right > #user-badge > .pasidea-button-face {
+  padding-inline: 6px var(--pasidea-space-16) !important;
+}
+
+body.ui-system .header-right > #user-badge .user-avatar {
+  inline-size: 28px !important;
+  block-size: 28px !important;
+  min-inline-size: 28px !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  background: var(--pasidea-primary-container) !important;
+  color: var(--pasidea-on-primary-container) !important;
+  display: inline-grid !important;
+  place-items: center !important;
+}
+
+body.ui-system .header-right > #user-badge .user-avatar .material-symbols-outlined {
+  font-size: 18px !important;
+}
+
+body.ui-system .header-right > .pds5-topbar-settings-btn:not([hidden]):is(:hover, :not(:hover), :active) {
+  inline-size: var(--pasidea-control-height) !important;
+  block-size: var(--pasidea-control-height) !important;
+  padding: 4px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+body.ui-system .header-right > .pds5-topbar-settings-btn > .pasidea-button-face {
+  inline-size: 40px !important;
+  block-size: 40px !important;
+  min-inline-size: 40px !important;
+  min-block-size: 40px !important;
+  border-radius: var(--pasidea-radius-full) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  color: var(--pasidea-on-surface) !important;
+}
+
+@media (hover: hover) {
+  body.ui-system .header-right > :is(.pds5-smart-search-btn, #user-badge, .pds5-topbar-settings-btn):hover > .pasidea-button-face {
+    background: var(--pasidea-surface-container) !important;
+    border-color: var(--pasidea-primary) !important;
+  }
 }
 
 body.ui-system main.pds5-main-workspace {
@@ -29,7 +112,7 @@ body.ui-system main.pds5-main-workspace {
   inline-size: 100%;
   max-inline-size: min(1160px, 100%);
   margin-inline: auto;
-  padding: var(--pasidea-space-24);
+  padding: var(--pasidea-space-24) var(--pasidea-space-24) var(--pasidea-space-32);
   display: block;
 }
 
@@ -43,8 +126,26 @@ body.ui-system main.pds5-main-workspace {
 
 .pds5-view-stack {
   display: grid;
-  gap: var(--pasidea-content-gap);
+  gap: var(--pasidea-space-24);
   min-inline-size: 0;
+}
+
+/* Open Canvas Architecture — Abolish Outer Section Card Wrappers */
+body.ui-system .pds5-open-section {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+  margin-block: 0 !important;
+  min-inline-size: 0;
+}
+
+body.ui-system .pds5-section-divider {
+  padding-block-start: var(--pasidea-space-24) !important;
+  border-block-start: var(--pasidea-border-width) solid var(--pasidea-line-subtle) !important;
 }
 
 .pds5-brand-lockup {
@@ -103,15 +204,15 @@ body.ui-system nav.lifetop-capsule-dock.pasidea-bottom-nav {
   padding: 6px;
   border-radius: var(--pasidea-radius-full);
   background: var(--pasidea-surface-container-high);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: 1.5px solid var(--pasidea-line-crisp);
   box-shadow: var(--pasidea-elevation-floating);
 }
 
 :root[data-surface="liquid"]:not([data-comfort="calm"]) body.ui-system nav.lifetop-capsule-dock.pasidea-bottom-nav {
-  background: color-mix(in srgb, var(--pasidea-surface-container-high) 82%, transparent);
+  background: color-mix(in srgb, var(--pasidea-surface-container-lowest) 86%, var(--pasidea-surface-container-high));
   backdrop-filter: blur(calc(var(--pasidea-glass-blur) * 1.2)) saturate(210%);
   -webkit-backdrop-filter: blur(calc(var(--pasidea-glass-blur) * 1.2)) saturate(210%);
-  border-color: color-mix(in srgb, var(--pasidea-outline-variant) 75%, var(--pasidea-on-surface) 12%);
+  border: 1.5px solid var(--pasidea-line-crisp);
   box-shadow: var(--pasidea-elevation-overlay), var(--pasidea-sheen);
 }
 
@@ -231,24 +332,100 @@ body.ui-system .lifetop-capsule-dock .pasidea-bottom-nav-item[aria-current="page
   border: 1.5px solid var(--pasidea-surface-container-high);
 }
 
-/* 3. PDS5 Liquid Glass Refinement on App Cards (PDS5-GLS-001..003) */
-:root[data-surface="liquid"]:not([data-comfort="calm"]) body.ui-system :is(.pasidea-card.pasidea-glass, .glass-card.pasidea-glass) {
-  background: color-mix(in srgb, var(--pasidea-surface-container-low) 76%, transparent) !important;
-  backdrop-filter: blur(var(--pasidea-glass-blur)) saturate(var(--pasidea-glass-saturate)) !important;
-  -webkit-backdrop-filter: blur(var(--pasidea-glass-blur)) saturate(var(--pasidea-glass-saturate)) !important;
-  border: var(--pasidea-border-width) solid color-mix(in srgb, var(--pasidea-outline-variant) 78%, var(--pasidea-on-surface) 8%) !important;
-  box-shadow: var(--pasidea-elevation-soft), var(--pasidea-sheen) !important;
-  border-radius: var(--pasidea-radius-xl);
+/* 3. High-Clarity Borders & Discrete Interactive Surfaces */
+body.ui-system :is(
+  .pasidea-segmented-track,
+  .bookmark-tabs-container,
+  .clock-tool-switch,
+  .game-segmented,
+  .gamebox-filter-tabs
+) {
+  background: var(--pasidea-surface-container) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
 }
 
-:root[data-surface="solid"] body.ui-system :is(.pasidea-card, .glass-card),
-:root[data-comfort="calm"] body.ui-system :is(.pasidea-card, .glass-card) {
-  background: var(--pasidea-surface-container-low) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
-  box-shadow: var(--pasidea-elevation-soft) !important;
-  border-radius: var(--pasidea-radius-xl);
+body.ui-system :is(.pasidea-button-outline, .pasidea-button-secondary):not(.pds5-smart-search-btn):not(#user-badge) {
+  --button-border: var(--pasidea-line-crisp);
+}
+
+body.ui-system :is(.pasidea-button-outline):not(.pds5-smart-search-btn):not(#user-badge) > :is(.pasidea-button-face, .loom-button-face) {
+  border-color: var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+}
+
+body.ui-system :is(.pasidea-button-secondary) > :is(.pasidea-button-face, .loom-button-face) {
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+}
+
+body.ui-system .todo-item {
+  background: var(--pasidea-surface-container-lowest) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+}
+
+body.ui-system .todo-input-wrapper.pds5-todo-composer {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+body.ui-system .todo-input-wrapper.pds5-todo-composer > input#todo-input:is(:hover, :focus, :not(:focus)) {
+  border: 1.5px solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  border-radius: var(--pasidea-radius-md) !important;
+  padding: var(--pasidea-space-12) var(--pasidea-space-16) !important;
+  min-block-size: var(--pasidea-control-height) !important;
+}
+
+body.ui-system .todo-input-wrapper.pds5-todo-composer > input#todo-input:focus {
+  border-color: var(--pasidea-primary) !important;
+  box-shadow: 0 0 0 3px var(--pasidea-lumina-aura) !important;
+}
+
+body.ui-system #view-schedule .quick-panel-body,
+body.ui-system #view-schedule .todo-list {
+  flex: 0 0 auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  overflow: visible !important;
+}
+
+/* Hide duplicate native WebKit search cancel x inside custom search capsules */
+body.ui-system :is(#search-input, #cc-query, #keep-search-input, #gamebox-search-input)::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* Simplified Search Popup (#cc-dialog) */
+body.ui-system #cc-dialog .cc-app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+}
+
+body.ui-system #cc-dialog .cc-app-brand h1 {
+  font-size: var(--pasidea-text-title);
+  margin: 0;
+}
+
+body.ui-system #cc-dialog .cc-search-capsule {
+  border: 1.5px solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+}
+
+body.ui-system #cc-dialog .cc-search-capsule:focus-within {
+  border-color: var(--pasidea-primary) !important;
+}
+
+body.ui-system #cc-dialog .cc-kind-chip {
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+}
+
+body.ui-system #cc-dialog .cc-search-card {
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
 }
 
 /* PDS5 Combo Swatches & Quickパネル Polish */
@@ -329,27 +506,36 @@ body.ui-system .pds5-combo-swatch[data-combo-preview="obsidian-slate"] .pds5-com
   background: var(--pasidea-swatch-obsidian-fg) !important;
 }
 
-/* 4. View 1: Home (日時表示 + Google検索枠 + Quickアクセス) */
-body.ui-system .pds5-home-hero {
-  display: grid;
-  gap: var(--pasidea-space-20);
-  padding: clamp(20px, 3vw, 36px);
+/* 4. View 1: Home (Open Canvas Balance: 日時表示 + Google検索枠 + Quickアクセス) */
+body.ui-system .pds5-home-canvas {
+  gap: var(--pasidea-space-24);
+}
+
+body.ui-system .pds5-home-hero.hero-section {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: var(--pasidea-space-20) !important;
+  padding-block: clamp(16px, 3.2vh, 32px) clamp(8px, 1.5vh, 16px) !important;
   text-align: center;
   justify-items: center;
 }
 
 body.ui-system .pds5-hero-datetime {
   display: grid;
-  gap: var(--pasidea-space-8);
+  gap: 6px;
   justify-items: center;
 }
 
-body.ui-system .pds5-home-hero .hero-meta-row {
-  display: flex;
-  flex-wrap: wrap;
+body.ui-system .pds5-home-hero #date-display {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: var(--pasidea-space-12);
+  padding: 4px var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-full);
+  border: var(--pasidea-border-width) solid var(--pasidea-line-subtle);
+  background: var(--pasidea-surface-container-lowest);
+  color: var(--pasidea-on-surface-variant);
+  font-size: var(--pasidea-text-label);
+  font-weight: 600;
 }
 
 body.ui-system .pds5-home-hero #clock-container {
@@ -359,8 +545,20 @@ body.ui-system .pds5-home-hero #clock-container {
   gap: var(--pasidea-space-8);
 }
 
+body.ui-system .pds5-home-hero #clock {
+  font-size: clamp(3.25rem, 7vw, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+
+body.ui-system .pds5-hero-greeting {
+  font-size: var(--pasidea-text-body);
+  font-weight: 600;
+  color: var(--pasidea-on-surface-variant);
+}
+
 body.ui-system .pds5-hero-search-wrap {
-  inline-size: min(100%, 680px);
+  inline-size: min(100%, 620px);
 }
 
 body.ui-system .pds5-hero-search-wrap .search-container {
@@ -369,8 +567,9 @@ body.ui-system .pds5-hero-search-wrap .search-container {
 }
 
 body.ui-system .pds5-hero-search-wrap .search-form {
+  min-block-size: 54px !important;
   background: var(--pasidea-surface-container-lowest) !important;
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant) !important;
+  border: 1.5px solid var(--pasidea-line-crisp) !important;
   border-radius: var(--pasidea-radius-full) !important;
   box-shadow: var(--pasidea-elevation-soft) !important;
 }
@@ -380,7 +579,61 @@ body.ui-system .pds5-hero-search-wrap .search-form:focus-within {
   box-shadow: 0 0 0 3px var(--pasidea-lumina-aura) !important;
 }
 
+/* Open Canvas Quickアクセス Balance & Natural Grid Sizing */
+body.ui-system #quick-bookmarks-card {
+  display: grid !important;
+  gap: var(--pasidea-space-16) !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-tabs-container {
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-tabs {
+  min-inline-size: 0 !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-viewport {
+  block-size: auto !important;
+  min-block-size: 0 !important;
+  max-block-size: none !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+  overflow: visible !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-grid,
+body.ui-system #quick-bookmarks-card .bookmark-grid.fixed-links {
+  flex: none !important;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr)) !important;
+  gap: var(--pasidea-space-12) !important;
+  min-inline-size: 0 !important;
+  max-inline-size: 100% !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-item {
+  background: var(--pasidea-surface-container-lowest) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp) !important;
+  border-radius: var(--pasidea-radius-lg) !important;
+  min-block-size: 100px !important;
+  box-shadow: var(--pasidea-elevation-soft) !important;
+}
+
+body.ui-system #quick-bookmarks-card .bookmark-item .icon-wrapper {
+  border-color: var(--pasidea-line-subtle) !important;
+}
+
 /* 5. View 2: Schedule (カレンダー + タスク) */
+.pds5-schedule-card {
+  display: grid;
+  gap: var(--pasidea-space-20);
+}
+
 .pds5-schedule-head {
   display: flex;
   flex-wrap: wrap;
@@ -456,7 +709,7 @@ body.ui-system .pds5-hero-search-wrap .search-form:focus-within {
   min-block-size: 82px;
   padding: var(--pasidea-space-8);
   border-radius: var(--pasidea-radius-md);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp);
   background: var(--pasidea-surface-container-lowest);
   color: var(--pasidea-on-surface);
   text-align: start;
@@ -598,7 +851,7 @@ body.ui-system .pds5-hero-search-wrap .search-form:focus-within {
   padding: var(--pasidea-space-20);
   border-radius: var(--pasidea-radius-lg);
   background: var(--pasidea-surface-container-lowest);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp);
   min-inline-size: 0;
 }
 
@@ -754,7 +1007,7 @@ body.ui-system .pds5-todo-prio-toggle[aria-pressed="true"] {
   gap: var(--pasidea-space-8);
   padding-inline: var(--pasidea-space-16) var(--pasidea-space-8);
   border-radius: var(--pasidea-radius-full);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: 1.5px solid var(--pasidea-line-crisp);
   background: var(--pasidea-surface-container-lowest);
   color: var(--pasidea-on-surface);
 }
@@ -764,7 +1017,7 @@ body.ui-system .pds5-todo-prio-toggle[aria-pressed="true"] {
   box-shadow: 0 0 0 3px var(--pasidea-lumina-aura);
 }
 
-body.ui-system :is(#keep-search-input, #gamebox-search-input):is(:hover, :focus, :not(:focus)) {
+body.ui-system :is(#keep-search-input, #gamebox-search-input, #cc-query):is(:hover, :focus, :not(:focus)) {
   -webkit-appearance: none !important;
   appearance: none !important;
   flex: 1 1 auto;
@@ -814,7 +1067,7 @@ body.ui-system :is(#view-memo, #keep-edit-dialog) .keep-check-edit-input:focus {
   min-block-size: var(--pasidea-control-height);
   padding: var(--pasidea-space-8) var(--pasidea-space-16);
   border-radius: var(--pasidea-radius-full);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: var(--pasidea-border-width) solid var(--pasidea-line-crisp);
   background: var(--pasidea-surface-container-lowest);
   color: var(--pasidea-on-surface);
   font-size: var(--pasidea-text-label);
@@ -846,11 +1099,15 @@ body.ui-system :is(#view-memo, #keep-edit-dialog) .keep-check-edit-input:focus {
   font-variant-numeric: tabular-nums;
 }
 
-/* Keep Composer */
+/* Keep Composer (Crisp Floating Bar on Open Canvas) */
 .keep-composer-shell {
   inline-size: min(100%, 760px);
   margin-inline: auto;
-  padding: var(--pasidea-space-16) var(--pasidea-space-20);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-lg);
+  border: 1.5px solid var(--pasidea-line-crisp);
+  background: var(--pasidea-surface-container-lowest);
+  box-shadow: var(--pasidea-elevation-soft);
 }
 
 .keep-composer-collapsed {
@@ -1128,9 +1385,9 @@ body.ui-system #keep-edit-dialog .memo-editor {
   min-inline-size: 0;
   overflow: hidden;
   padding: var(--pasidea-space-20);
-  border-radius: var(--pasidea-radius-xl);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
-  background: var(--pasidea-surface-container-low);
+  border-radius: var(--pasidea-radius-lg);
+  border: 1.5px solid var(--pasidea-line-crisp);
+  background: var(--pasidea-surface-container-lowest);
   color: var(--pasidea-on-surface);
   box-shadow: var(--pasidea-elevation-soft);
   transition:
@@ -1310,11 +1567,18 @@ body.ui-system .keep-card-actions > .pasidea-icon-button:not([hidden]):is(:hover
   background: var(--pasidea-surface-container-low);
 }
 
-/* 7. View 4: Clock (Timer SVG Ring + Stopwatch Analytics) */
-body.ui-system .pds5-clock-card {
+/* 7. View 4: Clock (Open Canvas Timer SVG Ring + Stopwatch Analytics) */
+body.ui-system #quick-clock-card.pds5-clock-card {
   max-inline-size: 880px;
-  margin-inline: auto;
+  margin-inline: auto !important;
   inline-size: 100%;
+  display: grid !important;
+  gap: var(--pasidea-space-24) !important;
+}
+
+body.ui-system .pds5-clock-card > .clock-card-header {
+  padding-block-end: var(--pasidea-space-16);
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-line-subtle);
 }
 
 body.ui-system .pds5-clock-stage-host {
@@ -1458,7 +1722,7 @@ body.ui-system .pds5-timer-presets > .timer-preset-btn > .pasidea-button-face {
   padding: var(--pasidea-space-24);
   border-radius: var(--pasidea-radius-xl);
   background: var(--pasidea-surface-container-lowest);
-  border: var(--pasidea-border-width) solid var(--pasidea-outline-variant);
+  border: 1.5px solid var(--pasidea-line-crisp);
 }
 
 body.ui-system .pds5-sw-hero #stopwatch-display {
@@ -1491,21 +1755,26 @@ body.ui-system .pds5-sw-hero #stopwatch-display {
   text-align: center;
 }
 
-/* 8. View 5: Inline Refreshed GameBox 5.0 */
+/* 8. View 5: Inline Refreshed GameBox 5.0 (Open Canvas) */
 .pds5-gamebox-workspace {
   display: grid;
-  gap: var(--pasidea-content-gap);
+  gap: var(--pasidea-space-20);
   min-inline-size: 0;
 }
 
 body.ui-system .pds5-gamebox-workspace > .gamebox-bar {
-  border-block-end: 0;
-  padding: var(--pasidea-space-16) var(--pasidea-space-24);
+  padding-block: 0 var(--pasidea-space-16) !important;
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-line-subtle) !important;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--pasidea-space-12);
+}
+
+body.ui-system .pds5-gamebox-workspace .gamebox-hero-banner {
+  padding-block: 0 var(--pasidea-space-16) !important;
+  border-block-end: var(--pasidea-border-width) solid var(--pasidea-line-subtle) !important;
 }
 
 body.ui-system .pds5-gamebox-workspace .gamebox-catalog {
@@ -1578,6 +1847,12 @@ body.ui-system .pds5-gamebox-workspace .gamebox-grid {
   gap: var(--pasidea-content-gap);
 }
 
+body.ui-system .pds5-gamebox-workspace .gamebox-seasonal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--pasidea-content-gap);
+}
+
 body.ui-system .pds5-gamebox-workspace .gamebox-card {
   display: flex !important;
   flex-direction: column;
@@ -1585,8 +1860,35 @@ body.ui-system .pds5-gamebox-workspace .gamebox-card {
   justify-content: space-between;
   gap: var(--pasidea-space-12);
   padding: var(--pasidea-space-20) !important;
+  border-radius: var(--pasidea-radius-lg) !important;
+  border: 1.5px solid var(--pasidea-line-crisp) !important;
+  background: var(--pasidea-surface-container-lowest) !important;
+  box-shadow: var(--pasidea-elevation-soft) !important;
   text-align: start;
   cursor: pointer;
+  transition:
+    border-color var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    box-shadow var(--pasidea-duration-hover) var(--pasidea-ease-standard),
+    transform var(--pasidea-duration-press) var(--pasidea-ease-standard);
+}
+
+@media (hover: hover) {
+  body.ui-system .pds5-gamebox-workspace .gamebox-card:hover {
+    border-color: var(--pasidea-primary) !important;
+    box-shadow: var(--pasidea-elevation-raised) !important;
+  }
+}
+
+body.ui-system .pds5-gamebox-workspace .gamebox-card.gamebox-seasonal {
+  background: var(--pasidea-ny-card-bg) !important;
+  border: 2px solid var(--pasidea-ny-card-border) !important;
+}
+
+body.ui-system .gamebox-seasonal-pill {
+  background: var(--pasidea-ny-red) !important;
+  color: var(--pasidea-ny-gold-pale) !important;
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold-bright);
+  font-weight: 700;
 }
 
 .gamebox-card-topbar {
@@ -1641,6 +1943,10 @@ body.ui-system .pds5-gamebox-workspace .gamebox-play[hidden] {
 .pds5-gamebox-quick-switch select {
   border-radius: var(--pasidea-radius-full);
   padding-block: var(--pasidea-space-8);
+  max-inline-size: min(260px, 60vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 9. PDS5 Modal Helpers */
@@ -1726,37 +2032,35 @@ body.ui-system .pds5-gamebox-workspace .gamebox-play[hidden] {
 }
 
 @media (max-width: 560px) {
-  body.ui-system .pds5-kbd-pill,
-  body.ui-system .pds5-topbar-btn-label,
   body.ui-system #user-badge .header-user-name {
     display: none !important;
   }
 
   body.ui-system .pasidea-topbar-inner {
-    padding-inline: var(--pasidea-space-12) !important;
+    padding-inline: var(--pasidea-space-16) !important;
     gap: var(--pasidea-space-8) !important;
   }
 
-  body.ui-system #user-badge:not([hidden]):is(:hover, :not(:hover), :active) {
+  body.ui-system .header-right > #user-badge:not([hidden]):is(:hover, :not(:hover), :active) {
     inline-size: 44px !important;
     min-inline-size: 44px !important;
-    block-size: 44px !important;
-    min-block-size: 44px !important;
     flex: 0 0 44px !important;
   }
 
-  body.ui-system #user-badge > .pasidea-button-face {
+  body.ui-system .header-right > #user-badge > .pasidea-button-face {
+    inline-size: 40px !important;
+    min-inline-size: 40px !important;
     padding: 0 !important;
-    min-block-size: 44px !important;
+    justify-content: center !important;
   }
 
-  body.ui-system .pds5-smart-search-btn .pasidea-button-face {
-    padding-inline: var(--pasidea-space-12);
+  body.ui-system .header-right > .pds5-smart-search-btn > .pasidea-button-face {
+    padding-inline: var(--pasidea-space-12) !important;
   }
 
   body.ui-system nav.lifetop-capsule-dock.pasidea-bottom-nav {
     inline-size: calc(100vw - var(--pasidea-space-16));
-    gap: var(--pasidea-space-8);
+    gap: var(--pasidea-space-4);
     padding: 4px;
   }
 
@@ -1764,7 +2068,691 @@ body.ui-system .pds5-gamebox-workspace .gamebox-play[hidden] {
     padding-inline: var(--pasidea-space-4);
   }
 
+  body.ui-system #quick-bookmarks-card .bookmark-grid,
+  body.ui-system #quick-bookmarks-card .bookmark-grid.fixed-links {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)) !important;
+    gap: var(--pasidea-space-8) !important;
+  }
+
   .pds5-sw-stats-strip {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 11. Seasonal New Year Mini-Game: 高速鏡餅キャッチ！ (100% --pasidea-ny-* tokens) */
+.km-shell {
+  scroll-margin-block-start: 76px;
+  border-radius: var(--pasidea-radius-xl);
+  background: var(--pasidea-ny-stage-bg);
+  border: 2px solid var(--pasidea-ny-gold-bright);
+  padding: clamp(12px, 2.5vw, 24px);
+  color: var(--pasidea-ny-ink);
+  box-shadow: var(--pasidea-ny-shadow);
+}
+
+.km-screen[hidden],
+.km-ready-overlay[hidden],
+.km-best-pill[hidden] {
+  display: none !important;
+}
+
+.km-mincho {
+  font-family: var(--pasidea-font-serif);
+}
+
+.km-washi-card {
+  background: var(--pasidea-ny-washi-bg);
+  border: 2px solid var(--pasidea-ny-gold);
+  border-radius: var(--pasidea-radius-lg);
+  box-shadow: var(--pasidea-ny-shadow);
+  color: var(--pasidea-ny-ink);
+}
+
+.km-title-card {
+  max-inline-size: 680px;
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 30px);
+  text-align: center;
+  display: grid;
+  gap: var(--pasidea-space-16);
+  justify-items: center;
+}
+
+.km-season-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pasidea-space-8);
+  padding: 6px var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-ny-red-deep);
+  color: var(--pasidea-ny-gold-pale);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold-bright);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.km-main-heading {
+  margin: 0;
+  font-size: clamp(1.75rem, 4.2vw, 2.6rem);
+  font-weight: 800;
+  color: var(--pasidea-ny-red-deep);
+  line-height: 1.2;
+}
+
+.km-lead {
+  margin: 0;
+  font-size: var(--pasidea-text-body);
+  font-weight: 700;
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-best-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-ny-gold-soft);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold);
+  color: var(--pasidea-ny-gold-deep);
+  font-size: var(--pasidea-text-label);
+  font-weight: 800;
+}
+
+.km-tier-grid {
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--pasidea-space-8);
+}
+
+.km-tier-box {
+  display: grid;
+  gap: 2px;
+  padding: var(--pasidea-space-12) var(--pasidea-space-8);
+  border-radius: var(--pasidea-radius-md);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold);
+  text-align: center;
+}
+
+.km-tier-s {
+  background: var(--pasidea-ny-red-soft);
+  border-color: var(--pasidea-ny-red-border);
+}
+
+.km-tier-m {
+  background: var(--pasidea-ny-gold-soft);
+  border-color: var(--pasidea-ny-gold);
+}
+
+.km-tier-l {
+  background: var(--pasidea-ny-orange-soft);
+  border-color: var(--pasidea-ny-gold);
+}
+
+.km-tier-name {
+  font-size: clamp(0.68rem, 2.5vw, var(--pasidea-text-caption));
+  font-weight: 700;
+  color: var(--pasidea-ny-ink-sub);
+  white-space: nowrap;
+}
+
+.km-tier-pts {
+  font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+  color: var(--pasidea-ny-red);
+}
+
+.km-tier-m .km-tier-pts {
+  color: var(--pasidea-ny-gold-deep);
+}
+
+.km-tier-l .km-tier-pts {
+  color: var(--pasidea-ny-orange-ink);
+}
+
+.km-tier-note {
+  font-size: 0.7rem;
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-rules-box {
+  inline-size: 100%;
+  padding: var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-ny-washi-panel);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold);
+  text-align: start;
+  display: grid;
+  gap: var(--pasidea-space-8);
+}
+
+.km-rules-title {
+  font-weight: 800;
+  color: var(--pasidea-ny-red-deep);
+  font-size: var(--pasidea-text-label);
+}
+
+.km-rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: var(--pasidea-text-label);
+  line-height: 1.55;
+  color: var(--pasidea-ny-ink);
+}
+
+.km-rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pasidea-space-8);
+}
+
+.km-start-wrap {
+  inline-size: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.km-btn-wa-primary {
+  min-block-size: var(--pasidea-control-height-large);
+  padding: var(--pasidea-space-12) var(--pasidea-space-32);
+  border-radius: var(--pasidea-radius-md);
+  background: linear-gradient(180deg, var(--pasidea-ny-red-bright) 0%, var(--pasidea-ny-red) 60%, var(--pasidea-ny-red-deep) 100%);
+  border: 2px solid var(--pasidea-ny-gold-pale);
+  color: var(--pasidea-on-error);
+  font-size: var(--pasidea-text-body-large);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--pasidea-ny-red-deep);
+  transition: transform var(--pasidea-duration-press) var(--pasidea-ease-standard);
+}
+
+.km-btn-wa-primary:active {
+  transform: translateY(3px);
+}
+
+.km-btn-wa-gold {
+  flex: 1 1 auto;
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-20);
+  border-radius: var(--pasidea-radius-md);
+  background: linear-gradient(180deg, var(--pasidea-ny-gold-bright) 0%, var(--pasidea-ny-gold) 100%);
+  border: 2px solid var(--pasidea-ny-gold-pale);
+  color: var(--pasidea-ny-ink);
+  font-size: var(--pasidea-text-body);
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 4px 0 var(--pasidea-ny-gold-deep);
+}
+
+.km-btn-wa-sub,
+.km-btn-wa-outline {
+  min-block-size: var(--pasidea-control-height);
+  padding: var(--pasidea-space-12) var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-ny-red-soft);
+  border: 1.5px solid var(--pasidea-ny-red-border);
+  color: var(--pasidea-ny-red-deep);
+  font-size: var(--pasidea-text-label);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.km-screen-game {
+  display: grid;
+  gap: var(--pasidea-space-12);
+}
+
+.km-hud-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pasidea-space-8);
+}
+
+.km-hud-box {
+  padding: var(--pasidea-space-8) var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-md);
+  text-align: center;
+  display: grid;
+  gap: 2px;
+}
+
+.km-hud-label {
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-hud-val {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  font-weight: 900;
+  color: var(--pasidea-ny-ink);
+  line-height: 1.2;
+}
+
+.km-hud-time {
+  color: var(--pasidea-ny-red);
+}
+
+.km-hud-time.is-urgent {
+  color: var(--pasidea-ny-red-bright);
+}
+
+.km-hud-score {
+  color: var(--pasidea-ny-gold-deep);
+}
+
+.km-hud-speed {
+  color: var(--pasidea-ny-red-deep);
+}
+
+.km-stage-wrap {
+  position: relative;
+  inline-size: 100%;
+  block-size: clamp(320px, 54dvh, 460px);
+  border-radius: var(--pasidea-radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--pasidea-ny-gold-bright);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.km-game-canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.km-cutin-container {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: var(--pasidea-space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: var(--pasidea-space-12);
+  z-index: var(--pasidea-z-base);
+}
+
+@keyframes kmCutinSlide {
+  0% { opacity: 0; transform: translateY(-18px) scale(0.86); }
+  16% { opacity: 1; transform: translateY(0) scale(1.02); }
+  82% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+
+.km-cutin-banner {
+  padding: var(--pasidea-space-8) var(--pasidea-space-20);
+  border-radius: var(--pasidea-radius-md);
+  border: 2px solid var(--pasidea-ny-gold-bright);
+  background: var(--pasidea-ny-cutin-gold);
+  color: var(--pasidea-ny-gold-pale);
+  text-align: center;
+  max-inline-size: 100%;
+  animation: kmCutinSlide 1.55s var(--pasidea-ease-standard) forwards;
+}
+
+.km-cutin-blue {
+  background: var(--pasidea-ny-cutin-blue);
+  border-color: var(--pasidea-ny-cutin-blue-border);
+  color: var(--pasidea-ny-cutin-blue-fg);
+}
+
+.km-cutin-fever {
+  background: var(--pasidea-ny-cutin-fever);
+  border-color: var(--pasidea-ny-gold-pale);
+  color: var(--pasidea-ny-gold-soft);
+}
+
+.km-cutin-title {
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 800;
+}
+
+.km-cutin-sub {
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+}
+
+.km-ready-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--pasidea-ny-overlay-scrim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pasidea-space-12);
+  padding: var(--pasidea-space-16);
+  text-align: center;
+  z-index: var(--pasidea-z-base);
+}
+
+@keyframes kmPopReady {
+  0% { opacity: 0; transform: scale(0.55); }
+  40% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.km-ready-text {
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 800;
+  color: var(--pasidea-ny-gold-pale);
+}
+
+.km-ready-text.is-pop {
+  animation: kmPopReady 0.35s var(--pasidea-ease-enter) forwards;
+}
+
+.km-ready-sub {
+  margin: 0;
+  padding: 6px var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-ny-red-deep);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold-bright);
+  color: var(--pasidea-ny-gold-soft);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+}
+
+.km-game-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  color: var(--pasidea-ny-gold-soft);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+}
+
+.km-btn-abort {
+  min-block-size: 38px;
+  padding: 6px var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-sm);
+  background: var(--pasidea-ny-red-deep);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold-bright);
+  color: var(--pasidea-ny-gold-pale);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.km-result-card {
+  padding: clamp(16px, 3vw, 28px);
+  display: grid;
+  gap: var(--pasidea-space-20);
+}
+
+.km-result-head {
+  text-align: center;
+  display: grid;
+  gap: var(--pasidea-space-8);
+  justify-items: center;
+  padding-block-end: var(--pasidea-space-16);
+  border-block-end: 2px solid var(--pasidea-ny-gold);
+}
+
+.km-result-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.6vw, 2.25rem);
+  font-weight: 800;
+  color: var(--pasidea-ny-red-deep);
+}
+
+.km-result-comment {
+  margin: 0;
+  font-size: var(--pasidea-text-label);
+  font-weight: 700;
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-result-kpis {
+  max-inline-size: 560px;
+  margin-block-start: var(--pasidea-space-8);
+}
+
+.km-result-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: var(--pasidea-space-20);
+  align-items: start;
+}
+
+.km-wp-preview-col {
+  display: grid;
+  justify-items: center;
+  gap: var(--pasidea-space-8);
+}
+
+.km-wp-preview-btn {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 280px;
+  padding: 0;
+  border-radius: var(--pasidea-radius-lg);
+  overflow: hidden;
+  border: 3px solid var(--pasidea-ny-gold-bright);
+  background: var(--pasidea-ny-ink);
+  cursor: pointer;
+  box-shadow: var(--pasidea-ny-shadow);
+}
+
+.km-wp-preview-img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+
+.km-wp-preview-overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--pasidea-space-12);
+  background: var(--pasidea-ny-overlay-scrim);
+  display: flex;
+  justify-content: center;
+}
+
+.km-wp-zoom-pill {
+  padding: 4px var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-ny-gold-soft);
+  color: var(--pasidea-ny-red-deep);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 800;
+}
+
+.km-wp-spec {
+  margin: 0;
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-wp-controls-col {
+  display: grid;
+  gap: var(--pasidea-space-12);
+  min-inline-size: 0;
+}
+
+.km-wp-panel,
+.km-stat-panel {
+  padding: var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-md);
+  background: var(--pasidea-ny-washi-panel);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold);
+  display: grid;
+  gap: var(--pasidea-space-12);
+}
+
+.km-wp-panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+  color: var(--pasidea-ny-red-deep);
+}
+
+.km-unlocked-badge {
+  padding: 2px var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-full);
+  background: var(--pasidea-ny-gold-pale);
+  color: var(--pasidea-ny-ink);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 800;
+}
+
+.km-wp-panel-note {
+  margin: 0;
+  font-size: var(--pasidea-text-caption);
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-wp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pasidea-space-8);
+}
+
+.km-rank-tab {
+  min-block-size: 40px;
+  padding: 6px var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-sm);
+  border: 1.5px solid var(--pasidea-ny-gold);
+  background: var(--pasidea-ny-gold-soft);
+  color: var(--pasidea-ny-gold-deep);
+  font-size: var(--pasidea-text-caption);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.km-rank-tab.is-active {
+  background: var(--pasidea-ny-red);
+  border-color: var(--pasidea-ny-gold-bright);
+  color: var(--pasidea-ny-gold-pale);
+}
+
+.km-selected-wp-info {
+  padding: var(--pasidea-space-12);
+  border-radius: var(--pasidea-radius-sm);
+  background: var(--pasidea-ny-gold-soft);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold);
+  display: grid;
+  gap: 2px;
+}
+
+.km-selected-wp-eyebrow {
+  font-size: var(--pasidea-text-caption);
+  font-weight: 700;
+  color: var(--pasidea-ny-gold-deep);
+}
+
+.km-selected-wp-title {
+  font-size: var(--pasidea-text-heading);
+  color: var(--pasidea-ny-red-deep);
+}
+
+.km-selected-wp-req {
+  font-size: var(--pasidea-text-caption);
+  color: var(--pasidea-ny-ink-sub);
+}
+
+.km-wp-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--pasidea-space-8);
+}
+
+.km-stat-breakdown {
+  font-size: var(--pasidea-text-label);
+  line-height: 1.6;
+  color: var(--pasidea-ny-ink);
+}
+
+dialog.km-wallpaper-dialog {
+  margin: auto !important;
+  border: 2px solid var(--pasidea-ny-gold-bright);
+  border-radius: var(--pasidea-radius-lg);
+  background: var(--pasidea-ny-modal-bg);
+  color: var(--pasidea-ny-gold-pale);
+  padding: var(--pasidea-space-16);
+  inline-size: min(460px, calc(100vw - var(--pasidea-space-24)));
+  max-block-size: calc(100dvh - var(--pasidea-space-24));
+}
+
+dialog.km-wallpaper-dialog:not([open]) {
+  display: none !important;
+}
+
+dialog.km-wallpaper-dialog::backdrop {
+  background: var(--pasidea-scrim);
+}
+
+.km-modal-inner {
+  display: grid;
+  gap: var(--pasidea-space-12);
+}
+
+.km-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pasidea-space-8);
+}
+
+.km-modal-title {
+  font-size: var(--pasidea-text-heading);
+  color: var(--pasidea-ny-gold-pale);
+}
+
+.km-modal-close-btn {
+  min-block-size: 40px;
+  padding: 6px var(--pasidea-space-16);
+  border-radius: var(--pasidea-radius-full);
+  border: var(--pasidea-border-width) solid var(--pasidea-ny-gold-bright);
+  background: var(--pasidea-ny-red-deep);
+  color: var(--pasidea-ny-gold-pale);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.km-modal-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.km-modal-img {
+  max-block-size: 72dvh;
+  max-inline-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  border-radius: var(--pasidea-radius-md);
+  border: 2px solid var(--pasidea-ny-gold-bright);
+  object-fit: contain;
+}
+
+.km-modal-foot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .km-result-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .km-hud-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

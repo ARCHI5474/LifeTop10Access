@@ -943,7 +943,7 @@ body.ui-system :is(
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
   .settings-input:not(#username-input),
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(.keep-check-edit-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(#cc-query):not(.keep-check-edit-input),
   select,
   textarea
 ):is(:hover, :focus, :not(:focus)) {
@@ -964,7 +964,7 @@ body.ui-system :is(
   .pasidea-textarea:not(#memo-editor),
   #memo-area,
   .settings-input:not(#username-input),
-  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(.keep-check-edit-input),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not(#search-input):not(#todo-input):not(#username-input):not(#keep-search-input):not(#gamebox-search-input):not(#cc-query):not(.keep-check-edit-input),
   select,
   textarea
 ):focus {

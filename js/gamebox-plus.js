@@ -11,12 +11,22 @@ import { createMaterialIcon } from './icons.js?v=9.0';
 import { animateSlideSwitch, runViewTransition, triggerLuminaSweep } from './ui-system.js?v=10-access-plus';
 import { switchGameTab, suspendGames } from './games.js?v=10-access-plus';
 import { FEATURED_RECORDS_KEY, formatFeaturedTime } from './featured-games.js?v=1.0';
+import { KAGAMIMOCHI_RECORD_KEY, isKagamimochiSeason } from './kagamimochi-game.js?v=1.0';
 
 const ORBIT_SAVE_KEY = 'lifetop_orbit_progress_v2';
 const EXTRA_RECORDS_KEY = 'lifetop_extra_game_records_v1';
 const MAIN_STATS_KEY = 'lifetop_v4_game_stats';
 const FAV_GAMES_KEY = 'lifetop_gamebox_favs_v5';
 const LAST_GAME_KEY = 'lifetop_gamebox_last_v5';
+
+export const SEASONAL_KAGAMIMOCHI_TITLE = [
+    'kagamimochi',
+    '高速鏡餅キャッチ！',
+    'アクション',
+    '1/20まで限定 · 壁紙特典',
+    'rocket_launch',
+    '制限時間10秒！高速で飛び回る鏡餅を連打キャッチ。逃走・分解・50個増殖フィーバー＆特製スマホ壁紙全6種つき！'
+];
 
 export const GAMEBOX_TITLES = [
     ['chess', '本格チェス', '本格', 'AI 3段階 · 棋譜', 'account_balance', 'キャスリング・アンパッサン・昇格・王手/詰みを完全実装したフルルール対局。'],
@@ -32,6 +42,12 @@ export const GAMEBOX_TITLES = [
     ['memory', '神経衰弱', 'パズル', 'COMBO', 'star', '連続正解コンボで最小手数クリアを狙うメモリーカード。'],
     ['tictactoe', '三目並べ', 'ボード', 'AI / 2P', 'grid_on', '無敗AIへの挑戦と2人対戦を切り替えられるスピード勝負。']
 ];
+
+export function getActiveGameBoxTitles(now = new Date()) {
+    return isKagamimochiSeason(now)
+        ? [SEASONAL_KAGAMIMOCHI_TITLE, ...GAMEBOX_TITLES]
+        : [...GAMEBOX_TITLES];
+}
 
 const ORBIT_STAGES = [
     {
@@ -95,7 +111,7 @@ function saveFavoriteSet(set) {
 function getLastPlayedId() {
     try {
         const val = localStorage.getItem(LAST_GAME_KEY) || '';
-        return GAMEBOX_TITLES.some(([id]) => id === val) ? val : '';
+        return getActiveGameBoxTitles().some(([id]) => id === val) ? val : '';
     } catch {
         return '';
     }
@@ -117,6 +133,13 @@ function getRecordInfo(id) {
     const rawFeat = readJson(FEATURED_RECORDS_KEY, {});
     const featured = rawFeat && typeof rawFeat === 'object' ? rawFeat : {};
 
+    if (id === 'kagamimochi') {
+        const km = readJson(KAGAMIMOCHI_RECORD_KEY, null);
+        if (km && Number(km.plays) > 0) {
+            return { label: `BEST ${km.bestScore || 0}pt`, achieved: true };
+        }
+        return { label: 'スマホ壁紙全6種', achieved: false };
+    }
     if (id === 'chess') {
         const wins = featured.chess?.wins || 0;
         const draws = featured.chess?.draws || 0;
@@ -211,13 +234,18 @@ export function initGameBox() {
 
     const catButtons = filterTabs ? [...filterTabs.querySelectorAll('[data-game-cat]')] : [];
 
-    // Populate quick game switcher dropdown in Play bar
-    if (quickSelect) {
-        quickSelect.innerHTML = GAMEBOX_TITLES.map(([id, title, cat]) =>
-            `<option value="${id}">${title}（${cat}）</option>`
+    function syncQuickSelectOptions() {
+        if (!quickSelect) return;
+        const activeTitles = getActiveGameBoxTitles();
+        quickSelect.innerHTML = activeTitles.map(([id, title, cat]) =>
+            `<option value="${id}">${id === 'kagamimochi' ? '🎍 ' : ''}${title}（${cat}）</option>`
         ).join('');
+    }
+
+    if (quickSelect) {
+        syncQuickSelectOptions();
         quickSelect.addEventListener('change', () => {
-            const found = GAMEBOX_TITLES.find(([id]) => id === quickSelect.value);
+            const found = getActiveGameBoxTitles().find(([id]) => id === quickSelect.value);
             if (found) openGame(found[0], found[1], found[2], null);
         });
     }
@@ -225,7 +253,7 @@ export function initGameBox() {
     function updateResumeButton() {
         if (!resumeBtn || !resumeLabel) return;
         const lastId = getLastPlayedId();
-        const found = lastId ? GAMEBOX_TITLES.find(([id]) => id === lastId) : null;
+        const found = lastId ? getActiveGameBoxTitles().find(([id]) => id === lastId) : null;
         if (found) {
             resumeLabel.textContent = `再開: ${found[1]}`;
             resumeBtn.hidden = false;
@@ -272,10 +300,13 @@ export function initGameBox() {
             if (summaryBadge) summaryBadge.hidden = true;
             if (resumeBtn) resumeBtn.hidden = true;
             if (activeBadge) {
-                activeBadge.textContent = category === '本格' ? '本格ゲーム' : category;
+                activeBadge.textContent = id === 'kagamimochi'
+                    ? '🎍 1月20日まで限定'
+                    : category === '本格' ? '本格ゲーム' : category;
                 activeBadge.hidden = false;
             }
             if (quickSelect) {
+                syncQuickSelectOptions();
                 quickSelect.value = id;
                 if (quickSelect.parentElement) quickSelect.parentElement.hidden = false;
             }
@@ -304,11 +335,14 @@ export function initGameBox() {
     function buildGameCard([id, title, category, tag, glyph, description], isShowcase = false) {
         const { label: recordLabel, achieved } = getRecordInfo(id);
         const isFav = favorites.has(id);
+        const isSeasonal = id === 'kagamimochi';
 
         const wrapper = document.createElement('article');
-        wrapper.className = isShowcase
-            ? 'gamebox-card gamebox-showcase pasidea-card pasidea-glass'
-            : 'gamebox-card pasidea-card pasidea-glass';
+        wrapper.className = isSeasonal
+            ? 'gamebox-card gamebox-seasonal'
+            : isShowcase
+                ? 'gamebox-card gamebox-showcase'
+                : 'gamebox-card';
         wrapper.dataset.gameId = id;
         wrapper.dataset.gameCat = category;
 
@@ -322,7 +356,12 @@ export function initGameBox() {
         const badgesWrap = document.createElement('div');
         badgesWrap.className = 'gamebox-card-badges';
 
-        if (isShowcase) {
+        if (isSeasonal) {
+            const seasonPill = document.createElement('span');
+            seasonPill.className = 'pasidea-badge gamebox-seasonal-pill';
+            seasonPill.textContent = '🎍 1月20日まで期間限定';
+            badgesWrap.append(seasonPill);
+        } else if (isShowcase) {
             const crown = document.createElement('span');
             crown.className = 'pasidea-badge pasidea-badge-primary gamebox-crown-pill';
             crown.textContent = '★ 本格ゲーム';
@@ -373,7 +412,7 @@ export function initGameBox() {
 
         const playBtn = document.createElement('button');
         playBtn.type = 'button';
-        playBtn.className = `pasidea-button ${isShowcase ? 'pasidea-button-primary' : 'pasidea-button-secondary'} pasidea-ripple-host gamebox-play-cta`;
+        playBtn.className = `pasidea-button ${isShowcase || isSeasonal ? 'pasidea-button-primary' : 'pasidea-button-secondary'} pasidea-ripple-host gamebox-play-cta`;
         const playFace = document.createElement('span');
         playFace.className = 'pasidea-button-face';
         playFace.append(
@@ -411,24 +450,44 @@ export function initGameBox() {
 
     function renderCatalog() {
         favorites = getFavoriteSet();
+        const activeTitles = getActiveGameBoxTitles();
+        const seasonalSection = document.getElementById('gamebox-seasonal-section');
+        const seasonalGrid = document.getElementById('gamebox-seasonal-grid');
+        const heroHeading = document.getElementById('gamebox-hero-heading');
+
         let achievedTotal = 0;
-        for (const [id] of GAMEBOX_TITLES) {
+        for (const [id] of activeTitles) {
             if (getRecordInfo(id).achieved) achievedTotal++;
         }
         if (summaryBadge) {
-            summaryBadge.textContent = `全${GAMEBOX_TITLES.length}種 · 達成 ${achievedTotal}/${GAMEBOX_TITLES.length}`;
+            summaryBadge.textContent = `全${activeTitles.length}種 · 達成 ${achievedTotal}/${activeTitles.length}`;
+        }
+        if (heroHeading) {
+            heroHeading.textContent = activeTitles.some(([id]) => id === 'kagamimochi')
+                ? `期間限定お正月イベント開催中 · 全${activeTitles.length}タイトル`
+                : `本格対局・論理パズルから定番アーケードまで全${activeTitles.length}種`;
         }
         if (progressFill) {
-            const ratio = achievedTotal / GAMEBOX_TITLES.length;
+            const ratio = achievedTotal / Math.max(1, activeTitles.length);
             progressFill.style.setProperty('--pasidea-progress-value', String(ratio));
         }
 
-        const matchedAll = GAMEBOX_TITLES.filter(item => matchesCategory(item) && matchesQuery(item));
-        const featuredItems = matchedAll.filter(([, , cat]) => cat === '本格');
-        const miniItems = matchedAll.filter(([, , cat]) => cat !== '本格');
+        const matchedAll = activeTitles.filter(item => matchesCategory(item) && matchesQuery(item));
+        const seasonalItems = matchedAll.filter(([id]) => id === 'kagamimochi');
+        const featuredItems = matchedAll.filter(([id, , cat]) => id !== 'kagamimochi' && cat === '本格');
+        const miniItems = matchedAll.filter(([id, , cat]) => id !== 'kagamimochi' && cat !== '本格');
 
+        const showSeasonal = seasonalItems.length > 0;
         const showFeatured = featuredItems.length > 0;
         const showMini = miniItems.length > 0;
+
+        if (seasonalSection && seasonalGrid) {
+            seasonalSection.hidden = !showSeasonal;
+            seasonalGrid.replaceChildren();
+            for (const item of seasonalItems) {
+                seasonalGrid.append(buildGameCard(item, true));
+            }
+        }
 
         if (featuredSection && featuredGrid) {
             featuredSection.hidden = !showFeatured;
@@ -457,7 +516,7 @@ export function initGameBox() {
         }
 
         if (emptyEl) {
-            emptyEl.hidden = showFeatured || showMini;
+            emptyEl.hidden = showSeasonal || showFeatured || showMini;
         }
     }
 
@@ -504,7 +563,7 @@ export function initGameBox() {
         if (e.detail?.view === 'games') {
             const requestedGame = e.detail?.options?.gameId;
             if (requestedGame) {
-                const found = GAMEBOX_TITLES.find(([id]) => id === requestedGame);
+                const found = getActiveGameBoxTitles().find(([id]) => id === requestedGame);
                 if (found) {
                     openGame(found[0], found[1], found[2], null);
                     return;
@@ -522,8 +581,9 @@ export function initGameBox() {
             globalThis.window.switchAppView('games', { gameId });
         }
         if (gameId) {
-            const found = GAMEBOX_TITLES.find(([id]) => id === gameId);
+            const found = getActiveGameBoxTitles().find(([id]) => id === gameId);
             if (found) openGame(found[0], found[1], found[2], null);
+            else showCatalog({ restoreFocus: false, animate: false });
         } else {
             showCatalog({ restoreFocus: false, animate: false });
         }

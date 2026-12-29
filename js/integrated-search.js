@@ -8,10 +8,10 @@ export const SEARCH_KIND_META = Object.freeze({
     '': { label: 'すべて', glyph: 'search' },
     task: { label: 'タスク', glyph: 'check_circle' },
     memo: { label: 'メモ', glyph: 'edit_note' },
-    bookmark: { label: 'Quickアクセス', glyph: 'bookmarks' },
+    bookmark: { label: 'サイト', glyph: 'bookmarks' },
     event: { label: '予定', glyph: 'calendar_month' },
-    game: { label: 'GameBox+', glyph: 'sports_esports' },
-    tool: { label: '機能・設定', glyph: 'dashboard_customize' },
+    game: { label: 'ゲーム', glyph: 'sports_esports' },
+    tool: { label: '設定', glyph: 'dashboard_customize' },
     workspace: { label: 'ファイル', glyph: 'folder_open' }
 });
 

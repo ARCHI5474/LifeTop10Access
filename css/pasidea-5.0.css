@@ -27,7 +27,9 @@
   --pasidea-on-surface: #141923;
   --pasidea-on-surface-variant: #444b59;
   --pasidea-outline: #727988;
-  --pasidea-outline-variant: #c3cad8;
+  --pasidea-outline-variant: #b4bece;
+  --pasidea-line-crisp: color-mix(in srgb, var(--pasidea-outline) 74%, var(--pasidea-outline-variant));
+  --pasidea-line-subtle: color-mix(in srgb, var(--pasidea-outline) 36%, var(--pasidea-outline-variant));
 
   /* Semantic Status Colors (Fixed across combos - PDS5-COL-003) */
   --pasidea-success: #1a6b41;
@@ -188,7 +190,36 @@
   --pasidea-note-rose-bg: #fcecf2;
   --pasidea-note-rose-border: #eeb8cd;
   --pasidea-note-slate-bg: #eaeff6;
-  --pasidea-note-slate-border: #bdc9d9;
+  --pasidea-note-slate-border: #9fb0c7;
+
+  /* Seasonal New Year Game Tokens (Kagamimochi Limited Event) */
+  --pasidea-ny-stage-bg: linear-gradient(155deg, #991b1b 0%, #b91c1c 48%, #7f1d1d 100%);
+  --pasidea-ny-washi-bg: linear-gradient(180deg, #fffdf8 0%, #fef5e4 100%);
+  --pasidea-ny-washi-panel: rgba(255, 255, 255, 0.88);
+  --pasidea-ny-ink: #29150e;
+  --pasidea-ny-ink-sub: #6b3416;
+  --pasidea-ny-red: #b91c1c;
+  --pasidea-ny-red-deep: #7f1d1d;
+  --pasidea-ny-red-bright: #ef4444;
+  --pasidea-ny-red-soft: #fef2f2;
+  --pasidea-ny-red-border: #f87171;
+  --pasidea-ny-gold: #d97706;
+  --pasidea-ny-gold-deep: #92400e;
+  --pasidea-ny-gold-bright: #facc15;
+  --pasidea-ny-gold-pale: #fef08a;
+  --pasidea-ny-gold-soft: #fffbeb;
+  --pasidea-ny-orange-soft: #fff7ed;
+  --pasidea-ny-orange-ink: #c2410c;
+  --pasidea-ny-card-bg: linear-gradient(135deg, #fff8ed 0%, #ffedd5 100%);
+  --pasidea-ny-card-border: #d97706;
+  --pasidea-ny-cutin-blue: linear-gradient(90deg, #082f49 0%, #1e3a8a 50%, #082f49 100%);
+  --pasidea-ny-cutin-blue-border: #67e8f9;
+  --pasidea-ny-cutin-blue-fg: #e0f2fe;
+  --pasidea-ny-cutin-fever: linear-gradient(90deg, #831843 0%, #e11d48 52%, #d97706 100%);
+  --pasidea-ny-cutin-gold: linear-gradient(90deg, #451a03 0%, #7f1d1d 50%, #451a03 100%);
+  --pasidea-ny-overlay-scrim: rgba(69, 10, 10, 0.62);
+  --pasidea-ny-modal-bg: rgba(15, 10, 10, 0.94);
+  --pasidea-ny-shadow: 0 14px 32px rgba(69, 10, 10, 0.28);
 
   /* 11. Built-in Spatial Wallpaper Variations & Board Tokens */
   --loom-ambient-field: radial-gradient(ellipse 86% 54% at 50% -8%, color-mix(in srgb, var(--pasidea-primary) 14%, transparent), transparent 72%);
@@ -274,7 +305,7 @@
   --loom-weave-glass-hover: color-mix(in srgb, var(--pasidea-surface-container-high) 88%, transparent);
   --loom-item-glass: color-mix(in srgb, var(--pasidea-surface-container-lowest) 76%, transparent);
   --loom-item-hover: var(--pasidea-surface-container-lowest);
-  --loom-border-glass: color-mix(in srgb, var(--pasidea-outline-variant) 78%, transparent);
+  --loom-border-glass: var(--pasidea-line-crisp);
   --loom-scrim: var(--pasidea-scrim);
   --loom-wallpaper-scrim: var(--pasidea-wallpaper-scrim);
   --loom-hero-wallpaper-fg: var(--pasidea-hero-wallpaper-fg);
@@ -412,7 +443,9 @@
   --pasidea-surface-container-low: #121826; --pasidea-surface-container: #192132;
   --pasidea-surface-container-high: #222c40; --pasidea-surface-container-highest: #2c3850;
   --pasidea-on-surface: #e4eaf5; --pasidea-on-surface-variant: #bec7d8;
-  --pasidea-outline: #8a93a6; --pasidea-outline-variant: #3f4759;
+  --pasidea-outline: #929cb0; --pasidea-outline-variant: #4c566b;
+  --pasidea-line-crisp: color-mix(in srgb, var(--pasidea-outline) 70%, var(--pasidea-outline-variant));
+  --pasidea-line-subtle: color-mix(in srgb, var(--pasidea-outline) 34%, var(--pasidea-outline-variant));
   --pasidea-success: #7ad9a4; --pasidea-on-success: #00391d;
   --pasidea-success-container: #00522c; --pasidea-on-success-container: #d2f4e1;
   --pasidea-warning: #ffba52; --pasidea-on-warning: #452600;
@@ -437,7 +470,9 @@
   --pasidea-note-amber-bg: #282010; --pasidea-note-amber-border: #634d20;
   --pasidea-note-iris-bg: #1e1833; --pasidea-note-iris-border: #48397a;
   --pasidea-note-rose-bg: #2a1622; --pasidea-note-rose-border: #66314f;
-  --pasidea-note-slate-bg: #171e29; --pasidea-note-slate-border: #38465c;
+  --pasidea-note-slate-bg: #171e29; --pasidea-note-slate-border: #495b78;
+  --pasidea-ny-card-bg: linear-gradient(135deg, #2d1610 0%, #3b1d12 100%);
+  --pasidea-ny-card-border: #f59e0b;
 
   --loom-wp-clean: var(--loom-ambient-field), var(--pasidea-surface);
   --loom-wp-aurora:
@@ -583,7 +618,9 @@
     --pasidea-note-amber-bg: #282010; --pasidea-note-amber-border: #634d20;
     --pasidea-note-iris-bg: #1e1833; --pasidea-note-iris-border: #48397a;
     --pasidea-note-rose-bg: #2a1622; --pasidea-note-rose-border: #66314f;
-    --pasidea-note-slate-bg: #171e29; --pasidea-note-slate-border: #38465c;
+    --pasidea-note-slate-bg: #171e29; --pasidea-note-slate-border: #495b78;
+  --pasidea-ny-card-bg: linear-gradient(135deg, #2d1610 0%, #3b1d12 100%);
+  --pasidea-ny-card-border: #f59e0b;
   }
   :root[data-theme="system"][data-combo="verbena-sage"] {
     --pasidea-primary: #7ad9b3; --pasidea-on-primary: #003826; --pasidea-primary-container: #045139; --pasidea-on-primary-container: #cef2e2;

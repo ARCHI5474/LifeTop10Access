@@ -1,5 +1,6 @@
 /* LifeTop - GameBox */
 import { suspendFeaturedGames, activateFeaturedGame } from './featured-games.js?v=1.0';
+import { activateKagamimochiGame, suspendKagamimochiGame } from './kagamimochi-game.js?v=1.0';
 
 const GAME_STATS_KEY = 'lifetop_v4_game_stats';
 
@@ -32,12 +33,14 @@ export function suspendGames() {
     pauseSnakeGame();
     stopPuzzleTimer();
     suspendFeaturedGames();
+    suspendKagamimochiGame();
 }
 
 export function switchGameTab(gameId) {
-    if (!['chess', 'sudoku', 'orbit', 'snake', 'puzzle', 'othello', 'go', 'shogi', 'hitblow', 'tictactoe', 'memory', 'lights'].includes(gameId)) return;
+    if (!['kagamimochi', 'chess', 'sudoku', 'orbit', 'snake', 'puzzle', 'othello', 'go', 'shogi', 'hitblow', 'tictactoe', 'memory', 'lights'].includes(gameId)) return;
     activeGame = gameId;
     const rules = {
+        kagamimochi: '【1月20日まで期間限定】制限時間10秒で飛び回る鏡餅をタップでキャッチ！S(+10pt)・M(+6pt)・L(+2pt)の3サイズが同時出現し、キャッチや空振りのたびに速度が+10%加速（最大2.2倍）。逃走餅(+15pt)・4パーツ分解・3秒間50個モチモチタイムの特別演出つき。終了後はスコアに応じた特製スマホ壁紙（1080×1920px・全6種）を保存できます。',
         chess: '8×8の国際標準ルール対局。駒をクリックして緑の印へ移動します。キャスリング・アンパッサン・プロモーション（昇格選択）・王手/詰み/ステイルメイトを完全判定。3段階AIまたは2人対局を選べます。',
         sudoku: '縦・横・3×3ブロックすべてに1〜9を重複なく入れます。全問一意解を保証。「候補メモ」をON（またはNキー）にするとマス内に候補数字をメモでき、確定入力時は同じ行・列・ブロックのメモを自動消去します。',
         orbit: '\u4e0a\u4e0b\u5de6\u53f3\u306b1\u30de\u30b9\u305a\u3064\u9032\u307f\u3001\u4e2d\u7d991\u3001\u4e2d\u7d992\u3001\u51fa\u53e3\u306e\u9806\u306b\u901a\u308a\u307e\u3059\u3002\u969c\u5bb3\u7269\u3068\u901a\u904e\u6e08\u307f\u306e\u30de\u30b9\u306b\u306f\u9032\u3081\u307e\u305b\u3093\u3002\u30ad\u30fc\u30dc\u30fc\u30c9\u306f\u77e2\u5370\u3067\u9078\u3073Enter\u3067\u9032\u307f\u307e\u3059\u3002',
@@ -57,6 +60,7 @@ export function switchGameTab(gameId) {
     if (gameId !== 'snake') pauseSnakeGame();
     if (gameId !== 'puzzle') stopPuzzleTimer();
     if (gameId !== 'chess' && gameId !== 'sudoku') suspendFeaturedGames();
+    if (gameId !== 'kagamimochi') suspendKagamimochiGame();
 
     document.querySelectorAll?.('[data-game-pane]')?.forEach?.(pane => {
         const isTarget = pane.dataset.gamePane === gameId;
@@ -78,6 +82,8 @@ export function switchGameTab(gameId) {
         else renderOthelloBoard();
     } else if (gameId === 'chess' || gameId === 'sudoku') {
         activateFeaturedGame(gameId);
+    } else if (gameId === 'kagamimochi') {
+        activateKagamimochiGame();
     }
 }
 

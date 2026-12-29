@@ -52,11 +52,11 @@
         })();
     </script>
     <link rel="preload" href="icons/material/material-symbols-outlined.ttf" as="font" type="font/ttf" crossorigin>
-    <link rel="stylesheet" href="css/pasidea-5.0.css?v=5.0.1">
-    <link rel="stylesheet" href="css/style.css?v=pds5.1">
-    <link rel="stylesheet" href="css/35-unified-ui.css?v=pds5.1">
-    <link rel="stylesheet" href="css/gamebox-plus.css?v=pds5.1">
-    <link rel="stylesheet" href="css/pds5-app.css?v=5.0.1">
+    <link rel="stylesheet" href="css/pasidea-5.0.css?v=5.0.4">
+    <link rel="stylesheet" href="css/style.css?v=pds5.4">
+    <link rel="stylesheet" href="css/35-unified-ui.css?v=pds5.4">
+    <link rel="stylesheet" href="css/gamebox-plus.css?v=pds5.4">
+    <link rel="stylesheet" href="css/pds5-app.css?v=5.0.4">
 </head>
 <body id="top" class="ui-system ui-scope" data-active-view="home">
 <div class="pasidea-ambient-canvas" aria-hidden="true">
@@ -94,7 +94,15 @@
                 <img src="icons/icon-192.png" alt="" width="28" height="28" class="pds5-brand-logo" decoding="async">
                 <strong class="pasidea-brand-title">LifeTop</strong>
             </a>
-            <button type="button" class="loom-button pasidea-button pasidea-button-outline pasidea-ripple-host user-badge" data-variant="outline" id="user-badge" onclick="openUsernameSettings()" title="ユーザープロフィールを開く" aria-label="ユーザープロフィールを開く">
+        </div>
+        <div class="header-right pasidea-actions">
+            <button type="button" class="loom-button pasidea-button pasidea-button-outline pasidea-ripple-host pds5-smart-search-btn" data-cc="panel" data-id="search" title="検索 (Ctrl + K)" aria-label="検索">
+                <span class="loom-button-face pasidea-button-face">
+                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
+                    <span class="pds5-topbar-btn-label">検索</span>
+                </span>
+            </button>
+            <button type="button" class="loom-button pasidea-button pasidea-button-outline pasidea-ripple-host user-badge" data-variant="outline" id="user-badge" onclick="openUsernameSettings()" title="プロフィール設定" aria-label="ユーザープロフィールを開く">
                 <span class="loom-button-face pasidea-button-face">
                     <span class="user-avatar" aria-hidden="true">
                         <span class="material-symbols-outlined">person</span>
@@ -102,16 +110,7 @@
                     <span class="header-user-name" id="header-user-name">ゲスト</span>
                 </span>
             </button>
-        </div>
-        <div class="header-right pasidea-actions">
-            <button type="button" class="loom-button pasidea-button pasidea-button-secondary pasidea-ripple-host pds5-smart-search-btn" data-cc="panel" data-id="search" title="統合検索 (Ctrl + K)" aria-label="統合検索を開く">
-                <span class="loom-button-face pasidea-button-face">
-                    <span class="material-symbols-outlined" aria-hidden="true">search</span>
-                    <span class="pds5-topbar-btn-label">統合検索</span>
-                    <kbd class="pds5-kbd-pill" aria-hidden="true">Ctrl K</kbd>
-                </span>
-            </button>
-            <button type="button" class="loom-icon-button pasidea-icon-button pasidea-ripple-host icon-btn" onclick="toggleSettings()" title="Quickパネル（設定）" aria-label="Quickパネル" aria-controls="settings-panel" aria-expanded="false">
+            <button type="button" class="loom-icon-button pasidea-icon-button pasidea-ripple-host icon-btn pds5-topbar-settings-btn" onclick="toggleSettings()" title="Quickパネル（設定）" aria-label="Quickパネル" aria-controls="settings-panel" aria-expanded="false">
                 <span class="loom-button-face pasidea-button-face">
                     <span class="material-symbols-outlined" aria-hidden="true">settings</span>
                 </span>
@@ -128,21 +127,19 @@
 <main id="main-content" class="pasidea-page-container dashboard-content pds5-main-workspace">
 
     <!-- ======================================================================
-         1. ホーム画面：日時表示 + Google検索枠 + Quickアクセス
+         1. ホーム画面：日時表示 + Google検索枠 + Quickアクセス（オープンキャンバス）
          ====================================================================== -->
     <section id="view-home" class="pds5-view is-active-view" data-app-view="home" aria-label="ホーム">
-        <div class="pds5-view-stack">
+        <div class="pds5-view-stack pds5-home-canvas">
             <!-- 日時表示 & Google検索枠 -->
-            <section class="hero-section pds5-home-hero pasidea-card pasidea-glass" aria-label="日時とGoogle検索">
+            <section class="hero-section pds5-home-hero pds5-open-section" aria-label="日時とGoogle検索">
                 <div class="hero-copy pds5-hero-datetime">
-                    <div class="hero-meta-row">
-                        <div id="date-display" class="pasidea-badge pasidea-badge-primary hero-date-pill pasidea-number">2026年12月28日 (月)</div>
-                        <div id="greeting" class="pasidea-title">ようこそ</div>
-                    </div>
+                    <div id="date-display" class="hero-date-pill pasidea-number">2026年12月28日 (月)</div>
                     <div id="clock-container">
                         <div id="clock" class="loom-tabular pasidea-number">00:00</div>
                         <div id="clock-sec" class="loom-tabular pasidea-number">00</div>
                     </div>
+                    <div id="greeting" class="pds5-hero-greeting">ようこそ</div>
                 </div>
 
                 <div class="hero-action-dock pds5-hero-search-wrap">
@@ -163,7 +160,7 @@
             </section>
 
             <!-- Quickアクセス -->
-            <section class="card pasidea-card pasidea-glass glass-card bookmark-card" id="quick-bookmarks-card" aria-labelledby="card-title-bookmarks">
+            <section class="bookmark-card pds5-open-section pds5-section-divider" id="quick-bookmarks-card" aria-labelledby="card-title-bookmarks">
                 <div class="card-header pasidea-card-header bookmark-card-header">
                     <div class="card-title-group">
                         <h2 id="card-title-bookmarks" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">bookmarks</span> Quickアクセス</h2>
@@ -205,12 +202,12 @@
     </section>
 
     <!-- ======================================================================
-         2. 予定画面：カレンダー + タスク
+         2. 予定画面：カレンダー + タスク（オープンキャンバス）
          ====================================================================== -->
     <section id="view-schedule" class="pds5-view" data-app-view="schedule" aria-label="予定とタスク" hidden>
         <div class="pds5-view-stack">
-            <!-- カレンダーカード -->
-            <section class="pasidea-card pasidea-glass pds5-schedule-card" id="schedule-calendar-card" aria-labelledby="schedule-period-heading">
+            <!-- カレンダーセクション -->
+            <section class="pds5-schedule-card pds5-open-section" id="schedule-calendar-card" aria-labelledby="schedule-period-heading">
                 <header class="pds5-schedule-head">
                     <div class="pds5-schedule-title-wrap">
                         <span class="pasidea-badge pasidea-badge-primary">CALENDAR</span>
@@ -247,8 +244,8 @@
                 </div>
             </section>
 
-            <!-- タスクカード -->
-            <section class="card pasidea-card pasidea-glass glass-card todo-card pds5-tasks-card" id="quick-todo-card" aria-labelledby="card-title-todo">
+            <!-- タスクセクション -->
+            <section class="todo-card pds5-tasks-card pds5-open-section pds5-section-divider" id="quick-todo-card" aria-labelledby="card-title-todo">
                 <div class="card-header pasidea-card-header todo-card-header">
                     <div class="pasidea-actions">
                         <h2 id="card-title-todo" class="pasidea-heading"><span class="material-symbols-outlined" aria-hidden="true">check_circle</span> タスク</h2>
@@ -291,12 +288,12 @@
     </section>
 
     <!-- ======================================================================
-         3. メモ画面：Google Keep風 多機能メモ（PDS5準拠）
+         3. メモ画面：Google Keep風 多機能メモ（オープンキャンバス）
          ====================================================================== -->
     <section id="view-memo" class="pds5-view" data-app-view="memo" aria-label="メモ" hidden>
         <div class="pds5-view-stack" id="quick-memo-card">
             <!-- トップヘッダー・検索・表示切替 -->
-            <header class="pasidea-card pasidea-glass keep-top-toolbar">
+            <header class="keep-top-toolbar pds5-open-section">
                 <div class="keep-brand-row">
                     <div class="keep-brand-title-group">
                         <span class="keep-brand-icon" aria-hidden="true"><span class="material-symbols-outlined">lightbulb</span></span>
@@ -327,7 +324,7 @@
             </header>
 
             <!-- 展開式クイック作成バー（Google Keep Composer） -->
-            <section id="keep-composer-shell" class="keep-composer-shell pasidea-card pasidea-glass" data-note-color="default" aria-label="新しいメモを作成">
+            <section id="keep-composer-shell" class="keep-composer-shell" data-note-color="default" aria-label="新しいメモを作成">
                 <!-- 折りたたみ時 -->
                 <div id="keep-composer-collapsed" class="keep-composer-collapsed">
                     <button type="button" id="keep-quick-take" class="keep-quick-take-btn">
@@ -447,11 +444,11 @@
     </section>
 
     <!-- ======================================================================
-         4. 時計画面：タイマー + ストップウォッチ
+         4. 時計画面：タイマー + ストップウォッチ（オープンキャンバス）
          ====================================================================== -->
     <section id="view-clock" class="pds5-view" data-app-view="clock" aria-label="時計ツール" hidden>
         <div class="pds5-view-stack">
-            <section class="card pasidea-card pasidea-glass glass-card clock-card pds5-clock-card" id="quick-clock-card" aria-labelledby="card-title-clock">
+            <section class="clock-card pds5-clock-card pds5-open-section" id="quick-clock-card" aria-labelledby="card-title-clock">
                 <div class="card-header pasidea-card-header clock-card-header">
                     <div>
                         <h2 id="card-title-clock" class="pasidea-title"><span class="material-symbols-outlined" aria-hidden="true">timer</span> 時計・計測</h2>
@@ -576,11 +573,11 @@
     </section>
 
     <!-- ======================================================================
-         5. ゲーム画面：刷新 GameBox 5.0（PDS5 インラインスイート）
+         5. ゲーム画面：刷新 GameBox 5.0（オープンキャンバス）
          ====================================================================== -->
     <section id="view-games" class="pds5-view" data-app-view="games" aria-label="GameBox" hidden>
         <div class="gamebox-plus pds5-gamebox-workspace" id="gamebox-workspace">
-            <header class="gamebox-bar pasidea-card pasidea-glass">
+            <header class="gamebox-bar pds5-open-section">
                 <div class="gamebox-brand">
                     <button type="button" class="pasidea-button pasidea-button-secondary gamebox-back-btn" id="gamebox-back" hidden>
                         <span class="pasidea-button-face"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span><span>一覧へ戻る</span></span>
@@ -609,10 +606,10 @@
 
             <!-- カタログ一覧 -->
             <section id="gamebox-catalog" class="gamebox-catalog" aria-label="ゲーム一覧">
-                <div class="gamebox-hero-banner pasidea-card pasidea-glass">
+                <div class="gamebox-hero-banner pds5-open-section">
                     <div class="gamebox-hero-copy">
                         <span class="gamebox-eyebrow">PASIDEA GAMEBOX 5.0 · OFFLINE SUITE</span>
-                        <h3 class="gamebox-hero-heading">本格対局・論理パズルから定番アーケードまで全12種</h3>
+                        <h3 class="gamebox-hero-heading" id="gamebox-hero-heading">本格対局・論理パズルから定番アーケードまで全12種</h3>
                         <p class="gamebox-hero-sub">完全オフライン動作・ハイスコア自動保存・お気に入り登録対応。</p>
                         <div class="pasidea-progress pds5-gamebox-progress" aria-label="ゲーム記録達成度">
                             <div class="pasidea-progress-bar" id="gamebox-achievement-bar" style="--pasidea-progress-value: 0;"></div>
@@ -632,6 +629,14 @@
                             <button type="button" class="gamebox-filter-btn pasidea-segment" data-game-cat="アクション" role="tab" aria-selected="false">アクション</button>
                         </div>
                     </div>
+                </div>
+
+                <div id="gamebox-seasonal-section" class="gamebox-section" hidden>
+                    <div class="gamebox-section-head">
+                        <h3 class="gamebox-section-title">🎍 期間限定イベント（1月20日まで）</h3>
+                        <span class="gamebox-section-caption pasidea-caption">特製1080×1920pxスマホ壁紙全6種プレゼント</span>
+                    </div>
+                    <div id="gamebox-seasonal-grid" class="gamebox-seasonal-grid"></div>
                 </div>
 
                 <div id="gamebox-featured-section" class="gamebox-section">
@@ -670,7 +675,7 @@
                     <p id="game-rules-text" class="pasidea-body"></p>
                 </div>
 
-                <div class="game-modal-body pasidea-card pasidea-glass pds5-game-stage-card">
+                <div class="game-modal-body pds5-game-stage-card pds5-open-section">
                     <div data-extra-games></div>
 
                     <!-- 軌道リレー -->

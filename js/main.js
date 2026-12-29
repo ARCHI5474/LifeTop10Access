@@ -10,6 +10,7 @@ import { initGameBox } from './gamebox-plus.js?v=1';
 import { initExtraGames } from './extra-games.js?v=10-access-plus';
 import { initCasualGames } from './casual-games.js?v=10-access-plus';
 import { initFeaturedGames } from './featured-games.js?v=1.0';
+import { initKagamimochiGame } from './kagamimochi-game.js?v=1.0';
 import { initDataManagement } from './data-management.js?v=9.0';
 import { initSyncExplanation } from './sync-explanation.js?v=9.0';
 import { initResponsiveUI } from './responsive-ui.js?v=9.0';
@@ -242,6 +243,7 @@ window.addEventListener('DOMContentLoaded', () => {
         initExtraGames();
         initCasualGames();
         initFeaturedGames();
+        initKagamimochiGame();
         initGameBox();
 
         const bookmarkForm = document.getElementById('bookmark-dialog-form');
