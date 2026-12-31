@@ -1,6 +1,7 @@
 import {escapeHTML as esc,apps} from './mini-model.js?v=1';
+import {renderPssIconSvg} from './pss-icons.js';
 export const iconAliases={account_tree:'dashboard_customize',apps:'grid_view',arrow_downward:'keyboard_arrow_down',arrow_upward:'keyboard_arrow_up',calendar_month:'grid_on',description:'edit_note',forum:'newspaper',insert_drive_file:'edit_note',more_horiz:'keyboard_arrow_down',restore:'replay',slideshow:'smart_display',table_chart:'grid_on'};
-export const icon=name=>`<span class="material-symbols-outlined cc-icon-svg" aria-hidden="true">${iconAliases[name]||name}</span>`;
+export const icon=name=>renderPssIconSvg(iconAliases[name]||name,'cc-icon-svg');
 
 export function uiButton(label,action,id='',style='quiet',glyph='') {
  if(style==='file-link'||style==='result'){

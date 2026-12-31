@@ -1,4 +1,6 @@
-/* Google Material Symbols, official font glyphs, self-hosted. See icons/material/LICENSE. */
+/* Pasidea SimpleSystem 1.0 (PSS1) Soft Duotone Icon Bridge + Material Symbol compatibility */
+import { renderPssIconSvg, resolvePssIconId } from './pss-icons.js';
+
 const glyphs = {
   "ac_unit": "eb3b",
   "account_balance": "e84f",
@@ -97,31 +99,58 @@ const glyphs = {
   "wb_twilight": "e1c6",
   "weather_snowy": "e2cd"
 };
+const CODEPOINT_TO_NAME = Object.fromEntries(
+    Object.entries(glyphs).map(([name, hex]) => [String.fromCodePoint(parseInt(hex, 16)), name])
+);
+
+const FORMAT_BADGE_LABELS = Object.freeze({
+    format_bold: 'B',
+    format_italic: 'I',
+    format_underlined: 'U',
+    strikethrough_s: 'S',
+    title: 'H'
+});
+
 export function createMaterialIcon(name) {
     const icon = document.createElement('span');
-    icon.className = 'material-symbols-outlined';
+    icon.className = 'material-symbols-outlined pss-icon-host';
     icon.setAttribute('aria-hidden', 'true');
     icon.dataset.icon = name;
     icon.dataset.symbol = name;
-    icon.textContent = String.fromCodePoint(parseInt(glyphs[name] || glyphs.info, 16));
+    icon.dataset.pssRendered = name;
+    icon.innerHTML = renderPssIconSvg(name);
     return icon;
 }
+
 function renderIcon(icon) {
-    const name = icon.textContent.trim();
-    if (!glyphs[name]) return;
-    icon.dataset.symbol = name;
-    icon.textContent = String.fromCodePoint(parseInt(glyphs[name], 16));
+    if (!icon || icon.nodeType !== 1) return;
+    if (icon.querySelector?.('svg.pss-icon') && icon.dataset?.pssRendered) return;
+    const rawText = (icon.textContent || '').trim();
+    const symbolName = glyphs[rawText]
+        ? rawText
+        : (CODEPOINT_TO_NAME[rawText] || icon.dataset?.symbol || icon.dataset?.icon || '');
+    if (!symbolName) return;
+    icon.dataset.symbol = symbolName;
+    icon.dataset.pssRendered = symbolName;
+    icon.classList?.add?.('pss-icon-host');
+    icon.setAttribute?.('aria-hidden', 'true');
+    if (FORMAT_BADGE_LABELS[symbolName]) {
+        icon.innerHTML = `<span class="pss-fmt-glyph" aria-hidden="true">${FORMAT_BADGE_LABELS[symbolName]}</span>`;
+        return;
+    }
+    icon.innerHTML = renderPssIconSvg(resolvePssIconId(symbolName));
 }
+
 export function initIcons() {
     document.querySelectorAll('.material-symbols-outlined').forEach(renderIcon);
     new MutationObserver(records => {
         const icons = new Set();
         for (const record of records) {
             const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-            if (target?.matches('.material-symbols-outlined')) icons.add(target);
+            if (target?.matches?.('.material-symbols-outlined')) icons.add(target);
             for (const node of record.addedNodes || []) if (node.nodeType === 1) {
-                if (node.matches('.material-symbols-outlined')) icons.add(node);
-                node.querySelectorAll('.material-symbols-outlined').forEach(icon => icons.add(icon));
+                if (node.matches?.('.material-symbols-outlined')) icons.add(node);
+                node.querySelectorAll?.('.material-symbols-outlined')?.forEach(ic => icons.add(ic));
             }
         }
         icons.forEach(renderIcon);

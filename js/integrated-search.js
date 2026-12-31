@@ -57,6 +57,14 @@ const BUILTIN_TOOLS = Object.freeze([
         cta: '作成'
     },
     {
+        id: 'add-memo',
+        title: '新しいKeepメモを作成',
+        subtitle: 'Keepメモ · テキスト・チェックリスト・色分けノートを作成',
+        keywords: 'keep memo メモ ノート チェックリスト 追加 作成',
+        glyph: 'lightbulb',
+        cta: '作成'
+    },
+    {
         id: 'add-event',
         title: '新しい予定を作成',
         subtitle: 'カレンダー · 日時・繰り返し・通知を設定',
@@ -161,8 +169,31 @@ export function highlightSearchText(text, query) {
     }).join('');
 }
 
+const WEB_SEARCH_ENGINES = Object.freeze({
+    google: { name: 'Google', baseUrl: 'https://www.google.com/search', param: 'q' },
+    bing: { name: 'Bing', baseUrl: 'https://www.bing.com/search', param: 'q' },
+    duckduckgo: { name: 'DuckDuckGo', baseUrl: 'https://duckduckgo.com/', param: 'q' },
+    yahoo: { name: 'Yahoo! JAPAN', baseUrl: 'https://search.yahoo.co.jp/search', param: 'p' }
+});
+
+export function buildWebSearchAction(query, engineKey = 'google') {
+    const trimmed = String(query ?? '').trim();
+    if (!trimmed) return null;
+    const engine = WEB_SEARCH_ENGINES[engineKey] || WEB_SEARCH_ENGINES.google;
+    const url = new URL(engine.baseUrl);
+    url.searchParams.set(engine.param, trimmed);
+    return {
+        engineName: engine.name,
+        query: trimmed,
+        url: url.href,
+        title: `${engine.name}で「${trimmed}」をWeb検索`,
+        subtitle: `${engine.name} 検索結果を新しいタブで開きます`
+    };
+}
+
 export function buildSearchCatalog({
     todoList = [],
+    keepNotes = [],
     memo = '',
     bookmarks = [],
     fixedBookmarks = {},
@@ -198,37 +229,78 @@ export function buildSearchCatalog({
         });
     }
 
-    // 2. Quick Memo (split into meaningful lines for pinpoint snippet matching)
-    const rawMemo = String(memo || '').trim();
-    if (rawMemo) {
-        const lines = rawMemo.split(/\r?\n/).map((line, idx) => ({ line: line.trim(), idx: idx + 1 })).filter(x => x.line);
-        lines.slice(0, 60).forEach(({ line, idx }, pos) => {
+    // 2. Keep Notes (multi-functional PDS5 notes) with fallback to legacy Quick Memo lines
+    const liveKeepNotes = Array.isArray(keepNotes)
+        ? keepNotes.filter(n => n && typeof n === 'object' && !n.trashed)
+        : [];
+    if (liveKeepNotes.length > 0) {
+        liveKeepNotes.forEach((n, pos) => {
+            const checkItems = Array.isArray(n.items) ? n.items.filter(i => i && String(i.text || '').trim()) : [];
+            const checklistSummary = checkItems
+                .map(i => `${i.checked ? '☑' : '☐'} ${String(i.text).trim()}`)
+                .join(' · ');
+            const plainBody = n.type === 'checklist'
+                ? checklistSummary
+                : String(n.content || '').replace(/\s+/g, ' ').trim();
+            const firstLine = plainBody.split(/[\r\n]+/)[0] || '';
+            const titleText = String(n.title || '').trim() || firstLine.slice(0, 80) || '無題のメモ';
+            const labels = Array.isArray(n.labels) ? n.labels.filter(Boolean) : [];
+            const labelTags = labels.map(l => `#${l}`).join(' ');
+            const metaParts = [
+                n.pinned ? '固定メモ' : (n.archived ? 'アーカイブ' : 'Keepメモ')
+            ];
+            if (n.type === 'checklist') {
+                const doneCnt = checkItems.filter(i => i.checked).length;
+                metaParts.push(`リスト ${doneCnt}/${checkItems.length}`);
+            }
+            if (labelTags) metaParts.push(labelTags);
+            if (plainBody && plainBody !== titleText) metaParts.push(plainBody.slice(0, 72));
+
             items.push({
                 kind: 'memo',
-                action: 'result-memo',
-                id: String(idx),
-                title: line.slice(0, 120),
-                subtitle: `Quickメモ · ${idx}行目（全${rawMemo.length}文字）`,
-                keywords: `${line} メモ memo ノート`,
-                glyph: 'edit_note',
-                cta: 'メモへ移動',
-                basePriority: pos === 0 ? 86 : 74,
-                defaultVisible: pos === 0
+                action: 'result-keep-note',
+                id: String(n.id || ''),
+                title: titleText.slice(0, 120),
+                subtitle: metaParts.join(' · '),
+                keywords: `${n.title || ''} ${plainBody} ${labelTags} keep メモ memo ノート ${n.pinned ? '固定' : ''}`,
+                glyph: n.type === 'checklist' ? 'check_box' : 'lightbulb',
+                cta: '開く',
+                basePriority: n.archived ? 68 : (n.pinned ? 92 : 85),
+                defaultVisible: !n.archived && pos < 6
             });
         });
     } else {
-        items.push({
-            kind: 'memo',
-            action: 'result-memo',
-            id: '',
-            title: 'Quickメモを開く',
-            subtitle: '装飾対応ノートにすぐ書き留める',
-            keywords: 'Quickメモ メモ ノート 下書き memo',
-            glyph: 'edit_note',
-            cta: '入力する',
-            basePriority: 70,
-            defaultVisible: true
-        });
+        const rawMemo = String(memo || '').trim();
+        if (rawMemo) {
+            const lines = rawMemo.split(/\r?\n/).map((line, idx) => ({ line: line.trim(), idx: idx + 1 })).filter(x => x.line);
+            lines.slice(0, 60).forEach(({ line, idx }, pos) => {
+                items.push({
+                    kind: 'memo',
+                    action: 'result-memo',
+                    id: String(idx),
+                    title: line.slice(0, 120),
+                    subtitle: `Quickメモ · ${idx}行目（全${rawMemo.length}文字）`,
+                    keywords: `${line} メモ memo ノート`,
+                    glyph: 'edit_note',
+                    cta: 'メモへ移動',
+                    basePriority: pos === 0 ? 86 : 74,
+                    defaultVisible: pos === 0
+                });
+            });
+        } else {
+            items.push({
+                kind: 'memo',
+                action: 'result-memo',
+                id: '',
+                title: 'Keepメモを開く',
+                subtitle: 'テキスト・チェックリスト・ラベル対応ノートに書き留める',
+                keywords: 'Keepメモ Quickメモ メモ ノート 下書き memo',
+                glyph: 'lightbulb',
+                cta: '入力する',
+                basePriority: 70,
+                defaultVisible: true
+            });
+        }
     }
 
     // 3. Personal Bookmarks & Bookmark Folders

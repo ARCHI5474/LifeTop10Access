@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { APP_VIEWS, switchAppView, getActiveAppView } from '../js/app-nav.js';
 import { toDayKey } from '../js/schedule.js';
 import { KEEP_NOTE_COLORS, sanitizeMemoHtml } from '../js/memo.js?v=9.0';
@@ -103,4 +106,14 @@ const postSeasonTitles = getActiveGameBoxTitles(new Date('2027-01-21T00:00:00+09
 assert.equal(postSeasonTitles.length, 12);
 assert.deepEqual(postSeasonTitles, GAMEBOX_TITLES);
 
-console.log('PASS: PDS5 5-view navigation, Schedule day formatting, Keep Memo multi-functional model, Clock custom timer, and Jan 20 seasonal Kagamimochi game verified');
+// 6. Verify Full-Screen Integrated Search & Responsive CSS architecture
+const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const pds5AppCss = readFileSync(path.join(rootDir, 'css/pds5-app.css'), 'utf8');
+assert.match(pds5AppCss, /#cc-dialog\.cc-dialog\.cc-app-popup\.cc-search-palette[\s\S]*?inline-size:\s*100vw\s*!important/, 'Integrated Search must use full-screen 100vw width');
+assert.match(pds5AppCss, /#cc-dialog\.cc-dialog\.cc-app-popup\.cc-search-palette[\s\S]*?block-size:\s*var\(--visual-height,\s*100dvh\)\s*!important/, 'Integrated Search must track visual viewport height');
+assert.match(pds5AppCss, /#cc-dialog\.cc-dialog\.cc-app-popup\.cc-search-palette[\s\S]*?border-radius:\s*0\s*!important/, 'Full-screen Integrated Search must remove popup border-radius');
+for (const bp of ['@media (max-width: 919px)', '@media (max-width: 639px)', '@media (max-width: 390px)', 'orientation: landscape']) {
+    assert.ok(pds5AppCss.includes(bp), `pds5-app.css must define responsive breakpoint: ${bp}`);
+}
+
+console.log('PASS: PDS5 5-view navigation, Full-Screen Integrated Search & responsive breakpoints, Schedule, Keep Memo, Clock, and Kagamimochi game verified');

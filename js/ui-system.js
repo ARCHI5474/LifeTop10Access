@@ -101,18 +101,18 @@ export function setAgencyState(element, state) {
     enforceLuminaBudget();
 }
 
-export function showToast(message, optionsOrDuration = 3200) {
+export function showToast(message, optionsOrDuration = 4000) {
     if (!globalThis.document?.getElementById || !message) return;
     const options = typeof optionsOrDuration === 'number'
         ? { durationMs: optionsOrDuration }
         : (optionsOrDuration || {});
-    const durationMs = Number.isFinite(options.durationMs) ? options.durationMs : 3600;
+    const durationMs = Number.isFinite(options.durationMs) ? options.durationMs : 4000;
 
     let region = document.getElementById('pasidea-toast-region');
     if (!region && document.body && typeof document.createElement === 'function') {
         region = document.createElement('div');
         region.id = 'pasidea-toast-region';
-        region.className = 'pasidea-toast-region loom-ambient';
+        region.className = 'pss-toast pasidea-toast-region loom-ambient';
         region.dataset.role = 'ambient';
         region.setAttribute('role', 'status');
         region.setAttribute('aria-live', 'polite');
@@ -131,7 +131,7 @@ export function showToast(message, optionsOrDuration = 3200) {
 
         const actionBtn = document.createElement('button');
         actionBtn.type = 'button';
-        actionBtn.className = 'loom-button pasidea-button pasidea-button-secondary';
+        actionBtn.className = 'pss-btn loom-button pasidea-button pasidea-button-secondary';
         actionBtn.dataset.variant = 'subtle';
         const face = document.createElement('span');
         face.className = 'loom-button-face pasidea-button-face';
@@ -178,19 +178,8 @@ export function animateSlideSwitch(element) {
     );
 }
 
-export function triggerLuminaSweep(element) {
-    if (!element?.classList) return;
-    const root = globalThis.document?.documentElement;
-    if (root?.dataset?.motion === 'reduced') return;
-    if (globalThis.window?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-    element.classList.remove('pasidea-lumina-sweep', 'loom-lumina-sweep');
-    void element.offsetWidth;
-    element.classList.add('pasidea-lumina-sweep');
-    enforceLuminaBudget();
-    setTimeout(() => {
-        element.classList?.remove?.('pasidea-lumina-sweep', 'loom-lumina-sweep');
-        enforceLuminaBudget();
-    }, 520);
+export function triggerLuminaSweep(_element) {
+    // PSS1-CON-004: Decorative shimmer / lumina sweep animations are disabled in Pasidea SimpleSystem 1.0.
 }
 
 export function applyUISystemPreferences(config = userConfig) {
@@ -244,7 +233,7 @@ export function applyUISystemPreferences(config = userConfig) {
     root.style.setProperty('--p-rgb', rgbValues.join(', '));
 
     const computed = getComputedStyle(root);
-    const surfaceBg = (computed.getPropertyValue('--pasidea-surface') || computed.getPropertyValue('--loom-canvas')).trim();
+    const surfaceBg = (computed.getPropertyValue('--pss-bg') || computed.getPropertyValue('--pasidea-surface') || computed.getPropertyValue('--loom-canvas')).trim();
     root.style.backgroundColor = (hasCustomBackground || hasVariationWallpaper) ? 'transparent' : surfaceBg;
 }
 

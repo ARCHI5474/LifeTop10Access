@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Pasidea SimpleSystem 1.0 (PSS1) — Canonical Base Stylesheet
+   Version: 1.0.0 | Concept: 引くことで明確にし、触覚で記憶に残す
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Color: Neutral & Surface (Light) */
+  --pss-bg: #f8f9fb;
+  --pss-surface: #ffffff;
+  --pss-surface-alt: #eef1f5;
+  --pss-border: #dde2ea;
+  --pss-border-strong: #b8c1ce;
+  --pss-text: #16191f;
+  --pss-text-muted: #525b6b;
+
+  /* Color: Accent & Semantic (Light) */
+  --pss-accent: #2558b5;
+  --pss-on-accent: #ffffff;
+  --pss-success: #207447;
+  --pss-warning: #9a5b00;
+  --pss-error: #c62828;
+  --pss-on-error: #ffffff;
+  --pss-scrim: rgba(16, 20, 28, 0.5);
+
+  /* Shadow (Floating elements only: Dialog / Popover / Toast — PSS1-SUR-001) */
+  --pss-shadow-float: 0 8px 24px rgba(16, 20, 28, 0.12), 0 2px 6px rgba(16, 20, 28, 0.06);
+
+  /* Typography */
+  --pss-font-sans: "Inter", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  --pss-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --pss-text-xl: 1.625rem;
+  --pss-text-lg: 1.1875rem;
+  --pss-text-md: 1rem;
+  --pss-text-base: 0.9375rem;
+  --pss-text-sm: 0.8125rem;
+
+  /* Spacing */
+  --pss-space-1: 4px;
+  --pss-space-2: 8px;
+  --pss-space-3: 16px;
+  --pss-space-4: 24px;
+  --pss-space-5: 40px;
+  --pss-space-6: 64px;
+
+  /* Radius (Tactile Morphing Scale) */
+  --pss-radius-sm: 8px;
+  --pss-radius-md: 14px;
+  --pss-radius-lg: 24px;
+  --pss-radius-full: 9999px;
+
+  /* Z-index (Strictly 4 layers — PSS1-LAY-002) */
+  --pss-z-base: 0;
+  --pss-z-sticky: 100;
+  --pss-z-modal: 200;
+  --pss-z-toast: 300;
+
+  /* Motion (Base & Tactile — PSS1-TAC-001) */
+  --pss-ease-base: 180ms cubic-bezier(0.2, 0, 0, 1);
+  --pss-ease-tactile: 240ms cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  /* Accent Swatch Previews (PSS1-COL-003) */
+  --pss-swatch-aether: #2558b5;
+  --pss-swatch-verbena: #1f6a4f;
+  --pss-swatch-terracotta: #9a4b2c;
+  --pss-swatch-iris: #5b43b5;
+  --pss-swatch-obsidian: #374c63;
+
+  /* Subtle Note Tint Accents (Neutral-first subtle borders/surfaces for Keep Memo) */
+  --pss-note-aether-bg: color-mix(in srgb, #2558b5 7%, var(--pss-surface));
+  --pss-note-aether-border: color-mix(in srgb, #2558b5 34%, var(--pss-border));
+  --pss-note-verbena-bg: color-mix(in srgb, #1f6a4f 7%, var(--pss-surface));
+  --pss-note-verbena-border: color-mix(in srgb, #1f6a4f 34%, var(--pss-border));
+  --pss-note-terracotta-bg: color-mix(in srgb, #9a4b2c 7%, var(--pss-surface));
+  --pss-note-terracotta-border: color-mix(in srgb, #9a4b2c 34%, var(--pss-border));
+  --pss-note-amber-bg: color-mix(in srgb, var(--pss-warning) 7%, var(--pss-surface));
+  --pss-note-amber-border: color-mix(in srgb, var(--pss-warning) 34%, var(--pss-border));
+  --pss-note-iris-bg: color-mix(in srgb, #5b43b5 7%, var(--pss-surface));
+  --pss-note-iris-border: color-mix(in srgb, #5b43b5 34%, var(--pss-border));
+  --pss-note-rose-bg: color-mix(in srgb, var(--pss-error) 6%, var(--pss-surface));
+  --pss-note-rose-border: color-mix(in srgb, var(--pss-error) 30%, var(--pss-border));
+  --pss-note-slate-bg: var(--pss-surface-alt);
+  --pss-note-slate-border: var(--pss-border-strong);
+}
+
+/* Dark Theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --pss-bg: #111317;
+    --pss-surface: #191c22;
+    --pss-surface-alt: #232730;
+    --pss-border: #2e3440;
+    --pss-border-strong: #464e5e;
+    --pss-text: #f2f4f8;
+    --pss-text-muted: #9ca4b4;
+    --pss-accent: #99befa;
+    --pss-on-accent: #0b1a33;
+    --pss-success: #74d19b;
+    --pss-warning: #f2b84b;
+    --pss-error: #f28b82;
+    --pss-on-error: #2b0606;
+    --pss-scrim: rgba(0, 0, 0, 0.62);
+    --pss-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+    --pss-swatch-aether: #99befa;
+    --pss-swatch-verbena: #7ad9b3;
+    --pss-swatch-terracotta: #f5ac8b;
+    --pss-swatch-iris: #c2b5ff;
+    --pss-swatch-obsidian: #adc3dc;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --pss-bg: #111317;
+  --pss-surface: #191c22;
+  --pss-surface-alt: #232730;
+  --pss-border: #2e3440;
+  --pss-border-strong: #464e5e;
+  --pss-text: #f2f4f8;
+  --pss-text-muted: #9ca4b4;
+  --pss-accent: #99befa;
+  --pss-on-accent: #0b1a33;
+  --pss-success: #74d19b;
+  --pss-warning: #f2b84b;
+  --pss-error: #f28b82;
+  --pss-on-error: #2b0606;
+  --pss-scrim: rgba(0, 0, 0, 0.62);
+  --pss-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --pss-swatch-aether: #99befa;
+  --pss-swatch-verbena: #7ad9b3;
+  --pss-swatch-terracotta: #f5ac8b;
+  --pss-swatch-iris: #c2b5ff;
+  --pss-swatch-obsidian: #adc3dc;
+}
+
+/* PSS1-COL-003: Accent-only customization (90% neutral surfaces & semantic colors stay strictly fixed; WCAG AA >= 4.5:1) */
+html[data-combo="verbena-sage"] { --pss-accent: #1f6a4f; --pss-on-accent: #ffffff; }
+html[data-combo="terracotta-warm"] { --pss-accent: #9a4b2c; --pss-on-accent: #ffffff; }
+html[data-combo="iris-prism"] { --pss-accent: #5b43b5; --pss-on-accent: #ffffff; }
+html[data-combo="obsidian-slate"] { --pss-accent: #374c63; --pss-on-accent: #ffffff; }
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"])[data-combo="verbena-sage"] { --pss-accent: #7ad9b3; --pss-on-accent: #072419; }
+  html:not([data-theme="light"])[data-combo="terracotta-warm"] { --pss-accent: #f5ac8b; --pss-on-accent: #2e1003; }
+  html:not([data-theme="light"])[data-combo="iris-prism"] { --pss-accent: #c2b5ff; --pss-on-accent: #1b0e4d; }
+  html:not([data-theme="light"])[data-combo="obsidian-slate"] { --pss-accent: #adc3dc; --pss-on-accent: #0f1c2b; }
+}
+html[data-theme="dark"][data-combo="verbena-sage"] { --pss-accent: #7ad9b3; --pss-on-accent: #072419; }
+html[data-theme="dark"][data-combo="terracotta-warm"] { --pss-accent: #f5ac8b; --pss-on-accent: #2e1003; }
+html[data-theme="dark"][data-combo="iris-prism"] { --pss-accent: #c2b5ff; --pss-on-accent: #1b0e4d; }
+html[data-theme="dark"][data-combo="obsidian-slate"] { --pss-accent: #adc3dc; --pss-on-accent: #0f1c2b; }
+
+/* Base Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--pss-bg);
+  color: var(--pss-text);
+  font-family: var(--pss-font-sans);
+  font-size: var(--pss-text-base);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layout Containers */
+.pss-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: var(--pss-space-3);
+}
+.pss-container-narrow {
+  max-width: 680px;
+}
+@media (min-width: 768px) {
+  .pss-container {
+    padding-inline: var(--pss-space-4);
+  }
+}
+
+/* States & Utilities (PSS1-STA-003 / PSS1-STA-004 / PSS1-TYP-002) */
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--pss-accent);
+  outline-offset: 2px;
+}
+:where(button, input, select, textarea):disabled,
+[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.pss-tabular {
+  font-variant-numeric: tabular-nums;
+}
+.pss-muted {
+  color: var(--pss-text-muted);
+  font-size: var(--pss-text-sm);
+}
+
+/* Soft Duotone Icons (PSS1-ICO-001) */
+.pss-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+.pss-icon-sm {
+  width: 16px;
+  height: 16px;
+}
+.pss-icon-lg {
+  width: 24px;
+  height: 24px;
+}
+.pss-ico-tone {
+  opacity: 0.16;
+  transition: opacity var(--pss-ease-base);
+}
+:where([aria-current="page"], [aria-selected="true"], [aria-checked="true"], [aria-pressed="true"], .is-active, .active) .pss-ico-tone {
+  opacity: 0.30;
+}
+
+/* Buttons (Tactile Morphing + Micro-Bounce — PSS1-TAC-001) */
+.pss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pss-space-2);
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 var(--pss-space-4);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-full);
+  background-color: var(--pss-surface);
+  color: var(--pss-text);
+  font-family: inherit;
+  font-size: var(--pss-text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--pss-ease-base),
+    border-color var(--pss-ease-base),
+    border-radius var(--pss-ease-tactile),
+    transform var(--pss-ease-tactile);
+}
+.pss-btn:hover:not(:disabled) {
+  background-color: var(--pss-surface-alt);
+  border-color: var(--pss-border-strong);
+}
+.pss-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  border-radius: var(--pss-radius-md);
+}
+.pss-btn-primary {
+  border-color: transparent;
+  background-color: var(--pss-accent);
+  color: var(--pss-on-accent);
+}
+.pss-btn-primary:hover:not(:disabled) {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--pss-accent) 88%, var(--pss-text));
+}
+.pss-btn-ghost {
+  border-color: transparent;
+  background-color: transparent;
+}
+.pss-btn-ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background-color: var(--pss-surface-alt);
+}
+.pss-btn-destructive {
+  border-color: transparent;
+  background-color: var(--pss-error);
+  color: var(--pss-on-error);
+}
+.pss-btn-destructive:hover:not(:disabled) {
+  border-color: transparent;
+  background-color: color-mix(in srgb, var(--pss-error) 88%, var(--pss-text));
+}
+
+/* Tabs / Chips (Shape Morphing on Select: 8px -> 9999px) */
+.pss-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pss-space-2);
+  min-height: 48px;
+  padding: 0 var(--pss-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--pss-radius-sm);
+  background-color: transparent;
+  color: var(--pss-text-muted);
+  font-family: inherit;
+  font-size: var(--pss-text-base);
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color var(--pss-ease-base),
+    color var(--pss-ease-base),
+    border-radius var(--pss-ease-tactile),
+    transform var(--pss-ease-tactile);
+}
+.pss-tab:hover:not(:disabled) {
+  background-color: var(--pss-surface-alt);
+  color: var(--pss-text);
+}
+.pss-tab:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.pss-tab[aria-selected="true"],
+.pss-tab[aria-current="page"],
+.pss-tab[aria-pressed="true"] {
+  border-radius: var(--pss-radius-full);
+  background-color: color-mix(in srgb, var(--pss-accent) 12%, var(--pss-surface));
+  color: var(--pss-accent);
+  font-weight: 600;
+}
+
+/* Card & Choice Card (Shape Morphing on Select: 14px -> 24px) */
+.pss-card {
+  padding: var(--pss-space-4);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-md);
+  background-color: var(--pss-surface);
+}
+.pss-choice-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: var(--pss-space-4);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-md);
+  background-color: var(--pss-surface);
+  color: var(--pss-text);
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--pss-ease-base),
+    border-color var(--pss-ease-base),
+    box-shadow var(--pss-ease-base),
+    border-radius var(--pss-ease-tactile),
+    transform var(--pss-ease-tactile);
+}
+.pss-choice-card:hover:not(:disabled) {
+  border-color: var(--pss-border-strong);
+  background-color: var(--pss-surface-alt);
+}
+.pss-choice-card:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.pss-choice-card[aria-checked="true"],
+.pss-choice-card[aria-pressed="true"],
+.pss-choice-card:has(input:checked) {
+  border-color: var(--pss-accent);
+  border-radius: var(--pss-radius-lg);
+  box-shadow: inset 0 0 0 1px var(--pss-accent);
+  background-color: color-mix(in srgb, var(--pss-accent) 6%, var(--pss-surface));
+}
+
+/* Form Controls */
+.pss-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pss-space-1);
+}
+.pss-label {
+  font-size: var(--pss-text-sm);
+  font-weight: 600;
+  color: var(--pss-text);
+}
+.pss-input {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--pss-space-2) var(--pss-space-3);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-sm);
+  background-color: var(--pss-surface);
+  color: var(--pss-text);
+  font-family: inherit;
+  font-size: var(--pss-text-base);
+  transition: border-color var(--pss-ease-base);
+}
+.pss-input:hover:not(:disabled) {
+  border-color: var(--pss-border-strong);
+}
+.pss-input[aria-invalid="true"] {
+  border-color: var(--pss-error);
+}
+.pss-error-text {
+  font-size: var(--pss-text-sm);
+  color: var(--pss-error);
+}
+
+/* Dialog (Floating shadow allowed — PSS1-SUR-001) */
+.pss-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: var(--pss-space-4);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-lg);
+  background-color: var(--pss-surface);
+  color: var(--pss-text);
+  box-shadow: var(--pss-shadow-float);
+  z-index: var(--pss-z-modal);
+}
+.pss-dialog::backdrop {
+  background-color: var(--pss-scrim);
+}
+
+/* Toast (Floating shadow allowed — PSS1-SUR-001) */
+.pss-toast {
+  position: fixed;
+  right: var(--pss-space-3);
+  bottom: var(--pss-space-3);
+  max-width: min(400px, calc(100vw - 32px));
+  padding: var(--pss-space-3) var(--pss-space-4);
+  border: 1px solid var(--pss-border);
+  border-radius: var(--pss-radius-lg);
+  background-color: var(--pss-surface);
+  color: var(--pss-text);
+  box-shadow: var(--pss-shadow-float);
+  z-index: var(--pss-z-toast);
+}
+
+/* Reduced Motion (PSS1-TAC-002) */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

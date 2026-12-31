@@ -4,7 +4,8 @@ import { GAMEBOX_TITLES } from '../js/gamebox-plus.js?v=1';
 import {
     buildSearchCatalog,
     queryIntegratedSearch,
-    highlightSearchText
+    highlightSearchText,
+    buildWebSearchAction
 } from '../js/integrated-search.js?v=1.0';
 
 const catalog = buildSearchCatalog({
@@ -72,4 +73,51 @@ const highlighted = highlightSearchText('Design <script>alert(1)</script> Loom',
 assert.doesNotMatch(highlighted, /<script>/, 'HTML tags must always be escaped before highlighting');
 assert.match(highlighted, /<mark class="cc-highlight">Loom<\/mark>/);
 
-console.log('PASS: Integrated Search cross-indexing, multi-token ranking, URL deduplication, GameBox+/tool shortcuts, and XSS-safe highlighting');
+// 7. KeepNotes direct indexing (checklist items, labels, pinned boost, trashed exclusion)
+const keepCatalog = buildSearchCatalog({
+    keepNotes: [
+        {
+            id: 'kn_pinned',
+            title: '年末年始の買い出し',
+            type: 'checklist',
+            items: [
+                { id: 'c1', text: 'みかん', checked: false },
+                { id: 'c2', text: '年越しそば', checked: true }
+            ],
+            pinned: true,
+            archived: false,
+            trashed: false,
+            labels: ['買い物', '家族']
+        },
+        {
+            id: 'kn_trashed',
+            title: '削除済み下書き',
+            type: 'text',
+            content: 'ゴミ箱のデータは検索対象外',
+            pinned: false,
+            archived: false,
+            trashed: true,
+            labels: []
+        }
+    ]
+});
+
+const keepItemRes = queryIntegratedSearch(keepCatalog, { query: '年越しそば #買い物' });
+assert.equal(keepItemRes.total, 1, 'Keep checklist item + label multi-token search matches active note');
+assert.equal(keepItemRes.items[0].action, 'result-keep-note');
+assert.equal(keepItemRes.items[0].id, 'kn_pinned');
+
+const trashedRes = queryIntegratedSearch(keepCatalog, { query: '削除済み下書き' });
+assert.equal(trashedRes.total, 0, 'Trashed Keep notes are excluded from Integrated Search');
+
+// 8. Add-memo quick action & Web Search URL builder across engines
+const memoToolRes = queryIntegratedSearch(keepCatalog, { query: 'Keepメモ 作成', kind: 'tool' });
+assert.ok(memoToolRes.items.some(i => i.id === 'add-memo'), 'add-memo quick tool is searchable');
+
+assert.equal(buildWebSearchAction('   '), null, 'Blank query produces no Web search action');
+const googleAct = buildWebSearchAction('LifeTop PDS5', 'google');
+assert.equal(googleAct.url, 'https://www.google.com/search?q=LifeTop+PDS5');
+const yahooAct = buildWebSearchAction('天気 東京', 'yahoo');
+assert.match(yahooAct.url, /^https:\/\/search\.yahoo\.co\.jp\/search\?p=/);
+
+console.log('PASS: Integrated Search cross-indexing, KeepNotes, Web search builder, multi-token ranking, URL deduplication, GameBox+/tool shortcuts, and XSS-safe highlighting');

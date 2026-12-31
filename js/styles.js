@@ -47,7 +47,7 @@ export function renderBgSelector() {
 
     container.innerHTML = WALLPAPER_VARIATIONS.map(wp => {
         const isActive = activeType === wp.id;
-        return `<button type="button" class="wallpaper-card bg-option ${isActive ? 'active' : ''}" data-wallpaper-id="${wp.id}" aria-pressed="${isActive}" onclick="setBg('${wp.id}', this)">
+        return `<button type="button" class="pss-choice-card wallpaper-card bg-option ${isActive ? 'active' : ''}" data-wallpaper-id="${wp.id}" aria-pressed="${isActive}" onclick="setBg('${wp.id}', this)">
             <span class="wallpaper-thumb" style="--wp-preview:${wp.token}" aria-hidden="true">
                 <span class="wallpaper-check"><span class="material-symbols-outlined">check</span></span>
             </span>
@@ -74,7 +74,7 @@ export function renderColorCombos() {
     container.className = 'pasidea-choice-group color-combo-grid';
     container.innerHTML = colorCombos.map((combo, index) => {
         const isActive = currentCombo === combo.id;
-        return `<label class="pasidea-choice-card pds4-combo-card pds5-combo-card ${isActive ? 'active' : ''}" data-combo-id="${combo.id}" data-seed-id="${combo.seed}">
+        return `<label class="pss-choice-card pasidea-choice-card pds4-combo-card pds5-combo-card ${isActive ? 'active' : ''}" aria-checked="${isActive}" data-combo-id="${combo.id}" data-seed-id="${combo.seed}">
             <input type="radio" name="pds5-color-combo" value="${combo.id}" ${isActive ? 'checked' : ''} onchange="setColorCombo(${index}, this)">
             <span class="pds4-combo-swatch pds5-combo-swatch" data-combo-preview="${combo.id}" aria-hidden="true">
                 <span class="pds4-combo-swatch-dot pds5-combo-swatch-dot"></span>

@@ -49,9 +49,9 @@ export function openUIDialog(dialog, { onRequestClose = () => true } = {}) {
 }
 
 export function confirmDialog({
-    title = '確認',
+    title = '操作の確認',
     message = '',
-    confirmLabel = '実行する',
+    confirmLabel = '操作を実行',
     cancelLabel = 'キャンセル',
     danger = false
 } = {}) {
@@ -60,20 +60,20 @@ export function confirmDialog({
         const id = ++dialogSeq;
         const trigger = document.activeElement;
         const dialog = document.createElement('dialog');
-        dialog.className = 'pasidea-dialog loom-float pds4-modal-dialog';
+        dialog.className = 'pss-dialog pasidea-dialog loom-float pds4-modal-dialog';
         dialog.setAttribute('aria-labelledby', `pds4-confirm-title-${id}`);
         if (message) dialog.setAttribute('aria-describedby', `pds4-confirm-desc-${id}`);
 
         const confirmClass = danger
-            ? 'loom-button pasidea-button pasidea-button-danger'
-            : 'loom-button pasidea-button pasidea-button-primary';
+            ? 'pss-btn pss-btn-destructive loom-button pasidea-button pasidea-button-danger'
+            : 'pss-btn pss-btn-primary loom-button pasidea-button pasidea-button-primary';
 
         dialog.innerHTML = `
             <div class="pasidea-stack">
                 <h2 id="pds4-confirm-title-${id}" class="pasidea-title">${escapeHtml(title)}</h2>
                 ${message ? `<p id="pds4-confirm-desc-${id}" class="pasidea-body">${escapeHtml(message)}</p>` : ''}
-                <form method="dialog" class="pasidea-actions pds4-dialog-actions">
-                    <button type="submit" value="cancel" class="loom-button pasidea-button pasidea-button-text">
+                <form method="dialog" class="pasidea-actions pds4-dialog-actions pss-dialog-actions">
+                    <button type="submit" value="cancel" class="pss-btn loom-button pasidea-button pasidea-button-outline">
                         <span class="loom-button-face pasidea-button-face">${escapeHtml(cancelLabel)}</span>
                     </button>
                     <button type="submit" value="confirm" class="${confirmClass}">
@@ -106,14 +106,14 @@ export function confirmDialog({
 }
 
 export function promptDialog({
-    title = '入力',
+    title = '内容の入力',
     message = '',
     label = '内容',
     initialValue = '',
     placeholder = '',
     maxLength = 80,
     options = null,
-    confirmLabel = '決定する',
+    confirmLabel = '入力を保存',
     cancelLabel = 'キャンセル'
 } = {}) {
     if (typeof document === 'undefined' || !document.body) return Promise.resolve(null);
@@ -121,20 +121,20 @@ export function promptDialog({
         const id = ++dialogSeq;
         const trigger = document.activeElement;
         const dialog = document.createElement('dialog');
-        dialog.className = 'pasidea-dialog loom-float pds4-modal-dialog';
+        dialog.className = 'pss-dialog pasidea-dialog loom-float pds4-modal-dialog';
         dialog.setAttribute('aria-labelledby', `pds4-prompt-title-${id}`);
         if (message) dialog.setAttribute('aria-describedby', `pds4-prompt-desc-${id}`);
 
         const fieldHtml = Array.isArray(options)
-            ? `<div class="pasidea-field">
-                <label for="pds4-prompt-input-${id}">${escapeHtml(label)}</label>
-                <select id="pds4-prompt-input-${id}" class="pasidea-select">
+            ? `<div class="pss-field pasidea-field">
+                <label for="pds4-prompt-input-${id}" class="pss-label">${escapeHtml(label)}</label>
+                <select id="pds4-prompt-input-${id}" class="pss-input pasidea-select">
                     ${options.map(opt => `<option value="${escapeHtml(opt.value)}" ${String(opt.value) === String(initialValue) ? 'selected' : ''}>${escapeHtml(opt.label)}</option>`).join('')}
                 </select>
                </div>`
-            : `<div class="pasidea-field">
-                <label for="pds4-prompt-input-${id}">${escapeHtml(label)}</label>
-                <input id="pds4-prompt-input-${id}" class="pasidea-input" type="text" value="${escapeHtml(initialValue)}" placeholder="${escapeHtml(placeholder)}" maxlength="${Number(maxLength) || 80}" required>
+            : `<div class="pss-field pasidea-field">
+                <label for="pds4-prompt-input-${id}" class="pss-label">${escapeHtml(label)}</label>
+                <input id="pds4-prompt-input-${id}" class="pss-input pasidea-input" type="text" value="${escapeHtml(initialValue)}" placeholder="${escapeHtml(placeholder)}" maxlength="${Number(maxLength) || 80}" required>
                </div>`;
 
         dialog.innerHTML = `
@@ -142,11 +142,11 @@ export function promptDialog({
                 <h2 id="pds4-prompt-title-${id}" class="pasidea-title">${escapeHtml(title)}</h2>
                 ${message ? `<p id="pds4-prompt-desc-${id}" class="pasidea-body">${escapeHtml(message)}</p>` : ''}
                 ${fieldHtml}
-                <div class="pasidea-actions pds4-dialog-actions">
-                    <button type="button" data-prompt-cancel class="loom-button pasidea-button pasidea-button-text">
+                <div class="pasidea-actions pds4-dialog-actions pss-dialog-actions">
+                    <button type="button" data-prompt-cancel class="pss-btn loom-button pasidea-button pasidea-button-outline">
                         <span class="loom-button-face pasidea-button-face">${escapeHtml(cancelLabel)}</span>
                     </button>
-                    <button type="submit" class="loom-button pasidea-button pasidea-button-primary">
+                    <button type="submit" class="pss-btn pss-btn-primary loom-button pasidea-button pasidea-button-primary">
                         <span class="loom-button-face pasidea-button-face">${escapeHtml(confirmLabel)}</span>
                     </button>
                 </div>
